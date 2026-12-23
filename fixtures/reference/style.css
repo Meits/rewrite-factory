@@ -1,0 +1,12 @@
+body{margin:0;font:16px/1.5 Arial,sans-serif;color:#222}
+header{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;background:#0b5;color:#fff}
+h1{margin:0;font-size:24px;margin-right:auto}
+.logo{margin-right:12px}
+.menu-btn{display:none;padding:8px 14px;border:0;border-radius:4px;background:#083;color:#fff;font:inherit}
+nav a{color:#fff;margin-left:16px;text-decoration:none}
+main{padding:24px}
+table{border-collapse:collapse;width:100%}
+th,td{border:1px solid #ccc;padding:8px;text-align:left}
+.cta{display:inline-block;margin-top:16px;padding:10px 20px;background:#0b5;color:#fff;border-radius:4px;text-decoration:none}
+.note{color:#666;font-size:14px}
+@media (max-width:768px){.menu-btn{display:block}header{flex-wrap:wrap}nav{display:none;flex-direction:column;width:100%;padding-top:12px}nav a{margin:6px 0}nav.open{display:flex}}

@@ -1,0 +1,6 @@
+<!doctype html><html lang="uk"><head><meta charset="utf-8"><title>Працівники</title></head>
+<body><h1>Працівники</h1><p id="who">завантаження</p><ul id="list"></ul>
+<script>
+fetch('/api/me').then((r) => r.json()).then((m) => { document.getElementById('who').textContent = 'Вітаю, ' + m.login; });
+fetch('/api/employees').then((r) => r.json()).then((l) => { document.getElementById('list').innerHTML = l.map((e) => '<li>' + e.name + ' (' + e.dept + ')</li>').join(''); });
+</script></body></html>

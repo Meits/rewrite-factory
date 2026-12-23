@@ -1,0 +1,9 @@
+$ touch homework/work/agent-run/STOP
+$ node homework/scenario.ts agent homework/work/cand-menu 2
+STOP: файл homework/work/agent-run/STOP є, спроба агента не стартує
+exit=4
+ws-2 існує: ні
+# STOP прибрано (mv у work/trash)
+$ node homework/scenario.ts agent homework/work/cand-menu 3
+ліміт спроб: дозволено 1..2
+exit=4

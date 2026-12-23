@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "units": [
+    { "id": "foundation", "kind": "foundation", "owns": [], "dependsOn": [] },
+    { "id": "context:employees", "kind": "context", "name": "employees", "mode": "pragmatic", "sources": ["lib/store.mjs", "server.mjs"], "owns": ["api/app/Employees/**"], "tables": [], "tests": [], "exchanges": [], "dependsOn": ["foundation"] },
+    { "id": "route:home", "kind": "route", "routeId": "home", "route": "/", "primaryRole": "admin", "roles": [{ "role": "admin", "expect": "render" }], "states": [{ "id": "load", "actions": [] }], "contexts": ["context:employees"], "owns": ["web/src/app/pages/home/**"], "dependsOn": ["foundation", "context:employees"] },
+    { "id": "route:login", "kind": "route", "routeId": "login", "route": "/login", "primaryRole": "admin", "roles": [{ "role": "admin", "expect": "render" }], "states": [{ "id": "load", "actions": [] }], "contexts": [], "owns": ["web/src/app/pages/login/**"], "dependsOn": ["foundation"] },
+    { "id": "integration", "kind": "integration", "dependsOn": ["context:employees", "route:home", "route:login"] }
+  ]
+}

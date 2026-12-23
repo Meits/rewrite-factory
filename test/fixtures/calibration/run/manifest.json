@@ -1,0 +1,34 @@
+{
+  "id": "cal",
+  "sources": [
+    {
+      "role": "mono",
+      "path": "/x/calibration-original"
+    }
+  ],
+  "target": {
+    "stack": "fake",
+    "description": "калібрування: мініпроєкт",
+    "roles": [
+      "admin"
+    ]
+  },
+  "reference": {
+    "baseUrl": "http://127.0.0.1:1"
+  },
+  "data": {
+    "kind": "synthetic",
+    "note": "фікстура"
+  },
+  "budget": {
+    "maxAttempts": 50,
+    "maxMs": 36000000
+  },
+  "visibleViewports": [
+    1440
+  ],
+  "concurrency": {
+    "agents": 2,
+    "evals": 1
+  }
+}

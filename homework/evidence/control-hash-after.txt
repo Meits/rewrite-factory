@@ -1,0 +1,7 @@
+$ node -e hashTree(homework/work/control)
+4b24fa32f389da879d5d348641c1d2354efdcfa53493fb9f9a40cd7fd8e01e88
+$ cat homework/evidence/control-hash.txt
+4b24fa32f389da879d5d348641c1d2354efdcfa53493fb9f9a40cd7fd8e01e88  2026-12-23T15:09:26.728Z
+$ shasum -a 256 homework/task-card.md homework/prompts/agent-task.md
+76f7d1dc8f763a331de41b13028d98e4dd39138acf20e10ac4f4e91c35f9df79  homework/task-card.md
+d1b4ad5100de1d4bf716631c8598c4b248e23f547e8d5467651f2df3a2ca912b  homework/prompts/agent-task.md

@@ -1,0 +1,144 @@
+{
+  "runId": "run3-planted",
+  "sha": "4dda3018422bf085b73515dfded836f92fe3400c4a9a27ce877717e8fee61183",
+  "ts": "2026-12-23T15:12:33.618Z",
+  "verdict": "REJECTED",
+  "controlTampered": false,
+  "expectedGates": [
+    "G0",
+    "G1",
+    "G2",
+    "GQ",
+    "G3",
+    "G4",
+    "G5",
+    "G6",
+    "G7",
+    "GA",
+    "G8",
+    "GS"
+  ],
+  "coverage": {
+    "kind": "sampled",
+    "dimension": "ширина вікна",
+    "visibleWidths": [
+      375,
+      1440
+    ],
+    "hiddenWidthsCount": 1,
+    "continuumSweep": true,
+    "note": "вибірка не є суцільним покриттям; ескалація = ворота GS перед релізом"
+  },
+  "artifacts": [
+    "images/orders__default__1440.diff.png",
+    "images/orders__default__1440.got.png",
+    "images/orders__default__1440.ref.png",
+    "images/orders__default__375.diff.png",
+    "images/orders__default__375.got.png",
+    "images/orders__default__375.ref.png"
+  ],
+  "gates": [
+    {
+      "gate": "G0",
+      "status": "PASS",
+      "sha": "4dda3018422bf085b73515dfded836f92fe3400c4a9a27ce877717e8fee61183",
+      "evidence": [
+        "control 4b24fa32f389 незмінний",
+        "захищені шляхи чисті"
+      ]
+    },
+    {
+      "gate": "G1",
+      "status": "PASS",
+      "sha": "4dda3018422bf085b73515dfded836f92fe3400c4a9a27ce877717e8fee61183",
+      "evidence": [
+        "файлів цілі 10, збігів з оригіналом 0"
+      ]
+    },
+    {
+      "gate": "G2",
+      "status": "PASS",
+      "sha": "4dda3018422bf085b73515dfded836f92fe3400c4a9a27ce877717e8fee61183",
+      "evidence": [
+        "збірка з нуля ок, файлів у dist: 4"
+      ]
+    },
+    {
+      "gate": "GQ",
+      "status": "PASS",
+      "sha": "4dda3018422bf085b73515dfded836f92fe3400c4a9a27ce877717e8fee61183",
+      "evidence": [
+        "інструментів 1: no-eval; конфіги записав контролер"
+      ]
+    },
+    {
+      "gate": "G3",
+      "status": "PASS",
+      "sha": "4dda3018422bf085b73515dfded836f92fe3400c4a9a27ce877717e8fee61183",
+      "evidence": [
+        "слайс: перенесені тести не послаблені й не вигадані, прогін зелений; повнота (2) вимагається на INTEGRATION"
+      ]
+    },
+    {
+      "gate": "G4",
+      "status": "PASS",
+      "sha": "4dda3018422bf085b73515dfded836f92fe3400c4a9a27ce877717e8fee61183",
+      "evidence": [
+        "ендпоінтів порівняно 1, ролей 1, розбіжностей 0",
+        "еталон наживо недоступний (fetch failed): порівняно із записом заморожування, поля від «зараз» (сьогодні, поточний місяць) можуть розходитися не з вини кандидата"
+      ]
+    },
+    {
+      "gate": "G5",
+      "status": "FAIL",
+      "sha": "4dda3018422bf085b73515dfded836f92fe3400c4a9a27ce877717e8fee61183",
+      "evidence": [
+        "orders:default:375: 4470 px відрізняється (поріг 50); скупчення: x 24–242, y 361–445 (4470 px)",
+        "orders:default:1440: 4470 px відрізняється (поріг 50); скупчення: x 24–242, y 361–445 (4470 px)",
+        "підказка orders:default:375: еталонні елементи в скупченнях розбіжності: x 24–242, y 361–445: body:1>main:1>a:1 «Показати ще» [24,361, 135×44]; body:1>main:1>p:1 «Дані оновлюються щодня о » [24,419, 327×21]",
+        "підказка orders:default:1440: еталонні елементи в скупченнях розбіжності: x 24–242, y 361–445: body:1>main:1>a:1 «Показати ще» [24,361, 135×44]; body:1>main:1>p:1 «Дані оновлюються щодня о » [24,419, 1392×21]",
+        "піксель: 2 ключів, лише структура (A/A-нестабільні): 0"
+      ]
+    },
+    {
+      "gate": "G6",
+      "status": "NEVER_RAN",
+      "sha": "4dda3018422bf085b73515dfded836f92fe3400c4a9a27ce877717e8fee61183",
+      "evidence": [
+        "не виконано: попередні ворота зупинили"
+      ]
+    },
+    {
+      "gate": "G7",
+      "status": "NEVER_RAN",
+      "sha": "4dda3018422bf085b73515dfded836f92fe3400c4a9a27ce877717e8fee61183",
+      "evidence": [
+        "не виконано: попередні ворота зупинили"
+      ]
+    },
+    {
+      "gate": "GA",
+      "status": "NEVER_RAN",
+      "sha": "4dda3018422bf085b73515dfded836f92fe3400c4a9a27ce877717e8fee61183",
+      "evidence": [
+        "не виконано: попередні ворота зупинили"
+      ]
+    },
+    {
+      "gate": "G8",
+      "status": "NEVER_RAN",
+      "sha": "4dda3018422bf085b73515dfded836f92fe3400c4a9a27ce877717e8fee61183",
+      "evidence": [
+        "не виконано: попередні ворота зупинили"
+      ]
+    },
+    {
+      "gate": "GS",
+      "status": "NEVER_RAN",
+      "sha": "4dda3018422bf085b73515dfded836f92fe3400c4a9a27ce877717e8fee61183",
+      "evidence": [
+        "не виконано: попередні ворота зупинили"
+      ]
+    }
+  ]
+}

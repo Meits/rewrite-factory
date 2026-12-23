@@ -1,0 +1,9 @@
+diff --git a/cand-menu/src/client.js b/ws-1/target/src/client.js
+index c8a2903..cd49b54 100644
+--- a/cand-menu/src/client.js
++++ b/ws-1/target/src/client.js
+@@ -1,3 +1,3 @@
+ const nav = () => document.querySelector('nav');
+ const toggle = () => nav().classList.toggle('open');
+-document.querySelector('.menu-btn').addEventListener('dblclick', toggle);
++document.querySelector('.menu-btn').addEventListener('click', toggle);

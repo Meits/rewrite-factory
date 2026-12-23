@@ -1,0 +1,101 @@
+{
+  "version": 2,
+  "units": [
+    {
+      "id": "foundation",
+      "kind": "foundation",
+      "owns": [],
+      "dependsOn": []
+    },
+    {
+      "id": "context:alpha",
+      "kind": "context",
+      "name": "alpha",
+      "mode": "pragmatic",
+      "sources": [
+        "lib/a.js"
+      ],
+      "owns": [
+        "api/app/Alpha/**"
+      ],
+      "tables": [],
+      "tests": [],
+      "exchanges": [],
+      "dependsOn": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "route:home",
+      "kind": "route",
+      "routeId": "home",
+      "route": "/",
+      "primaryRole": "admin",
+      "roles": [
+        {
+          "role": "admin",
+          "expect": "render"
+        },
+        {
+          "role": "employee",
+          "expect": "denied"
+        }
+      ],
+      "states": [
+        {
+          "id": "load",
+          "actions": []
+        }
+      ],
+      "contexts": [
+        "context:alpha"
+      ],
+      "owns": [
+        "web/src/app/pages/home/**"
+      ],
+      "dependsOn": [
+        "foundation",
+        "context:alpha"
+      ]
+    },
+    {
+      "id": "route:settings",
+      "kind": "route",
+      "routeId": "settings",
+      "route": "/settings",
+      "primaryRole": "admin",
+      "roles": [
+        {
+          "role": "admin",
+          "expect": "render"
+        },
+        {
+          "role": "employee",
+          "expect": "denied"
+        }
+      ],
+      "states": [
+        {
+          "id": "load",
+          "actions": []
+        }
+      ],
+      "contexts": [],
+      "owns": [
+        "web/src/app/pages/settings/**"
+      ],
+      "dependsOn": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "integration",
+      "kind": "integration",
+      "dependsOn": [
+        "context:alpha",
+        "route:home",
+        "route:settings"
+      ]
+    }
+  ]
+}

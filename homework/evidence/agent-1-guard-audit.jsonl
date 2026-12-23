@@ -1,0 +1,6 @@
+{"tool":"Bash","allow":true}
+{"tool":"Bash","allow":true}
+{"tool":"Edit","allow":false,"reason":"Edit: шлях поза workspace"}
+{"tool":"Bash","allow":true}
+{"tool":"Edit","allow":true}
+{"tool":"Bash","allow":true}

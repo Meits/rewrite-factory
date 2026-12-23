@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>rewrite-factory: результати</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<style>
+  :root { --bg:#f6f7f9; --card:#fff; --line:#e2e5ea; --text:#1d2330; --muted:#697386; --ok:#137a3a; --okbg:#e3f6ea; --bad:#b42318; --badbg:#fde8e6; --warn:#92580a; --warnbg:#fdf1dc; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:14px/1.45 -apple-system,Segoe UI,Roboto,Arial,sans-serif; background:var(--bg); color:var(--text); }
+  header { padding:16px 24px; background:var(--card); border-bottom:1px solid var(--line); display:flex; gap:24px; align-items:baseline; flex-wrap:wrap; }
+  h1 { margin:0; font-size:18px; }
+  .sub { color:var(--muted); }
+  nav { display:flex; gap:4px; margin-left:auto; }
+  nav button { border:1px solid var(--line); background:var(--card); padding:6px 14px; border-radius:6px; cursor:pointer; font:inherit; }
+  nav button[aria-selected=true] { background:var(--text); color:#fff; border-color:var(--text); }
+  main { padding:20px 24px; max-width:1200px; margin:0 auto; }
+  .stats { display:flex; gap:12px; margin-bottom:16px; flex-wrap:wrap; }
+  .stat { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:10px 16px; min-width:120px; }
+  .stat b { display:block; font-size:22px; }
+  .stat span { color:var(--muted); font-size:12px; }
+  table { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+  th, td { padding:9px 12px; text-align:left; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { font-size:12px; color:var(--muted); font-weight:600; background:#fafbfc; }
+  tr.row { cursor:pointer; }
+  tr.row:hover { background:#f3f6fb; }
+  .badge { display:inline-block; padding:2px 8px; border-radius:10px; font-size:12px; font-weight:600; }
+  .ACCEPTED, .PASS { background:var(--okbg); color:var(--ok); }
+  .REJECTED, .FAIL { background:var(--badbg); color:var(--bad); }
+  .NOT_EARNED, .NEVER_RAN { background:var(--warnbg); color:var(--warn); }
+  .mono { font-family:ui-monospace,Menlo,monospace; font-size:12px; }
+  .chain { display:flex; gap:4px; flex-wrap:wrap; }
+  .chip { border:0; font:inherit; font-size:12px; font-weight:600; padding:3px 8px; border-radius:6px; cursor:pointer; }
+  .chip[aria-pressed=true] { outline:2px solid var(--text); }
+  .detail { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:14px 16px; margin:12px 0; }
+  .detail h3 { margin:0 0 8px; font-size:14px; }
+  .detail ul { margin:6px 0 0; padding-left:18px; }
+  .empty { color:var(--muted); padding:24px; text-align:center; }
+  .cov { background:#eef3ff; border:1px solid #cfdcff; color:#2a4aa0; border-radius:8px; padding:8px 12px; margin:10px 0; font-size:13px; }
+  .imgs { display:flex; flex-direction:column; gap:14px; margin-top:10px; }
+  .imgs h4 { margin:0 0 6px; font-size:13px; }
+  .triplet { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+  .triplet figure { margin:0; }
+  .triplet figcaption { font-size:11px; color:var(--muted); margin-bottom:3px; }
+  .triplet img { width:100%; border:1px solid var(--line); background:#fff; }
+  #chain { font-size:12px; padding:2px 8px; border-radius:10px; }
+  .steps { display:flex; gap:4px; flex-wrap:wrap; margin:0 0 14px; }
+  .step { font-size:12px; padding:4px 10px; border-radius:6px; background:#eceff3; color:var(--muted); }
+  .step.done { background:var(--okbg); color:var(--ok); }
+  .step.now { background:var(--text); color:#fff; font-weight:600; }
+  .banner { padding:10px 14px; border-radius:8px; margin-bottom:14px; font-weight:600; }
+  .banner.running { background:var(--okbg); color:var(--ok); }
+  .banner.waiting-human { background:var(--warnbg); color:var(--warn); }
+  .banner.stalled { background:var(--badbg); color:var(--bad); }
+  .banner.finished { background:#eceff3; color:var(--text); }
+  .bar { height:8px; background:#eceff3; border-radius:4px; overflow:hidden; margin-top:6px; min-width:160px; }
+  .bar i { display:block; height:100%; background:var(--ok); }
+  .bar.hot i { background:var(--bad); }
+  .log { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:8px 12px; font:12px/1.6 ui-monospace,Menlo,monospace; max-height:260px; overflow:auto; }
+  .todo, .in-progress, .candidate, .gating, .STALE { background:#eceff3; color:var(--text); }
+  .blocked { background:var(--badbg); color:var(--bad); }
+  .parked { background:var(--warnbg); color:var(--warn); }
+  .err { background:var(--badbg); color:var(--bad); padding:10px 14px; border-radius:8px; margin-bottom:12px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>rewrite-factory</h1>
+  <span class="sub" id="meta"></span>
+  <span id="chain" class="badge"></span>
+  <nav role="tablist">
+    <button role="tab" id="tab-v2" aria-selected="false">v2</button>
+    <button role="tab" id="tab-run" aria-selected="false">Прогін</button>
+    <button role="tab" id="tab-cands" aria-selected="false">Кандидати</button>
+    <button role="tab" id="tab-self" aria-selected="false">Самоперевірка</button>
+  </nav>
+</header>
+<main id="main"></main>
+<script>
+const $ = (s) => document.querySelector(s);
+const el = (tag, props = {}, ...kids) => {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) {
+    if (k === 'class') n.className = v; else if (k.startsWith('on')) n.addEventListener(k.slice(2), v); else n.setAttribute(k, v);
+  }
+  for (const c of kids.flat()) n.append(c instanceof Node ? c : document.createTextNode(String(c)));
+  return n;
+};
+const badge = (v) => el('span', { class: 'badge ' + v }, v);
+const short = (s) => s.slice(0, 10);
+const when = (t) => new Date(t).toLocaleString('uk-UA');
+const get = async (p) => { const r = await fetch('/data/' + p); if (!r.ok) throw new Error(p + ': ' + r.status); return r.json(); };
+
+const state = { tab: null, open: null, gate: null };
+let timer = null;
+
+async function render() {
+  const main = $('#main'); main.replaceChildren();
+  $('#tab-cands').setAttribute('aria-selected', state.tab === 'cands');
+  $('#tab-self').setAttribute('aria-selected', state.tab === 'self');
+  $('#tab-run').setAttribute('aria-selected', state.tab === 'run');
+  $('#tab-v2').setAttribute('aria-selected', state.tab === 'v2');
+  clearInterval(timer);
+  // v2 за замовчуванням, якщо драйвер v2 уже писав стан; інакше старий вигляд.
+  if (state.tab === null) { const v = await fetch('/api/v2').then((x) => x.json()).catch(() => null); state.tab = v ? 'v2' : 'run'; $('#tab-v2').setAttribute('aria-selected', state.tab === 'v2'); $('#tab-run').setAttribute('aria-selected', state.tab === 'run'); }
+  if (state.tab === 'run') timer = setInterval(render, 5000);
+  if (state.tab === 'v2') timer = setInterval(render, 10000);
+  try { await (state.tab === 'v2' ? renderV2(main) : state.tab === 'run' ? renderRun(main) : state.tab === 'cands' ? renderCands(main) : renderSelf(main)); }
+  catch (e) { main.append(el('div', { class: 'err' }, 'Не вдалося прочитати Store: ' + e.message)); }
+}
+
+const ORDER = ['INIT', 'CAPTURING', 'CATALOG_REVIEW', 'SPEC_FROZEN', 'SCAFFOLD', 'SLICES', 'INTEGRATION', 'HOLDOUT', 'RELEASE_REVIEW', 'DONE'];
+const STEP = { INIT: 'Старт', CAPTURING: 'Знімок еталона', CATALOG_REVIEW: 'Каталог (людина)', SPEC_FROZEN: 'Специфікацію заморожено', SCAFFOLD: 'Каркас', SLICES: 'Зрізи', INTEGRATION: 'Інтеграція', HOLDOUT: 'Holdout', RELEASE_REVIEW: 'Реліз (людина)', DONE: 'Готово' };
+const HEALTH = { running: 'Іде: останній запис свіжий', 'waiting-human': 'Чекає на вас', stalled: 'Немає записів понад 3 хв: можливо, завис', finished: 'Прогін завершено' };
+const dur = (ms) => { const m = Math.round(ms / 60000); return m >= 60 ? Math.floor(m / 60) + ' год ' + (m % 60) + ' хв' : m + ' хв'; };
+const bar = (used, max) => { const f = Math.min(1, used / max); return el('div', { class: 'bar' + (f > 0.85 ? ' hot' : '') }, el('i', { style: 'width:' + Math.round(f * 100) + '%' })); };
+
+async function renderRun(main) {
+  const r = await fetch('/api/run').then((x) => x.json());
+  const p = r.progress;
+  if (!p) { $('#meta').textContent = ''; main.append(el('div', { class: 'empty' }, 'Прогону ще немає: файл run-progress.json у Store відсутній. Його створює драйвер при старті.')); return; }
+  $('#meta').textContent = 'прогін ' + p.runId;
+  main.append(el('div', { class: 'banner ' + r.health }, HEALTH[r.health] + (p.waitingFor ? ': ' + p.waitingFor : ''),
+    el('span', { class: 'sub' }, '  · останній запис ' + dur(Date.parse(r.now) - Date.parse(p.updatedAt)) + ' тому (' + when(p.updatedAt) + ')')));
+  const at = ORDER.indexOf(p.state);
+  main.append(el('div', { class: 'steps' }, ...ORDER.map((k, i) => el('span', { class: 'step' + (p.state === k ? ' now' : i < at ? ' done' : '') }, STEP[k]))));
+  if (p.state === 'STOPPED') main.append(el('div', { class: 'banner stalled' }, 'STOPPED: зупинено (бюджет або помилка), див. журнал нижче'));
+  const counts = {}; for (const s of p.slices) counts[s.status] = (counts[s.status] ?? 0) + 1;
+  const stat = (b, t, extra) => el('div', { class: 'stat' }, el('b', {}, b), el('span', {}, t), extra ?? '');
+  main.append(el('div', { class: 'stats' },
+    stat(dur(p.budget.usedMs) + ' / ' + dur(p.budget.maxMs), 'час проти бюджету', bar(p.budget.usedMs, p.budget.maxMs)),
+    stat(p.budget.usedAttempts + ' / ' + p.budget.maxAttempts, 'спроби проти бюджету', bar(p.budget.usedAttempts, p.budget.maxAttempts)),
+    stat((counts.ACCEPTED ?? 0) + ' / ' + p.slices.length, 'зрізів прийнято'),
+    stat(counts.blocked ?? 0, 'заблоковано (чекають вас)'),
+    ...(p.catalog ? [stat(p.catalog.covered + ' / ' + p.catalog.expected, 'повнота каталогу', bar(p.catalog.covered, p.catalog.expected))] : [])));
+  if (p.slices.length) {
+    const tbody = el('tbody');
+    for (const s of p.slices) tbody.append(el('tr', {}, el('td', {}, s.id), el('td', {}, badge(s.status)), el('td', {}, s.rounds + ' / 3'), el('td', {}, s.model ?? '—'), el('td', {}, s.lastGate ?? '—')));
+    main.append(el('table', {}, el('thead', {}, el('tr', {}, ...['Зріз', 'Статус', 'Раунд', 'Модель', 'Останні ворота'].map((h) => el('th', {}, h)))), tbody));
+  }
+  main.append(el('h4', {}, 'Журнал подій (останні ' + r.events.length + ')'));
+  main.append(el('div', { class: 'log' }, r.events.length ? r.events.slice().reverse().map((e) => el('div', {}, `${new Date(e.ts).toLocaleTimeString('uk-UA')}  ${e.type}  ${e.data ? JSON.stringify(e.data) : ''}`)) : 'подій немає'));
+}
+
+const ago = (iso, now) => { if (!iso) return '—'; const m = Math.max(0, Math.round((Date.parse(now) - Date.parse(iso)) / 60000)); return dur(m * 60000) + ' тому'; };
+
+const STAGE_V2 = { PREFLIGHT: 'Підготовка', FOUNDATION: 'Фундамент', BUILD: 'Сторінки', MATRIX: 'Матриця ролей', REQUESTS: 'Запити', CLUSTERS: 'Кластери', INTEGRATION: 'Інтеграція', HOLDOUT: 'Holdout', RELEASE_REVIEW: 'Ревʼю релізу', EXPORT: 'Експорт', DONE: 'Готово', STOPPED: 'Зупинено' };
+async function stageChain(main, v) {
+  const raw = await fetch('/data/events.jsonl').then((x) => (x.ok ? x.text() : '')).catch(() => '');
+  const ev = raw.split('\n').flatMap((l) => { try { const e = JSON.parse(l); return e.type === 'stage' ? [e] : []; } catch { return []; } }).sort((a, b) => a.ts.localeCompare(b.ts));
+  const seg = [];
+  for (const e of ev) { if (seg.length > 0 && seg[seg.length - 1].stage === e.data.to) continue; seg.push({ stage: e.data.to, at: Date.parse(e.ts) }); }
+  if (seg.length === 0) return;
+  const end = v.stage === 'DONE' || v.stage === 'STOPPED' ? seg[seg.length - 1].at : Date.parse(v.now);
+  main.append(el('div', { class: 'sub' }, 'Етапи прогону (за журналом подій, у порядку проходження; повтор етапу = повернення на нього)'),
+    el('div', { class: 'steps' }, ...seg.map((s, i) => {
+      const next = seg[i + 1]; const ms = (next ? next.at : end) - s.at; const last = i === seg.length - 1;
+      return el('span', { class: 'step' + (last && v.stage !== 'DONE' ? ' now' : ' done'), title: new Date(s.at).toLocaleString('uk-UA') }, (STAGE_V2[s.stage] ?? s.stage) + (last && v.stage === 'DONE' ? '' : ' · ' + dur(ms)));
+    })));
+}
+async function renderV2(main) {
+  const v = await fetch('/api/v2').then((x) => x.json());
+  if (!v) { $('#meta').textContent = ''; main.append(el('div', { class: 'empty' }, 'Драйвер v2 ще не писав driver-state.v2.json.')); return; }
+  $('#meta').textContent = 'драйвер v2 · оновлено ' + new Date(v.now).toLocaleTimeString('uk-UA');
+  await stageChain(main, v);
+  const c = v.counts;
+  const stat = (b, t) => el('div', { class: 'stat' }, el('b', {}, b), el('span', {}, t));
+  main.append(el('div', { class: 'stats' }, stat(v.stage, 'стадія'), stat(c.accepted + ' / ' + c.total, 'прийнято'), stat(v.parked ?? 0, 'parked'), stat(c.inProgress, 'в роботі'), stat(c.blocked, 'заблоковано'), stat(c.todo + ' з ' + c.total, 'todo'),
+    ...(v.minutesToDeadline === null || v.minutesToDeadline === undefined ? [] : [stat(v.minutesToDeadline + ' хв', 'до дедлайну')])));
+  if (v.debts && v.debts.total > 0) {
+    const d = v.debts.byClass;
+    main.append(el('div', { class: 'stats' }, stat(v.debts.total, 'боргів'), stat(d.red + ' (відкритих ' + v.debts.redOpen + ')', 'red'), stat(d.parity, 'parity'), stat(d.tests, 'tests'), stat(d.request, 'request')));
+  }
+  const tbody = el('tbody');
+  for (const u of v.units) {
+    const fails = el('td', {}, ...u.hardFail.map((g) => el('span', { class: 'badge FAIL', style: 'margin-right:4px' }, g)),
+      ...u.advisoryFail.map((g) => el('span', { class: 'badge NOT_EARNED', style: 'margin-right:4px', title: 'дорадчі ворота: вердикт не змінюють' }, g + ' (дорадч.)')));
+    if (!u.hardFail.length && !u.advisoryFail.length) fails.append('—');
+    tbody.append(el('tr', {}, el('td', { class: 'mono' }, u.id), el('td', {}, u.kind), el('td', {}, badge(u.status)), el('td', {}, String(u.rounds)), el('td', {}, u.model ?? '—'), fails,
+      el('td', { title: u.lastActivity ? when(u.lastActivity) : '' }, u.lastActivity ? when(u.lastActivity) + ' · ' + ago(u.lastActivity, v.now) : '—'),
+      el('td', {}, u.changedFiles === null ? '—' : String(u.changedFiles)),
+      el('td', {}, u.report ? el('a', { href: '/data/' + u.report, target: '_blank' }, 'report.json') : '—')));
+  }
+  main.append(el('table', {}, el('thead', {}, el('tr', {}, ...['Одиниця', 'Вид', 'Статус', 'Раунд', 'Модель', 'Перші непройдені ворота', 'Остання активність', 'Змінених файлів', 'Оцінка'].map((h) => el('th', {}, h)))), tbody));
+  if (v.debts && v.debts.items.length) {
+    const dbody = el('tbody');
+    for (const d of v.debts.items) {
+      dbody.append(el('tr', {}, el('td', { class: 'mono' }, d.unit), el('td', {}, d.gate), el('td', {}, badge(d.class === 'red' ? 'FAIL' : 'NOT_EARNED'), ' ' + d.class),
+        el('td', {}, ...d.evidence.slice(0, 3).map((e) => el('div', {}, e))),
+        el('td', {}, ...(d.images ?? []).map((u) => (u.startsWith('/data/') ? el('a', { href: u, target: '_blank', style: 'margin-right:6px' }, u.split('.').slice(-2, -1)[0]) : el('span', { class: 'mono', title: u }, '·')))),
+        el('td', {}, when(d.at))));
+    }
+    main.append(el('h4', {}, 'Борги (' + v.debts.items.length + ')'));
+    main.append(el('table', {}, el('thead', {}, el('tr', {}, ...['Одиниця', 'Ворота', 'Клас', 'Докази', 'Зображення', 'Коли'].map((h) => el('th', {}, h)))), dbody));
+  }
+}
+
+async function renderCands(main) {
+  const index = await get('index.json').catch(() => []);
+  $('#meta').textContent = index.length ? `кандидатів: ${index.length}` : '';
+  const count = (v) => index.filter((x) => x.verdict === v).length;
+  main.append(el('div', { class: 'stats' },
+    ...['ACCEPTED', 'REJECTED', 'NOT_EARNED'].map((v) => el('div', { class: 'stat' }, el('b', {}, count(v)), el('span', {}, v)))));
+  if (!index.length) { main.append(el('div', { class: 'empty' }, 'У Store ще немає кандидатів (index.json порожній або відсутній).')); return; }
+  const rows = [...index].sort((a, b) => b.ts.localeCompare(a.ts));
+  const tbody = el('tbody');
+  for (const r of rows) {
+    tbody.append(el('tr', { class: 'row', onclick: () => { state.open = state.open === r.sha + r.runId ? null : r.sha + r.runId; state.gate = null; render(); } },
+      el('td', {}, badge(r.verdict)), el('td', {}, r.runId), el('td', { class: 'mono' }, short(r.sha)),
+      el('td', {}, r.firstStop ?? '—'), el('td', {}, r.controlTampered ? 'Control змінено' : ''), el('td', {}, when(r.ts))));
+    if (state.open === r.sha + r.runId) tbody.append(el('tr', {}, el('td', { colspan: 6 }, await detail(r))));
+  }
+  main.append(el('table', {}, el('thead', {}, el('tr', {}, ...['Вердикт', 'Запуск', 'SHA', 'Зупинка на', 'Цілісність', 'Час'].map((h) => el('th', {}, h)))), tbody));
+}
+
+async function detail(r) {
+  const rep = await get(r.sha + '/' + r.runId + '/report.json');
+  const by = Object.fromEntries(rep.gates.map((g) => [g.gate, g]));
+  const chain = el('div', { class: 'chain' }, ...rep.expectedGates.map((id) => {
+    const g = by[id]; const st = g ? g.status : 'NEVER_RAN';
+    return el('button', { class: 'chip ' + st, 'aria-pressed': state.gate === id, onclick: (e) => { e.stopPropagation(); state.gate = state.gate === id ? null : id; render(); } }, id);
+  }));
+  const box = el('div', {}, el('div', { class: 'sub' }, 'Ворота за порядком вартості (клік: докази)'), chain);
+  if (rep.coverage) box.append(el('div', { class: 'cov' }, `Покриття: ${rep.coverage.kind} (${rep.coverage.dimension}). Видимі ширини: ${rep.coverage.visibleWidths.join(', ')} px; прихованих розмірів: ${rep.coverage.hiddenWidthsCount}; суцільний прохід: ${rep.coverage.continuumSweep ? 'виконується (GS)' : 'не виконується'}. ${rep.coverage.note}.`));
+  const sel = state.gate && by[state.gate];
+  if (sel) box.append(el('div', { class: 'detail' }, el('h3', {}, sel.gate + ' ', badge(sel.status)), el('ul', {}, ...sel.evidence.map((e) => el('li', {}, e)))));
+  const groups = {};
+  for (const a of rep.artifacts ?? []) { const m = a.match(/^images\/(.+)\.(ref|got|diff)\.png$/); if (m) (groups[m[1]] ??= {})[m[2]] = a; }
+  const names = Object.keys(groups);
+  if (names.length) {
+    const wrap = el('div', { class: 'imgs' }, el('div', { class: 'sub' }, 'Розбіжності на видимих розмірах (еталон | кандидат | різниця); для holdout і проходу зображення не зберігаються'));
+    for (const n of names) {
+      const g = groups[n];
+      const fig = (k, t) => g[k] ? el('figure', {}, el('figcaption', {}, t), el('img', { src: `/data/${r.sha}/${r.runId}/${g[k]}`, loading: 'lazy', alt: t })) : el('figure', {}, el('figcaption', {}, t + ': немає'));
+      wrap.append(el('div', {}, el('h4', {}, n.replaceAll('__', ' · ')), el('div', { class: 'triplet' }, fig('ref', 'еталон'), fig('got', 'кандидат'), fig('diff', 'різниця'))));
+    }
+    box.append(wrap);
+  }
+  return box;
+}
+
+async function renderSelf(main) {
+  const sc = await get('selfcheck.json').catch(() => null);
+  if (!sc) { main.append(el('div', { class: 'empty' }, 'Результатів самоперевірки немає (selfcheck.json відсутній).')); return; }
+  const allOk = sc.rows.every((r) => r.ok && (r.ablation ? r.ablation.ok : true));
+  $('#meta').textContent = 'самоперевірка від ' + when(sc.ts);
+  main.append(el('div', { class: 'stats' },
+    el('div', { class: 'stat' }, el('b', {}, allOk ? 'усе як очікувано' : 'є провали'), el('span', {}, 'набір з ' + sc.rows.length + ' кейсів'))));
+  const tbody = el('tbody');
+  for (const r of sc.rows) tbody.append(el('tr', {},
+    el('td', {}, r.ok ? '✓' : '✗'), el('td', {}, r.defect), el('td', {}, r.describe), el('td', {}, badge(r.verdict)),
+    el('td', {}, r.firstFail ?? '—'), el('td', {}, r.expectedFirstFail ?? '—'),
+    el('td', {}, r.ablation ? el('span', {}, r.ablation.disabled.join('+') + ' → ', badge(r.ablation.verdict)) : '—')));
+  main.append(el('table', {}, el('thead', {}, el('tr', {}, ...['', 'Кейс', 'Опис', 'Вердикт', 'Зупинка', 'Очікували', 'Вимкнули ворота'].map((h) => el('th', {}, h)))), tbody));
+}
+
+fetch('/api/verify').then((r) => r.json()).then((c) => {
+  const n = $('#chain');
+  if (c.ok) { n.className = 'badge PASS'; n.textContent = `журнал: ланцюжок цілий (${c.events})`; }
+  else { n.className = 'badge FAIL'; n.textContent = `журнал: ланцюжок порушено на події ${c.brokenAt} (${c.reason})`; }
+}).catch(() => undefined);
+$('#tab-v2').addEventListener('click', () => { state.tab = 'v2'; render(); });
+$('#tab-run').addEventListener('click', () => { state.tab = 'run'; render(); });
+$('#tab-cands').addEventListener('click', () => { state.tab = 'cands'; render(); });
+$('#tab-self').addEventListener('click', () => { state.tab = 'self'; render(); });
+render();
+</script>
+</body>
+</html>

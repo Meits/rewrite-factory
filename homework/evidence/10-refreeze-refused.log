@@ -1,0 +1,3 @@
+$ node homework/scenario.ts freeze
+Control уже заморожено: повторний freeze заборонено
+exit=3

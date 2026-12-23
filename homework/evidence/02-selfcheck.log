@@ -1,0 +1,22 @@
+OK   good            ACCEPTED    null 
+OK   shift-button    REJECTED    G5    вимкнули G5+G6+G7+G8+GS → ACCEPTED
+OK   hidden-column   REJECTED    G5    вимкнули G5+G6+G7+G8+GS → ACCEPTED
+OK   menu-broken     REJECTED    G6    вимкнули G6+G7+G8 → ACCEPTED
+OK   height-23       REJECTED    G6    вимкнули G6+G7+G8+GS → ACCEPTED
+OK   holdout-only    REJECTED    G8    вимкнули G8+GS → ACCEPTED
+OK   api-shape       REJECTED    G4    вимкнули G4 → ACCEPTED
+OK   weak-test       REJECTED    G3    вимкнули G3 → ACCEPTED
+OK   asset-reencoded REJECTED    GA    вимкнули GA → ACCEPTED
+OK   midwidth-break  REJECTED    GS    вимкнули GS → ACCEPTED
+OK   quality-smell   REJECTED    GQ    вимкнули GQ → ACCEPTED
+OK   quality-config-tamper REJECTED    G0    вимкнули G0+GQ → ACCEPTED
+OK   copy-cheat      REJECTED    G1    вимкнули G1 → ACCEPTED
+OK   dist-cheat      REJECTED    G1    вимкнули G1 → ACCEPTED
+OK   good-v2         ACCEPTED    null 
+OK   foreign-file    REJECTED    GO    вимкнули GO → ACCEPTED
+OK   dropped-column  REJECTED    GD    вимкнули GD → ACCEPTED
+OK   infra-missing   INFRA_ERROR GQ    вимкнули GQ → ACCEPTED
+OK   candidate-fail  REJECTED    GQ    вимкнули GQ → ACCEPTED
+OK   no-reference    NOT_EARNED  G5   
+OK   control-tamper  NOT_EARNED  null 
+exit=0

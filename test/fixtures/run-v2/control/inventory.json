@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "profile": "fx",
+  "files": [
+    {
+      "path": "lib/a.js"
+    },
+    {
+      "path": "app/page.js"
+    },
+    {
+      "path": "app/settings/page.js"
+    },
+    {
+      "path": "README.md"
+    }
+  ]
+}

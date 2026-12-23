@@ -1,0 +1,11 @@
+[
+  { "source": "server.mjs", "kind": "api", "unit": "context:employees", "mode": "executor" },
+  { "source": "lib/store.mjs", "kind": "lib", "unit": "context:employees", "mode": "executor" },
+  { "source": "pages/home.html", "kind": "page", "unit": "route:home", "mode": "executor" },
+  { "source": "pages/login.html", "kind": "page", "unit": "route:login", "mode": "executor" },
+  { "source": "tests/auth.test.mjs", "kind": "test", "unit": "context:employees", "mode": "executor" },
+  { "source": "tests/employees.test.mjs", "kind": "test", "unit": "context:employees", "mode": "executor" },
+  { "source": "tests/helper.mjs", "kind": "test-support", "unit": "context:employees", "mode": "executor" },
+  { "source": "data/employees.json", "kind": "other", "unit": null, "mode": "excluded", "reason": "початкові рядки таблиці: потрапляють у ціль міграцією, а не перекладом коду" },
+  { "source": "package.json", "kind": "config", "unit": null, "mode": "excluded", "reason": "маніфест оригіналу, не код" }
+]

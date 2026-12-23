@@ -1,0 +1,27 @@
+[
+  {
+    "source": "lib/a.js",
+    "kind": "lib",
+    "unit": "context:alpha",
+    "mode": "executor"
+  },
+  {
+    "source": "app/page.js",
+    "kind": "page",
+    "unit": "route:home",
+    "mode": "executor"
+  },
+  {
+    "source": "app/settings/page.js",
+    "kind": "page",
+    "unit": "route:settings",
+    "mode": "executor"
+  },
+  {
+    "source": "README.md",
+    "kind": "doc",
+    "unit": null,
+    "mode": "excluded",
+    "reason": "документація оригіналу, не код"
+  }
+]

@@ -1,0 +1,3 @@
+{ "version": 1, "profile": "calibration", "files": [
+  { "path": "server.mjs" }, { "path": "lib/store.mjs" }, { "path": "pages/home.html" }, { "path": "pages/login.html" },
+  { "path": "data/employees.json" }, { "path": "tests/auth.test.mjs" }, { "path": "tests/employees.test.mjs" }, { "path": "tests/helper.mjs" }, { "path": "package.json" } ] }

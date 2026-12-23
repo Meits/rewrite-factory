@@ -1,0 +1,25 @@
+{
+  "name": "rewrite-factory",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Фабрика переписування проєкту на інший стек: оракул = працюючий оригінал, вердикт виносить код",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "test": "node --test \"test/**/*.test.ts\"",
+    "typecheck": "tsc --noEmit",
+    "factory": "node src/shell/cli.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/pngjs": "^6.0.5",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "pixelmatch": "^8.0.0",
+    "playwright-core": "^1.66.1",
+    "pngjs": "^7.0.0"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "catalogReview": {
+    "by": "fixture"
+  },
+  "catalogV2": {
+    "catalogSha256": "2fe81f4004e2b3630c750381f312817fffbc6fd48e24d553bd4a09236b62271b",
+    "mappingSha256": "0aeeead45ee168dacf085c5a6f087dd5ef5a6bb88670c271d38c3a701e9091a6",
+    "approvedBy": "fixture",
+    "at": "2026-12-22"
+  }
+}
