@@ -1,0 +1,38 @@
+{
+  "id": "taskboard",
+  "sources": [
+    {
+      "role": "mono",
+      "path": "<work>/taskboard-next"
+    }
+  ],
+  "target": {
+    "stack": "laravel13-angular19",
+    "description": "таск-менеджер: Next.js -> Laravel 13 + Angular 19",
+    "roles": [
+      "superadmin"
+    ]
+  },
+  "reference": {
+    "baseUrl": "http://127.0.0.1:5310",
+    "commit": "38375c0cbbf96565af23995be797e035bdf25105"
+  },
+  "data": {
+    "kind": "synthetic",
+    "note": "вигадані дані, example.test"
+  },
+  "budget": {
+    "maxAttempts": 40,
+    "maxMs": 28800000
+  },
+  "visibleViewports": [
+    1440
+  ],
+  "concurrency": {
+    "agents": 2,
+    "evals": 1
+  },
+  "export": {
+    "dir": "<work>/taskboard-export"
+  }
+}

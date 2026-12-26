@@ -1,0 +1,5811 @@
+
+> rewrite-factory@0.1.0 test
+> node --test "test/**/*.test.ts"
+
+TAP version 13
+# Subtest: A/A sweep: ключі лише ролей зі звуженого sweep, знімків інших ролей не шукає
+ok 1 - A/A sweep: ключі лише ролей зі звуженого sweep, знімків інших ролей не шукає
+  ---
+  duration_ms: 6.330708
+  type: 'test'
+  ...
+# Subtest: A/A sweep без звуження шукає всі ролі і падає на відсутньому знімку (це не мовчазний пропуск)
+ok 2 - A/A sweep без звуження шукає всі ролі і падає на відсутньому знімку (це не мовчазний пропуск)
+  ---
+  duration_ms: 3.271958
+  type: 'test'
+  ...
+# Subtest: A/A sweep: розбіжність структури в межах ролі ловиться
+ok 3 - A/A sweep: розбіжність структури в межах ролі ловиться
+  ---
+  duration_ms: 3.584459
+  type: 'test'
+  ...
+# Subtest: baseline: змінені й нові файли видно, незмінні та залежності ні; повторний знімок не перезаписує
+ok 4 - baseline: змінені й нові файли видно, незмінні та залежності ні; повторний знімок не перезаписує
+  ---
+  duration_ms: 128.497667
+  type: 'test'
+  ...
+# Subtest: killByMarker вбиває процес за прапорцем у командному рядку
+ok 5 - killByMarker вбиває процес за прапорцем у командному рядку
+  ---
+  duration_ms: 157.372
+  type: 'test'
+  ...
+# Subtest: capture: завислий браузер = повернення за бюджет, процес убито, незняте позначене TIMEOUT
+ok 6 - capture: завислий браузер = повернення за бюджет, процес убито, незняте позначене TIMEOUT
+  ---
+  duration_ms: 356.926667
+  type: 'test'
+  ...
+# Subtest: capture: еталон (readOnly) на перевищенні бюджету кидає TIMEOUT capture
+ok 7 - capture: еталон (readOnly) на перевищенні бюджету кидає TIMEOUT capture
+  ---
+  duration_ms: 202.21425
+  type: 'test'
+  ...
+# Subtest: слоти: паралельні оцінки отримують різні слоти, зайва чекає, main окремо
+ok 8 - слоти: паралельні оцінки отримують різні слоти, зайва чекає, main окремо
+  ---
+  duration_ms: 290.374583
+  type: 'test'
+  ...
+# Subtest: G2 у слоті: залежності не перестворюються без зміни lock, зайве зникає, зміна lock перестворює, повернений lock береться з кешу
+ok 9 - G2 у слоті: залежності не перестворюються без зміни lock, зайве зникає, зміна lock перестворює, повернений lock береться з кешу
+  ---
+  duration_ms: 767.161542
+  type: 'test'
+  ...
+# Subtest: prepareSlot не чіпає каталоги залежностей і не читає їх
+ok 10 - prepareSlot не чіпає каталоги залежностей і не читає їх
+  ---
+  duration_ms: 211.534625
+  type: 'test'
+  ...
+# Subtest: cloneCachedDeps: клон з кешу лише коли каталогу немає, install не запускається
+ok 11 - cloneCachedDeps: клон з кешу лише коли каталогу немає, install не запускається
+  ---
+  duration_ms: 281.77025
+  type: 'test'
+  ...
+# Subtest: gc: слоти scratch/slot-* видаляються без залишків у target/.git/worktrees
+ok 12 - gc: слоти scratch/slot-* видаляються без залишків у target/.git/worktrees
+  ---
+  duration_ms: 283.186792
+  type: 'test'
+  ...
+# Subtest: після gc слот створюється знову: BuildSlots чистить застарілу реєстрацію worktree
+ok 13 - після gc слот створюється знову: BuildSlots чистить застарілу реєстрацію worktree
+  ---
+  duration_ms: 214.431084
+  type: 'test'
+  ...
+# Subtest: calibrationOk: збіг sha = null
+ok 14 - calibrationOk: збіг sha = null
+  ---
+  duration_ms: 56.025875
+  type: 'test'
+  ...
+# Subtest: calibrationOk: правка src = причина
+ok 15 - calibrationOk: правка src = причина
+  ---
+  duration_ms: 16.599125
+  type: 'test'
+  ...
+# Subtest: calibrationOk: правка prompts = причина
+ok 16 - calibrationOk: правка prompts = причина
+  ---
+  duration_ms: 14.102208
+  type: 'test'
+  ...
+# Subtest: calibrationOk: файлу немає = причина
+ok 17 - calibrationOk: файлу немає = причина
+  ---
+  duration_ms: 1.350708
+  type: 'test'
+  ...
+# Subtest: calibrationOk: зіпсований файл = причина
+ok 18 - calibrationOk: зіпсований файл = причина
+  ---
+  duration_ms: 1.285625
+  type: 'test'
+  ...
+# Subtest: Secure-cookie еталона через проксі web на http://127.0.0.1: логін фабрики і Chrome дають залогінену сторінку
+ok 19 - Secure-cookie еталона через проксі web на http://127.0.0.1: логін фабрики і Chrome дають залогінену сторінку
+  ---
+  duration_ms: 13962.420917
+  type: 'test'
+  ...
+# Subtest: calibrate fake: усі одиниці до DONE, запис calibration.json
+ok 20 - calibrate fake: усі одиниці до DONE, запис calibration.json
+  ---
+  duration_ms: 11677.687167
+  type: 'test'
+  ...
+# Subtest: частковий запуск зливається з чернеткою: чужі зрізи лишаються, повторні заміщуються за id
+ok 21 - частковий запуск зливається з чернеткою: чужі зрізи лишаються, повторні заміщуються за id
+  ---
+  duration_ms: 0.835083
+  type: 'test'
+  ...
+# Subtest: порожня попередня чернетка: результат = нові зрізи
+ok 22 - порожня попередня чернетка: результат = нові зрізи
+  ---
+  duration_ms: 0.086
+  type: 'test'
+  ...
+# Subtest: ledger детермінізму: карусель з таймером знімається стабільно лише із заморозкою
+ok 23 - ledger детермінізму: карусель з таймером знімається стабільно лише із заморозкою
+  ---
+  duration_ms: 46710.578792
+  type: 'test'
+  ...
+# Subtest: lazy-зображення нижче першого екрана підвантажується й потрапляє в список активів
+ok 24 - lazy-зображення нижче першого екрана підвантажується й потрапляє в список активів
+  ---
+  duration_ms: 3577.537125
+  type: 'test'
+  ...
+# Subtest: захист від порожнього проходу: лишився плейсхолдер завантаження = знімок не приймається; rAF не заморожується за замовчуванням
+ok 25 - захист від порожнього проходу: лишився плейсхолдер завантаження = знімок не приймається; rAF не заморожується за замовчуванням
+  ---
+  duration_ms: 9327.277459
+  type: 'test'
+  ...
+# Subtest: інваріант ключів: множина v1 = множина розгорнутого v2
+ok 26 - інваріант ключів: множина v1 = множина розгорнутого v2
+  ---
+  duration_ms: 1.923667
+  type: 'test'
+  ...
+# Subtest: розгортання повертає ті самі v1-зрізи (без втрат volatile і станів)
+ok 27 - розгортання повертає ті самі v1-зрізи (без втрат volatile і станів)
+  ---
+  duration_ms: 0.354167
+  type: 'test'
+  ...
+# Subtest: denied береться лише з probe: роль без зрізу і не 200
+ok 28 - denied береться лише з probe: роль без зрізу і не 200
+  ---
+  duration_ms: 0.443708
+  type: 'test'
+  ...
+# Subtest: міграція зупиняється: render у каталозі, 307 у probe
+ok 29 - міграція зупиняється: render у каталозі, 307 у probe
+  ---
+  duration_ms: 0.255875
+  type: 'test'
+  ...
+# Subtest: міграція зупиняється: різні шляхи в ролей одного маршруту
+ok 30 - міграція зупиняється: різні шляхи в ролей одного маршруту
+  ---
+  duration_ms: 0.06525
+  type: 'test'
+  ...
+# Subtest: міграція зупиняється: різний volatile у ролей
+ok 31 - міграція зупиняється: різний volatile у ролей
+  ---
+  duration_ms: 0.057417
+  type: 'test'
+  ...
+# Subtest: міграція зупиняється: стан з одним id, але різними діями
+ok 32 - міграція зупиняється: стан з одним id, але різними діями
+  ---
+  duration_ms: 0.055083
+  type: 'test'
+  ...
+# Subtest: міграція зупиняється: id без ролі
+ok 33 - міграція зупиняється: id без ролі
+  ---
+  duration_ms: 0.049084
+  type: 'test'
+  ...
+# Subtest: probe 200 без зрізу не вигадується: потрапляє у uncoveredRenderCells
+ok 34 - probe 200 без зрізу не вигадується: потрапляє у uncoveredRenderCells
+  ---
+  duration_ms: 12.95225
+  type: 'test'
+  ...
+# Subtest: чернетка контекстів дає context-одиниці і залежності маршруту; без неї їх немає
+ok 35 - чернетка контекстів дає context-одиниці і залежності маршруту; без неї їх немає
+  ---
+  duration_ms: 18.404584
+  type: 'test'
+  ...
+# Subtest: основна роль: та, що бачить найбільше станів
+ok 36 - основна роль: та, що бачить найбільше станів
+  ---
+  duration_ms: 0.220292
+  type: 'test'
+  ...
+# Subtest: CLI: пише catalog.json і migration-report.json, рядок підсумку
+ok 37 - CLI: пише catalog.json і migration-report.json, рядок підсумку
+  ---
+  duration_ms: 34.948292
+  type: 'test'
+  ...
+# Subtest: таблиця сторінка×роль: знято, нестабільно, недоступно, відсутнє
+ok 38 - таблиця сторінка×роль: знято, нестабільно, недоступно, відсутнє
+  ---
+  duration_ms: 0.757417
+  type: 'test'
+  ...
+# Subtest: HTML екранується: шлях із розміткою не потрапляє сирим
+ok 39 - HTML екранується: шлях із розміткою не потрапляє сирим
+  ---
+  duration_ms: 0.121583
+  type: 'test'
+  ...
+# Subtest: sweepScope: звужує зрізи до ролей; без ролей каталог як є
+ok 40 - sweepScope: звужує зрізи до ролей; без ролей каталог як є
+  ---
+  duration_ms: 3.788959
+  type: 'test'
+  ...
+# Subtest: каталог: два маршрути одного шаблону дають одну одиницю й один приклад
+ok 41 - каталог: два маршрути одного шаблону дають одну одиницю й один приклад
+  ---
+  duration_ms: 1.313292
+  type: 'test'
+  ...
+# Subtest: каталог: ролі, стани й контексти прикладу додаються до першої одиниці, суперечність записується
+ok 42 - каталог: ролі, стани й контексти прикладу додаються до першої одиниці, суперечність записується
+  ---
+  duration_ms: 0.3245
+  type: 'test'
+  ...
+# Subtest: роутер: guard зі списком ролей render, перенаправлення з еталона, без нього запит
+ok 43 - роутер: guard зі списком ролей render, перенаправлення з еталона, без нього запит
+  ---
+  duration_ms: 0.6095
+  type: 'test'
+  ...
+# Subtest: роутер: заглушки, guard і app.routes.ts компілюються tsc
+ok 44 - роутер: заглушки, guard і app.routes.ts компілюються tsc
+  ---
+  duration_ms: 701.936
+  type: 'test'
+  ...
+# Subtest: foundation: app.routes.ts і guard за каталогом, дубль шаблону не дає другого запису
+ok 45 - foundation: app.routes.ts і guard за каталогом, дубль шаблону не дає другого запису
+  ---
+  duration_ms: 350.160458
+  type: 'test'
+  ...
+# Subtest: status: «сторінок: N (прикладів того ж шаблону: M)»
+ok 46 - status: «сторінок: N (прикладів того ж шаблону: M)»
+  ---
+  duration_ms: 19.87675
+  type: 'test'
+  ...
+# Subtest: parsePhpstan: табличний
+ok 47 - parsePhpstan: табличний
+  ---
+  duration_ms: 2.525625
+  type: 'test'
+  ...
+# Subtest: parsePhpstan: табличний, зліплений через |
+ok 48 - parsePhpstan: табличний, зліплений через |
+  ---
+  duration_ms: 0.2465
+  type: 'test'
+  ...
+# Subtest: parsePhpstan: json
+ok 49 - parsePhpstan: json
+  ---
+  duration_ms: 0.194875
+  type: 'test'
+  ...
+# Subtest: parsePhpstan: json, зліплений через |
+ok 50 - parsePhpstan: json, зліплений через |
+  ---
+  duration_ms: 0.09
+  type: 'test'
+  ...
+# Subtest: parsePhpstan: json обірваний
+ok 51 - parsePhpstan: json обірваний
+  ---
+  duration_ms: 0.21525
+  type: 'test'
+  ...
+# Subtest: parsePhpstan: плоский
+ok 52 - parsePhpstan: плоский
+  ---
+  duration_ms: 0.065291
+  type: 'test'
+  ...
+# Subtest: GQ: до 60 рядків phpstan і підсумок
+ok 53 - GQ: до 60 рядків phpstan і підсумок
+  ---
+  duration_ms: 0.656666
+  type: 'test'
+  ...
+# Subtest: PASS ворота друкуються без деталей, усе PASS = allPass
+ok 54 - PASS ворота друкуються без деталей, усе PASS = allPass
+  ---
+  duration_ms: 0.183
+  type: 'test'
+  ...
+# Subtest: дорадчі ворота не впливають на підсумок
+ok 55 - дорадчі ворота не впливають на підсумок
+  ---
+  duration_ms: 0.556916
+  type: 'test'
+  ...
+# Subtest: G4: обміни групуються, diff до 40 рядків
+ok 56 - G4: обміни групуються, diff до 40 рядків
+  ---
+  duration_ms: 1.04925
+  type: 'test'
+  ...
+# Subtest: bodyDiff: порядок ключів не важить, однакові тіла дають порожній diff
+ok 57 - bodyDiff: порядок ключів не важить, однакові тіла дають порожній diff
+  ---
+  duration_ms: 0.195458
+  type: 'test'
+  ...
+# Subtest: keyWidth: home:load:1440: 12 px
+ok 58 - keyWidth: home:load:1440: 12 px
+  ---
+  duration_ms: 0.107708
+  type: 'test'
+  ...
+# Subtest: keyWidth: home__load__375
+ok 59 - keyWidth: home__load__375
+  ---
+  duration_ms: 0.030375
+  type: 'test'
+  ...
+# Subtest: keyWidth: текст без ключа
+ok 60 - keyWidth: текст без ключа
+  ---
+  duration_ms: 0.064375
+  type: 'test'
+  ...
+# Subtest: пікселі: закриті ширини, holdout і PNG на закритих ширинах не друкуються
+ok 61 - пікселі: закриті ширини, holdout і PNG на закритих ширинах не друкуються
+  ---
+  duration_ms: 0.197
+  type: 'test'
+  ...
+# Subtest: G3: ні holdout, ні private, ні акаунтів у виводі
+ok 62 - G3: ні holdout, ні private, ні акаунтів у виводі
+  ---
+  duration_ms: 0.102042
+  type: 'test'
+  ...
+# Subtest: G4: ні holdout, ні private, ні акаунтів у виводі
+ok 63 - G4: ні holdout, ні private, ні акаунтів у виводі
+  ---
+  duration_ms: 0.098459
+  type: 'test'
+  ...
+# Subtest: G5: ні holdout, ні private, ні акаунтів у виводі
+ok 64 - G5: ні holdout, ні private, ні акаунтів у виводі
+  ---
+  duration_ms: 0.03675
+  type: 'test'
+  ...
+# Subtest: GQ: ні holdout, ні private, ні акаунтів у виводі
+ok 65 - GQ: ні holdout, ні private, ні акаунтів у виводі
+  ---
+  duration_ms: 0.062083
+  type: 'test'
+  ...
+# Subtest: GO: ні holdout, ні private, ні акаунтів у виводі
+ok 66 - GO: ні holdout, ні private, ні акаунтів у виводі
+  ---
+  duration_ms: 0.051542
+  type: 'test'
+  ...
+# Subtest: GM: ні holdout, ні private, ні акаунтів у виводі
+ok 67 - GM: ні holdout, ні private, ні акаунтів у виводі
+  ---
+  duration_ms: 0.028417
+  type: 'test'
+  ...
+# Subtest: parseCheckArgs і runDirFromCwd
+ok 68 - parseCheckArgs і runDirFromCwd
+  ---
+  duration_ms: 0.375084
+  type: 'test'
+  ...
+# Subtest: група процесів: таймаут гасить усю групу, включно з нащадком
+ok 69 - група процесів: таймаут гасить усю групу, включно з нащадком
+  ---
+  duration_ms: 1579.512958
+  type: 'test'
+  ...
+# Subtest: група процесів: killAllAgents() гасить усі живі групи
+ok 70 - група процесів: killAllAgents() гасить усі живі групи
+  ---
+  duration_ms: 264.515084
+  type: 'test'
+  ...
+# Subtest: killAllAgents без живих груп = 0
+ok 71 - killAllAgents без живих груп = 0
+  ---
+  duration_ms: 0.286292
+  type: 'test'
+  ...
+# Subtest: невалідний JSON, порожня відповідь, збій процесу = помилка, не PASS
+ok 72 - невалідний JSON, порожня відповідь, збій процесу = помилка, не PASS
+  ---
+  duration_ms: 226.670125
+  type: 'test'
+  ...
+# Subtest: таймаут = помилка
+ok 73 - таймаут = помилка
+  ---
+  duration_ms: 309.120917
+  type: 'test'
+  ...
+# Subtest: знахідки без file:line, з вигаданим шляхом чи поза каталогом відкидаються
+ok 74 - знахідки без file:line, з вигаданим шляхом чи поза каталогом відкидаються
+  ---
+  duration_ms: 71.072541
+  type: 'test'
+  ...
+# Subtest: вердикт у markdown-огорожі приймається; команда відтворює справжню знахідку і не відтворює хибну
+ok 75 - вердикт у markdown-огорожі приймається; команда відтворює справжню знахідку і не відтворює хибну
+  ---
+  duration_ms: 159.08375
+  type: 'test'
+  ...
+# Subtest: PASS без знахідок = порожній перелік
+ok 76 - PASS без знахідок = порожній перелік
+  ---
+  duration_ms: 39.0565
+  type: 'test'
+  ...
+# Subtest: G9 з реальною знахідкою = REJECTED
+ok 77 - G9 з реальною знахідкою = REJECTED
+  ---
+  duration_ms: 102.2335
+  type: 'test'
+  ...
+# Subtest: verdict FAIL без жодної перевірної знахідки = помилка, а не тихий PASS
+ok 78 - verdict FAIL без жодної перевірної знахідки = помилка, а не тихий PASS
+  ---
+  duration_ms: 0.20925
+  type: 'test'
+  ...
+# Subtest: обсяг рев'ю: знахідка поза змінюваними файлами відкидається, у межах обсягу лишається
+ok 79 - обсяг рев'ю: знахідка поза змінюваними файлами відкидається, у межах обсягу лишається
+  ---
+  duration_ms: 6.291
+  type: 'test'
+  ...
+# Subtest: clusterFailures: один компонент у різних маршрутах = один кластер
+ok 80 - clusterFailures: один компонент у різних маршрутах = один кластер
+  ---
+  duration_ms: 1.011958
+  type: 'test'
+  ...
+# Subtest: clusterFailures: різні ворота того самого компонента = різні кластери
+ok 81 - clusterFailures: різні ворота того самого компонента = різні кластери
+  ---
+  duration_ms: 0.208
+  type: 'test'
+  ...
+# Subtest: clusterFailures: невідомий компонент і невідомий власник йдуть на shared-ui
+ok 82 - clusterFailures: невідомий компонент і невідомий власник йдуть на shared-ui
+  ---
+  duration_ms: 0.126458
+  type: 'test'
+  ...
+# Subtest: clusterFailures: більші кластери першими, власник з таблиці
+ok 83 - clusterFailures: більші кластери першими, власник з таблиці
+  ---
+  duration_ms: 0.062667
+  type: 'test'
+  ...
+# Subtest: clusterFailures: порожній вхід
+ok 84 - clusterFailures: порожній вхід
+  ---
+  duration_ms: 0.136792
+  type: 'test'
+  ...
+# Subtest: refOfEvidence: елемент <app-sidebar class="x"> зсунуто 
+ok 85 - refOfEvidence: елемент <app-sidebar class="x"> зсунуто 
+  ---
+  duration_ms: 0.359209
+  type: 'test'
+  ...
+# Subtest: refOfEvidence: web/src/app/shared/sidebar.component.ts:
+ok 86 - refOfEvidence: web/src/app/shared/sidebar.component.ts:
+  ---
+  duration_ms: 0.448292
+  type: 'test'
+  ...
+# Subtest: refOfEvidence: <div> без дефіса і без файлу
+ok 87 - refOfEvidence: <div> без дефіса і без файлу
+  ---
+  duration_ms: 0.109083
+  type: 'test'
+  ...
+# Subtest: failuresFromResults: PASS і NEVER_RAN пропускаються, рядки з посиланням дають окремі збої
+ok 88 - failuresFromResults: PASS і NEVER_RAN пропускаються, рядки з посиланням дають окремі збої
+  ---
+  duration_ms: 1.494042
+  type: 'test'
+  ...
+# Subtest: допуск 0.5 px: 0.4 px проходить, 0.6 px ні
+ok 89 - допуск 0.5 px: 0.4 px проходить, 0.6 px ні
+  ---
+  duration_ms: 1.280583
+  type: 'test'
+  ...
+# Subtest: G7: 0.4 px PASS, 0.6 px FAIL; набір порогів без нових полів лишається суворим
+ok 90 - G7: 0.4 px PASS, 0.6 px FAIL; набір порогів без нових полів лишається суворим
+  ---
+  duration_ms: 102.635625
+  type: 'test'
+  ...
+# Subtest: стилі не мають допуску: розбіжність кольору = FAIL у G7
+ok 91 - стилі не мають допуску: розбіжність кольору = FAIL у G7
+  ---
+  duration_ms: 46.390125
+  type: 'test'
+  ...
+# Subtest: A/A-нестабільний ключ не дає піксельного FAIL, але структурний FAIL лишається
+ok 92 - A/A-нестабільний ключ не дає піксельного FAIL, але структурний FAIL лишається
+  ---
+  duration_ms: 54.11075
+  type: 'test'
+  ...
+# Subtest: усі ключі нестабільні в A/A → FAIL «піксельних перевірок немає»
+ok 93 - усі ключі нестабільні в A/A → FAIL «піксельних перевірок немає»
+  ---
+  duration_ms: 25.903292
+  type: 'test'
+  ...
+# Subtest: піксель по A/A-стабільному ключу все ще ловить помітну розбіжність
+ok 94 - піксель по A/A-стабільному ключу все ще ловить помітну розбіжність
+  ---
+  duration_ms: 10.120208
+  type: 'test'
+  ...
+# Subtest: піксель: різниця в один рівень (растеризація тіні) допуском 0.01 не вважається розбіжністю
+ok 95 - піксель: різниця в один рівень (растеризація тіні) допуском 0.01 не вважається розбіжністю
+  ---
+  duration_ms: 13.585542
+  type: 'test'
+  ...
+# Subtest: без A/A: ключ стабільний, у evidence явна позначка
+ok 96 - без A/A: ключ стабільний, у evidence явна позначка
+  ---
+  duration_ms: 4.856292
+  type: 'test'
+  ...
+# Subtest: volatile: текст виключається, геометрія й стилі ні; частка понад поріг = FAIL
+ok 97 - volatile: текст виключається, геометрія й стилі ні; частка понад поріг = FAIL
+  ---
+  duration_ms: 120.300417
+  type: 'test'
+  ...
+# Subtest: G6: каталог без станів з діями → PASS з явним N/A; порожній каталог лишається NEVER_RAN
+ok 98 - G6: каталог без станів з діями → PASS з явним N/A; порожній каталог лишається NEVER_RAN
+  ---
+  duration_ms: 9.76525
+  type: 'test'
+  ...
+# Subtest: парування: обгортки-хости й зсунутий індекс не дають MISSING/EXTRA, справжній дефект дає
+ok 99 - парування: обгортки-хости й зсунутий індекс не дають MISSING/EXTRA, справжній дефект дає
+  ---
+  duration_ms: 0.503042
+  type: 'test'
+  ...
+# Subtest: G5: у фідбеку є область розбіжності й еталонні елементи під нею; різна ширина називає найширший елемент
+ok 100 - G5: у фідбеку є область розбіжності й еталонні елементи під нею; різна ширина називає найширший елемент
+  ---
+  duration_ms: 19.671709
+  type: 'test'
+  ...
+# Subtest: loadControl: збирає Control з файлів; sweep null = без sweep
+ok 101 - loadControl: збирає Control з файлів; sweep null = без sweep
+  ---
+  duration_ms: 80.0755
+  type: 'test'
+  ...
+# Subtest: loadControl: відсутній чи зіпсований файл = помилка з іменем
+ok 102 - loadControl: відсутній чи зіпсований файл = помилка з іменем
+  ---
+  duration_ms: 91.10975
+  type: 'test'
+  ...
+# Subtest: profileByName: відомий і невідомий (список відомих)
+ok 103 - profileByName: відомий і невідомий (список відомих)
+  ---
+  duration_ms: 0.2785
+  type: 'test'
+  ...
+# Subtest: makeEvaluator: Evaluation з verdict; паролі не в GateCtx і не в events.jsonl; доказ воріт у sink
+ok 104 - makeEvaluator: Evaluation з verdict; паролі не в GateCtx і не в events.jsonl; доказ воріт у sink
+  ---
+  duration_ms: 30.70825
+  type: 'test'
+  ...
+# Subtest: makeEvaluator: відсутні ворота з expected = NOT_EARNED; без профілю = помилка
+ok 105 - makeEvaluator: відсутні ворота з expected = NOT_EARNED; без профілю = помилка
+  ---
+  duration_ms: 66.85925
+  type: 'test'
+  ...
+# Subtest: seedFiles: підхоплює лише control/private/seed-*.sql у стабільному порядку; без каталогу порожньо
+ok 106 - seedFiles: підхоплює лише control/private/seed-*.sql у стабільному порядку; без каталогу порожньо
+  ---
+  duration_ms: 1.797167
+  type: 'test'
+  ...
+# Subtest: scopeFor: scaffold = збірка й якість; слайс = власний зріз без G4; INTEGRATION = повний набір із усіма тестами
+ok 107 - scopeFor: scaffold = збірка й якість; слайс = власний зріз без G4; INTEGRATION = повний набір із усіма тестами
+  ---
+  duration_ms: 0.4995
+  type: 'test'
+  ...
+# Subtest: формат T1 відрізняється від формату міграції
+ok 108 - формат T1 відрізняється від формату міграції
+  ---
+  duration_ms: 0.518875
+  type: 'test'
+  ...
+# Subtest: routePattern: динамічні сегменти T1 збігаються з конкретними шляхами каталогу
+ok 109 - routePattern: динамічні сегменти T1 збігаються з конкретними шляхами каталогу
+  ---
+  duration_ms: 0.246083
+  type: 'test'
+  ...
+# Subtest: адаптер: тести контексту (behavior, за більшістю імпортів, інакше за файлом), власність, залежності без циклу, маршрути
+ok 110 - адаптер: тести контексту (behavior, за більшістю імпортів, інакше за файлом), власність, залежності без циклу, маршрути
+  ---
+  duration_ms: 2.027375
+  type: 'test'
+  ...
+# Subtest: адаптер: поріг залежностей
+ok 111 - адаптер: поріг залежностей
+  ---
+  duration_ms: 0.310542
+  type: 'test'
+  ...
+# Subtest: адаптований формат читає міграція каталогу: контексти, shared-ui, власність маршрутів, інваріант ключів
+ok 112 - адаптований формат читає міграція каталогу: контексти, shared-ui, власність маршрутів, інваріант ключів
+  ---
+  duration_ms: 3.806125
+  type: 'test'
+  ...
+# Subtest: типи T3 сумісні з T1: рядок інвентаря годиться як вхід GM, джерела одиниці беруться з мапінгу
+ok 113 - типи T3 сумісні з T1: рядок інвентаря годиться як вхід GM, джерела одиниці беруться з мапінгу
+  ---
+  duration_ms: 0.682916
+  type: 'test'
+  ...
+# Subtest: Control v2: хеші затвердження, зміна файлу = відмова
+ok 114 - Control v2: хеші затвердження, зміна файлу = відмова
+  ---
+  duration_ms: 54.919417
+  type: 'test'
+  ...
+# Subtest: run: CATALOG_REVIEW і RELEASE_REVIEW рухаються лише з підтвердженням людини
+ok 115 - run: CATALOG_REVIEW і RELEASE_REVIEW рухаються лише з підтвердженням людини
+  ---
+  duration_ms: 0.854792
+  type: 'test'
+  ...
+# Subtest: slice: після 3 кіл REJECTED → blocked, ACCEPTED → STALE при зміні каркаса
+ok 116 - slice: після 3 кіл REJECTED → blocked, ACCEPTED → STALE при зміні каркаса
+  ---
+  duration_ms: 0.16275
+  type: 'test'
+  ...
+# Subtest: manifest: ПДн-дані не приймаються, потрібні sources
+ok 117 - manifest: ПДн-дані не приймаються, потрібні sources
+  ---
+  duration_ms: 0.177417
+  type: 'test'
+  ...
+# Subtest: exceptions: причина поза переліком відхиляється; протермінований виняток не діє
+ok 118 - exceptions: причина поза переліком відхиляється; протермінований виняток не діє
+  ---
+  duration_ms: 0.174916
+  type: 'test'
+  ...
+# Subtest: pipeline: перша відмова зупиняє, решта NEVER_RAN; невалідна схема = NOT_EARNED; без воріт = NOT_EARNED
+ok 119 - pipeline: перша відмова зупиняє, решта NEVER_RAN; невалідна схема = NOT_EARNED; без воріт = NOT_EARNED
+  ---
+  duration_ms: 0.628834
+  type: 'test'
+  ...
+# Subtest: provenance: копія файла, збірний артефакт, блоб, відсутні вихідники
+ok 120 - provenance: копія файла, збірний артефакт, блоб, відсутні вихідники
+  ---
+  duration_ms: 1.641959
+  type: 'test'
+  ...
+# Subtest: ported tests: ослаблені твердження і skip відхиляються
+ok 121 - ported tests: ослаблені твердження і skip відхиляються
+  ---
+  duration_ms: 0.452667
+  type: 'test'
+  ...
+# Subtest: ported tests: стиль node:assert (assert.equal) рахується як твердження
+ok 122 - ported tests: стиль node:assert (assert.equal) рахується як твердження
+  ---
+  duration_ms: 6.290584
+  type: 'test'
+  ...
+# Subtest: contract: юнікод-екранування збігається, зайвий ендпоінт і статус відрізняються
+ok 123 - contract: юнікод-екранування збігається, зайвий ендпоінт і статус відрізняються
+  ---
+  duration_ms: 0.637792
+  type: 'test'
+  ...
+# Subtest: skeleton: висота +23% і зсув на 10px ловляться при допуску 0
+ok 124 - skeleton: висота +23% і зсув на 10px ловляться при допуску 0
+  ---
+  duration_ms: 0.583667
+  type: 'test'
+  ...
+# Subtest: піксель: порожнє покриття ≠ успіх; поріг 0; виняток діє
+ok 125 - піксель: порожнє покриття ≠ успіх; поріг 0; виняток діє
+  ---
+  duration_ms: 0.22375
+  type: 'test'
+  ...
+# Subtest: ledger: 0 прийнятих → ціна невизначена
+ok 126 - ledger: 0 прийнятих → ціна невизначена
+  ---
+  duration_ms: 0.137208
+  type: 'test'
+  ...
+# Subtest: isDriverProcess: лише drive, drive2 і run
+ok 127 - isDriverProcess: лише drive, drive2 і run
+  ---
+  duration_ms: 0.850375
+  type: 'test'
+  ...
+# Subtest: staleness: пульс проти порога, lastWorkAt важливіший за updatedAt
+ok 128 - staleness: пульс проти порога, lastWorkAt важливіший за updatedAt
+  ---
+  duration_ms: 1.713708
+  type: 'test'
+  ...
+# Subtest: budgetPlan: стеля = залишок v1 + бонус; carry-in дає maxMs − usedMs = стеля
+ok 129 - budgetPlan: стеля = залишок v1 + бонус; carry-in дає maxMs − usedMs = стеля
+  ---
+  duration_ms: 0.129083
+  type: 'test'
+  ...
+# Subtest: splitTests (D4): source-text і agent виключаються з причиною, невідомий тест = помилка
+ok 130 - splitTests (D4): source-text і agent виключаються з причиною, невідомий тест = помилка
+  ---
+  duration_ms: 0.597208
+  type: 'test'
+  ...
+# Subtest: limitStates (D8): ≤4 на маршрут, пріоритет tab, filter, open; порядок чернетки зберігається
+ok 131 - limitStates (D8): ≤4 на маршрут, пріоритет tab, filter, open; порядок чернетки зберігається
+  ---
+  duration_ms: 0.395791
+  type: 'test'
+  ...
+# Subtest: dry-run: усі кроки OK, відкат OK, оригінали не змінені
+ok 132 - dry-run: усі кроки OK, відкат OK, оригінали не змінені
+  ---
+  duration_ms: 775.1445
+  type: 'test'
+  ...
+# Subtest: apply: approvals пишуть лише нові поля, tests.json за D4, ланцюжок цілий, повторний запуск ідемпотентний
+ok 133 - apply: approvals пишуть лише нові поля, tests.json за D4, ланцюжок цілий, повторний запуск ідемпотентний
+  ---
+  duration_ms: 406.83875
+  type: 'test'
+  ...
+# Subtest: rollback після apply повертає control v1, прогрес і ланцюжок цілий
+ok 134 - rollback після apply повертає control v1, прогрес і ланцюжок цілий
+  ---
+  duration_ms: 360.900292
+  type: 'test'
+  ...
+# Subtest: відмови: кожна причина зупиняє до будь-яких змін
+ok 135 - відмови: кожна причина зупиняє до будь-яких змін
+  ---
+  duration_ms: 37.387959
+  type: 'test'
+  ...
+# Subtest: expect: розбіжність очікуваного числа ключів = відмова
+ok 136 - expect: розбіжність очікуваного числа ключів = відмова
+  ---
+  duration_ms: 38.400667
+  type: 'test'
+  ...
+# Subtest: підміна дерева фабрики: runs/ переїжджає, нічого не видаляється, відкат повертає як було
+ok 137 - підміна дерева фабрики: runs/ переїжджає, нічого не видаляється, відкат повертає як було
+  ---
+  duration_ms: 9.358542
+  type: 'test'
+  ...
+# Subtest: checkFactorySwap: відмови
+ok 138 - checkFactorySwap: відмови
+  ---
+  duration_ms: 7.606292
+  type: 'test'
+  ...
+# Subtest: diffDb: вставка рядка
+ok 139 - diffDb: вставка рядка
+  ---
+  duration_ms: 1.323167
+  type: 'test'
+  ...
+# Subtest: diffDb: видалення рядка
+ok 140 - diffDb: видалення рядка
+  ---
+  duration_ms: 0.108208
+  type: 'test'
+  ...
+# Subtest: diffDb: зміна поля
+ok 141 - diffDb: зміна поля
+  ---
+  duration_ms: 0.156542
+  type: 'test'
+  ...
+# Subtest: diffDb: без змін = порожня різниця
+ok 142 - diffDb: без змін = порожня різниця
+  ---
+  duration_ms: 0.263792
+  type: 'test'
+  ...
+# Subtest: diffDb: ігнорована колонка не дає зміни
+ok 143 - diffDb: ігнорована колонка не дає зміни
+  ---
+  duration_ms: 0.150875
+  type: 'test'
+  ...
+# Subtest: diffDb: порядок рядків не важить
+ok 144 - diffDb: порядок рядків не важить
+  ---
+  duration_ms: 0.146459
+  type: 'test'
+  ...
+# Subtest: diffDb: таблиця без id: мультимножина
+ok 145 - diffDb: таблиця без id: мультимножина
+  ---
+  duration_ms: 0.081708
+  type: 'test'
+  ...
+# Subtest: diffDb: нова таблиця
+ok 146 - diffDb: нова таблиця
+  ---
+  duration_ms: 0.049291
+  type: 'test'
+  ...
+# Subtest: dbDiffText: порядок ключів у рядках не впливає
+ok 147 - dbDiffText: порядок ключів у рядках не впливає
+  ---
+  duration_ms: 0.435125
+  type: 'test'
+  ...
+# Subtest: compareDbDiffs: однакові
+ok 148 - compareDbDiffs: однакові
+  ---
+  duration_ms: 0.472125
+  type: 'test'
+  ...
+# Subtest: compareDbDiffs: ціль не записала
+ok 149 - compareDbDiffs: ціль не записала
+  ---
+  duration_ms: 2.6305
+  type: 'test'
+  ...
+# Subtest: compareDbDiffs: ціль записала зайве
+ok 150 - compareDbDiffs: ціль записала зайве
+  ---
+  duration_ms: 0.082167
+  type: 'test'
+  ...
+# Subtest: compareDbDiffs: інше значення
+ok 151 - compareDbDiffs: інше значення
+  ---
+  duration_ms: 0.054458
+  type: 'test'
+  ...
+# Subtest: unstableColumns: колонка, що відрізняється між A/A, потрапляє в пропозицію
+ok 152 - unstableColumns: колонка, що відрізняється між A/A, потрапляє в пропозицію
+  ---
+  duration_ms: 0.200667
+  type: 'test'
+  ...
+# Subtest: стіна: до неї сторінки стартують, після неї ні; необроблені parked з боргом red, далі INTEGRATION
+ok 153 - стіна: до неї сторінки стартують, після неї ні; необроблені parked з боргом red, далі INTEGRATION
+  ---
+  duration_ms: 350.935875
+  type: 'test'
+  ...
+# Subtest: активна сесія, що закінчилась після стіни: REJECTED не отримує нового раунду, парковка з WALL
+ok 154 - активна сесія, що закінчилась після стіни: REJECTED не отримує нового раунду, парковка з WALL
+  ---
+  duration_ms: 202.352
+  type: 'test'
+  ...
+# Subtest: без --deadline стіни немає: усі сторінки стартують
+ok 155 - без --deadline стіни немає: усі сторінки стартують
+  ---
+  duration_ms: 79.281625
+  type: 'test'
+  ...
+# Subtest: PAUSED_BUDGET у v4 лише пишеться в лог, прогін іде далі
+ok 156 - PAUSED_BUDGET у v4 лише пишеться в лог, прогін іде далі
+  ---
+  duration_ms: 105.043875
+  type: 'test'
+  ...
+# Subtest: дописування: порядок збережено, файл лишається масивом, без тимчасових файлів
+ok 157 - дописування: порядок збережено, файл лишається масивом, без тимчасових файлів
+  ---
+  duration_ms: 8.962042
+  type: 'test'
+  ...
+# Subtest: атомарність: 40 паралельних дописувань не губляться, файл завжди валідний JSON
+ok 158 - атомарність: 40 паралельних дописувань не губляться, файл завжди валідний JSON
+  ---
+  duration_ms: 252.29075
+  type: 'test'
+  ...
+# Subtest: пошкоджений файл не перезаписується мовчки
+ok 159 - пошкоджений файл не перезаписується мовчки
+  ---
+  duration_ms: 3.167542
+  type: 'test'
+  ...
+# Subtest: розбір evidence: text_recall, diff_px, diff_images у три зображення
+ok 160 - розбір evidence: text_recall, diff_px, diff_images у три зображення
+  ---
+  duration_ms: 0.500584
+  type: 'test'
+  ...
+# Subtest: класи: G5/GM/G6 = parity, G3/G4 = tests; на INTEGRATION ворота релізу = red
+ok 161 - класи: G5/GM/G6 = parity, G3/G4 = tests; на INTEGRATION ворота релізу = red
+  ---
+  duration_ms: 0.185
+  type: 'test'
+  ...
+# Subtest: борги з результатів: лише дорадчі не-PASS, зображення G5 у запису
+ok 162 - борги з результатів: лише дорадчі не-PASS, зображення G5 у запису
+  ---
+  duration_ms: 0.393542
+  type: 'test'
+  ...
+# Subtest: файл запитів: список, нумерація, без списку цілий текст, порожній = нічого
+ok 163 - файл запитів: список, нумерація, без списку цілий текст, порожній = нічого
+  ---
+  duration_ms: 0.297542
+  type: 'test'
+  ...
+# Subtest: countByClass і запис відповідає формату {unit,gate,class,evidence,images?,at}
+ok 164 - countByClass і запис відповідає формату {unit,gate,class,evidence,images?,at}
+  ---
+  duration_ms: 0.097167
+  type: 'test'
+  ...
+# Subtest: метрики: заголовок один раз, text_recall і diff_px з evidence, порожньо без воріт
+ok 165 - метрики: заголовок один раз, text_recall і diff_px з evidence, порожньо без воріт
+  ---
+  duration_ms: 4.372542
+  type: 'test'
+  ...
+# Subtest: legacyRequestNotes: старі борги REQ читаються як нотатки legacy
+ok 166 - legacyRequestNotes: старі борги REQ читаються як нотатки legacy
+  ---
+  duration_ms: 1.967625
+  type: 'test'
+  ...
+# Subtest: адреса перенаправлення: однозначна, без query, із next=, і причини «не визначено»
+ok 167 - адреса перенаправлення: однозначна, без query, із next=, і причини «не визначено»
+  ---
+  duration_ms: 1.290458
+  type: 'test'
+  ...
+# Subtest: denied-redirects: формат файла, код у details, приклад шаблону дає ключ першої одиниці
+ok 168 - denied-redirects: формат файла, код у details, приклад шаблону дає ключ першої одиниці
+  ---
+  duration_ms: 22.461834
+  type: 'test'
+  ...
+# Subtest: denied-redirects: еталон не дав жодного результату — помилка з причиною, файла немає
+ok 169 - denied-redirects: еталон не дав жодного результату — помилка з причиною, файла немає
+  ---
+  duration_ms: 8.84
+  type: 'test'
+  ...
+# Subtest: denied-redirects: без клітинок denied — помилка
+ok 170 - denied-redirects: без клітинок denied — помилка
+  ---
+  duration_ms: 11.491709
+  type: 'test'
+  ...
+# Subtest: denied-redirects: підставний сервер, справжній браузер: guest → 302 /login, admin → 200
+ok 171 - denied-redirects: підставний сервер, справжній браузер: guest → 302 /login, admin → 200
+  ---
+  duration_ms: 12294.413334
+  type: 'test'
+  ...
+# Subtest: джерело ролі: фабрика токена кидає зрозумілу помилку, guard лишається
+ok 172 - джерело ролі: фабрика токена кидає зрозумілу помилку, guard лишається
+  ---
+  duration_ms: 0.391625
+  type: 'test'
+  ...
+# Subtest: джерело ролі: адресат за owns auth, за сторінкою входу, і «не визначено»
+ok 173 - джерело ролі: адресат за owns auth, за сторінкою входу, і «не визначено»
+  ---
+  duration_ms: 0.807458
+  type: 'test'
+  ...
+# Subtest: джерело ролі: запит у foundation.md адресований власнику сесії або «не визначено»
+ok 174 - джерело ролі: запит у foundation.md адресований власнику сесії або «не визначено»
+  ---
+  duration_ms: 0.606417
+  type: 'test'
+  ...
+# Subtest: selectorOf: data-testid має пріоритет
+ok 175 - selectorOf: data-testid має пріоритет
+  ---
+  duration_ms: 0.7985
+  type: 'test'
+  ...
+# Subtest: selectorOf: aria-label перед текстом
+ok 176 - selectorOf: aria-label перед текстом
+  ---
+  duration_ms: 0.097167
+  type: 'test'
+  ...
+# Subtest: selectorOf: текст кнопки
+ok 177 - selectorOf: текст кнопки
+  ---
+  duration_ms: 0.072625
+  type: 'test'
+  ...
+# Subtest: selectorOf: поле за name
+ok 178 - selectorOf: поле за name
+  ---
+  duration_ms: 0.051875
+  type: 'test'
+  ...
+# Subtest: selectorOf: поле за placeholder
+ok 179 - selectorOf: поле за placeholder
+  ---
+  duration_ms: 0.051208
+  type: 'test'
+  ...
+# Subtest: selectorOf: нічого стабільного = null
+ok 180 - selectorOf: нічого стабільного = null
+  ---
+  duration_ms: 0.042584
+  type: 'test'
+  ...
+# Subtest: selectorOf: лапки екрануються
+ok 181 - selectorOf: лапки екрануються
+  ---
+  duration_ms: 0.040541
+  type: 'test'
+  ...
+# Subtest: toElements: submit-кнопка і слово збереження йдуть у submit, дублікати зливаються
+ok 182 - toElements: submit-кнопка і слово збереження йдуть у submit, дублікати зливаються
+  ---
+  duration_ms: 0.6575
+  type: 'test'
+  ...
+# Subtest: draftStates: вкладка, select, поле, меню у порядку пріоритету
+ok 183 - draftStates: вкладка, select, поле, меню у порядку пріоритету
+  ---
+  duration_ms: 1.948292
+  type: 'test'
+  ...
+# Subtest: draftStates: ліміт станів
+ok 184 - draftStates: ліміт станів
+  ---
+  duration_ms: 0.497625
+  type: 'test'
+  ...
+# Subtest: draftStates: select без іншого значення пропускається
+ok 185 - draftStates: select без іншого значення пропускається
+  ---
+  duration_ms: 0.129125
+  type: 'test'
+  ...
+# Subtest: draftStates: submit у план запису, не в стани
+ok 186 - draftStates: submit у план запису, не в стани
+  ---
+  duration_ms: 0.046667
+  type: 'test'
+  ...
+# Subtest: draftStates: однакові підписи отримують суфікс
+ok 187 - draftStates: однакові підписи отримують суфікс
+  ---
+  duration_ms: 1.531833
+  type: 'test'
+  ...
+# Subtest: draftStates: fill і select несуть значення
+ok 188 - draftStates: fill і select несуть значення
+  ---
+  duration_ms: 0.525417
+  type: 'test'
+  ...
+# Subtest: slug: кирилиця зберігається, службові символи згортаються
+ok 189 - slug: кирилиця зберігається, службові символи згортаються
+  ---
+  duration_ms: 0.121459
+  type: 'test'
+  ...
+# Subtest: DAG: залежності йдуть першими, прогін доходить до DONE, ланцюжок журналу цілий
+ok 190 - DAG: залежності йдуть першими, прогін доходить до DONE, ланцюжок журналу цілий
+  ---
+  duration_ms: 217.596875
+  type: 'test'
+  ...
+# Subtest: ліміти пулів не перевищуються: агенти 2, оцінки 1
+ok 191 - ліміти пулів не перевищуються: агенти 2, оцінки 1
+  ---
+  duration_ms: 319.791334
+  type: 'test'
+  ...
+# Subtest: ліміти пулів не перевищуються: агенти 3, оцінки 2
+ok 192 - ліміти пулів не перевищуються: агенти 3, оцінки 2
+  ---
+  duration_ms: 438.094958
+  type: 'test'
+  ...
+# Subtest: INFRA_ERROR не витрачає раунд: одиниця приймається з раунду 1, агент викликано один раз
+ok 193 - INFRA_ERROR не витрачає раунд: одиниця приймається з раунду 1, агент викликано один раз
+  ---
+  duration_ms: 92.148667
+  type: 'test'
+  ...
+# Subtest: три INFRA поспіль зупиняють прогін з причиною «фабрика», одиниця не blocked
+ok 194 - три INFRA поспіль зупиняють прогін з причиною «фабрика», одиниця не blocked
+  ---
+  duration_ms: 34.967084
+  type: 'test'
+  ...
+# Subtest: виняток оцінки (docker) = збій фабрики, а не вина кандидата
+ok 195 - виняток оцінки (docker) = збій фабрики, а не вина кандидата
+  ---
+  duration_ms: 97.780792
+  type: 'test'
+  ...
+# Subtest: відхилення витрачають раунди; 3 відхилення = blocked і очікування людини
+ok 196 - відхилення витрачають раунди; 3 відхилення = blocked і очікування людини
+  ---
+  duration_ms: 56.043292
+  type: 'test'
+  ...
+# Subtest: відмова за бюджетом на старті: виконавець не викликається, стадія PREFLIGHT
+ok 197 - відмова за бюджетом на старті: виконавець не викликається, стадія PREFLIGHT
+  ---
+  duration_ms: 2.136375
+  type: 'test'
+  ...
+# Subtest: прогноз перевищує бюджет після N прийнятих: PAUSED_BUDGET, решта одиниць не стартує
+ok 198 - прогноз перевищує бюджет після N прийнятих: PAUSED_BUDGET, решта одиниць не стартує
+  ---
+  duration_ms: 21.512583
+  type: 'test'
+  ...
+# Subtest: preCheck: готове приймається без виклику виконавця
+ok 199 - preCheck: готове приймається без виклику виконавця
+  ---
+  duration_ms: 45.957
+  type: 'test'
+  ...
+# Subtest: відновлення: прийняте не повторюється, gating без вердикту починається заново
+ok 200 - відновлення: прийняте не повторюється, gating без вердикту починається заново
+  ---
+  duration_ms: 31.495458
+  type: 'test'
+  ...
+# Subtest: злиття: STALE повертає одиницю в роботу, а не в blocked
+ok 201 - злиття: STALE повертає одиницю в роботу, а не в blocked
+  ---
+  duration_ms: 63.612417
+  type: 'test'
+  ...
+# Subtest: MATRIX → CLUSTERS: один виклик на кластер, власник за ownerOf, після виправлення матриця зелена
+ok 202 - MATRIX → CLUSTERS: один виклик на кластер, власник за ownerOf, після виправлення матриця зелена
+  ---
+  duration_ms: 63.769917
+  type: 'test'
+  ...
+# Subtest: кластер без прогресу 3 кола = blocked, прогін чекає людину
+ok 203 - кластер без прогресу 3 кола = blocked, прогін чекає людину
+  ---
+  duration_ms: 36.41725
+  type: 'test'
+  ...
+# Subtest: матриця NOT_EARNED без збоїв не проходить мовчки в INTEGRATION
+ok 204 - матриця NOT_EARNED без збоїв не проходить мовчки в INTEGRATION
+  ---
+  duration_ms: 23.406208
+  type: 'test'
+  ...
+# Subtest: --units: вибрані одиниці з залежностями, далі стоп; чужі одиниці не стартують
+ok 205 - --units: вибрані одиниці з залежностями, далі стоп; чужі одиниці не стартують
+  ---
+  duration_ms: 25.128084
+  type: 'test'
+  ...
+# Subtest: каталог із циклом відхиляється до старту
+ok 206 - каталог із циклом відхиляється до старту
+  ---
+  duration_ms: 0.654375
+  type: 'test'
+  ...
+# Subtest: модель виконавця: два REJECTED поспіль -> Opus на 3-му раунді
+ok 207 - модель виконавця: два REJECTED поспіль -> Opus на 3-му раунді
+  ---
+  duration_ms: 76.3755
+  type: 'test'
+  ...
+# Subtest: модель виконавця: REJECTED, потім NOT_EARNED -> лишається Sonnet
+ok 208 - модель виконавця: REJECTED, потім NOT_EARNED -> лишається Sonnet
+  ---
+  duration_ms: 108.143209
+  type: 'test'
+  ...
+# Subtest: модель виконавця: прийнято з першого разу -> один раунд Sonnet
+ok 209 - модель виконавця: прийнято з першого разу -> один раунд Sonnet
+  ---
+  duration_ms: 40.466042
+  type: 'test'
+  ...
+# Subtest: після кожної сесії агента робиться checkpoint wip <unit> r<round>
+ok 210 - після кожної сесії агента робиться checkpoint wip <unit> r<round>
+  ---
+  duration_ms: 182.313916
+  type: 'test'
+  ...
+# Subtest: calibrated у preflight: null дозволяє прогін
+ok 211 - calibrated у preflight: null дозволяє прогін
+  ---
+  duration_ms: 156.069875
+  type: 'test'
+  ...
+# Subtest: calibrated у preflight: причина відмови зупиняє до першої одиниці
+ok 212 - calibrated у preflight: причина відмови зупиняє до першої одиниці
+  ---
+  duration_ms: 29.459625
+  type: 'test'
+  ...
+# Subtest: v4: сторінка проходить, інша parked після 2 раундів, прогін доходить до INTEGRATION і не зупиняється
+ok 213 - v4: сторінка проходить, інша parked після 2 раундів, прогін доходить до INTEGRATION і не зупиняється
+  ---
+  duration_ms: 259.910833
+  type: 'test'
+  ...
+# Subtest: v4: борги — parity з зображеннями, запити не стають боргами, red для parked
+ok 214 - v4: борги — parity з зображеннями, запити не стають боргами, red для parked
+  ---
+  duration_ms: 92.508583
+  type: 'test'
+  ...
+# Subtest: v4: метрики — рядок на кожну оцінку, text_recall і diff_px розібрано
+ok 215 - v4: метрики — рядок на кожну оцінку, text_recall і diff_px розібрано
+  ---
+  duration_ms: 208.93175
+  type: 'test'
+  ...
+# Subtest: v4: коло виправлень рятує запарковану сторінку; її код мержиться, статус ACCEPTED
+ok 216 - v4: коло виправлень рятує запарковану сторінку; її код мержиться, статус ACCEPTED
+  ---
+  duration_ms: 171.298292
+  type: 'test'
+  ...
+# Subtest: v4: INTEGRATION — провали в борги з класом, hard-ворота релізу = red; зупинки немає
+ok 217 - v4: INTEGRATION — провали в борги з класом, hard-ворота релізу = red; зупинки немає
+  ---
+  duration_ms: 186.584875
+  type: 'test'
+  ...
+# Subtest: без v4: сторінка після 3 раундів blocked і зупиняє прогін, боргів немає
+ok 218 - без v4: сторінка після 3 раундів blocked і зупиняє прогін, боргів немає
+  ---
+  duration_ms: 41.9245
+  type: 'test'
+  ...
+# Subtest: evaluatorV2: v4 доходить до області одиниці (GV hard, G5 дорадчі, живий еталон); без v4 ні
+ok 219 - evaluatorV2: v4 доходить до області одиниці (GV hard, G5 дорадчі, живий еталон); без v4 ні
+  ---
+  duration_ms: 287.749
+  type: 'test'
+  ...
+# Subtest: evaluatorV2: holdout у v4 отримує режим v4, інакше обовʼязкові ворота GV завжди закінчуються збоєм
+ok 220 - evaluatorV2: holdout у v4 отримує режим v4, інакше обовʼязкові ворота GV завжди закінчуються збоєм
+  ---
+  duration_ms: 0.22475
+  type: 'test'
+  ...
+# Subtest: A1: подія merge зі STALE містить reason
+ok 221 - A1: подія merge зі STALE містить reason
+  ---
+  duration_ms: 80.117708
+  type: 'test'
+  ...
+# Subtest: A2: gating на старті після стіни оцінюється без сесії виконавця, не паркується
+ok 222 - A2: gating на старті після стіни оцінюється без сесії виконавця, не паркується
+  ---
+  duration_ms: 28.271709
+  type: 'test'
+  ...
+# Subtest: A2: незапущена одиниця після стіни, як і раніше, паркується
+ok 223 - A2: незапущена одиниця після стіни, як і раніше, паркується
+  ---
+  duration_ms: 27.880833
+  type: 'test'
+  ...
+# Subtest: A3: parked із гілкою, вже злитою в main, стає ACCEPTED з merged_externally
+ok 224 - A3: parked із гілкою, вже злитою в main, стає ACCEPTED з merged_externally
+  ---
+  duration_ms: 30.974458
+  type: 'test'
+  ...
+# Subtest: F1: ACCEPTED, але не злита одиниця доводиться до злиття без повторної оцінки
+ok 225 - F1: ACCEPTED, але не злита одиниця доводиться до злиття без повторної оцінки
+  ---
+  duration_ms: 31.409375
+  type: 'test'
+  ...
+# Subtest: F1: ACCEPTED, чия гілка вже в main, лише позначається злитою
+ok 226 - F1: ACCEPTED, чия гілка вже в main, лише позначається злитою
+  ---
+  duration_ms: 54.499167
+  type: 'test'
+  ...
+# Subtest: F2: на RELEASE_REVIEW після зміни main стадія повертається на INTEGRATION і main оцінюється знову
+ok 227 - F2: на RELEASE_REVIEW після зміни main стадія повертається на INTEGRATION і main оцінюється знову
+  ---
+  duration_ms: 156.984959
+  type: 'test'
+  ...
+# Subtest: F2: main не змінився з часу оцінки INTEGRATION: стадія не повертається
+ok 228 - F2: main не змінився з часу оцінки INTEGRATION: стадія не повертається
+  ---
+  duration_ms: 61.721583
+  type: 'test'
+  ...
+# Subtest: F3: одиниця стану поза каталогом стає dropped, DAG її не чекає, status рахує окремо
+ok 229 - F3: одиниця стану поза каталогом стає dropped, DAG її не чекає, status рахує окремо
+  ---
+  duration_ms: 227.94475
+  type: 'test'
+  ...
+# Subtest: F4: сесія виконавця без подій довша за вікно наглядача: пульс lastWorkAt оновлюється таймером
+ok 230 - F4: сесія виконавця без подій довша за вікно наглядача: пульс lastWorkAt оновлюється таймером
+  ---
+  duration_ms: 940.539917
+  type: 'test'
+  ...
+# Subtest: EXPORT ok: подія exported з комітом integrationHead, стадія DONE
+ok 231 - EXPORT ok: подія exported з комітом integrationHead, стадія DONE
+  ---
+  duration_ms: 48.270417
+  type: 'test'
+  ...
+# Subtest: EXPORT не ok: стадія EXPORT, wait з причинами, exported немає
+ok 232 - EXPORT не ok: стадія EXPORT, wait з причинами, exported немає
+  ---
+  duration_ms: 15.399083
+  type: 'test'
+  ...
+# Subtest: EXPORT: перезапуск після відмови не повторює, поки тека непорожня, і повторює, коли вільна
+ok 233 - EXPORT: перезапуск після відмови не повторює, поки тека непорожня, і повторює, коли вільна
+  ---
+  duration_ms: 15.514709
+  type: 'test'
+  ...
+# Subtest: без exportRelease: export_skipped і DONE
+ok 234 - без exportRelease: export_skipped і DONE
+  ---
+  duration_ms: 126.409208
+  type: 'test'
+  ...
+# Subtest: release.gitSha ≠ integrationHead: відмова на RELEASE_REVIEW; збіг проходить
+ok 235 - release.gitSha ≠ integrationHead: відмова на RELEASE_REVIEW; збіг проходить
+  ---
+  duration_ms: 184.6625
+  type: 'test'
+  ...
+# Subtest: RELEASE_REVIEW без дозволу: повідомлення містить SHA оцінки і коміт
+ok 236 - RELEASE_REVIEW без дозволу: повідомлення містить SHA оцінки і коміт
+  ---
+  duration_ms: 8.660792
+  type: 'test'
+  ...
+# Subtest: main змінився на стадії EXPORT: integration_stale, експорт не викликано
+ok 237 - main змінився на стадії EXPORT: integration_stale, експорт не викликано
+  ---
+  duration_ms: 28.293375
+  type: 'test'
+  ...
+# Subtest: без v4 стадія EXPORT пропускається без виклику exportRelease
+ok 238 - без v4 стадія EXPORT пропускається без виклику exportRelease
+  ---
+  duration_ms: 10.36575
+  type: 'test'
+  ...
+# Subtest: DONE лишається термінальним: повторного експорту немає
+ok 239 - DONE лишається термінальним: повторного експорту немає
+  ---
+  duration_ms: 5.507041
+  type: 'test'
+  ...
+# Subtest: H2.3: стіна BUILD раніше на integrationReserveMs, подія integration_reserve з числами
+ok 240 - H2.3: стіна BUILD раніше на integrationReserveMs, подія integration_reserve з числами
+  ---
+  duration_ms: 110.606333
+  type: 'test'
+  ...
+# Subtest: H2.3: резерв з manifest.budget і типове значення 15 хв; валідація
+ok 241 - H2.3: резерв з manifest.budget і типове значення 15 хв; валідація
+  ---
+  duration_ms: 170.669083
+  type: 'test'
+  ...
+# Subtest: H2.4: пілот: найменша, медіанна, найбільша йдуть першими; решта після прийняття всіх
+ok 242 - H2.4: пілот: найменша, медіанна, найбільша йдуть першими; решта після прийняття всіх
+  ---
+  duration_ms: 132.8935
+  type: 'test'
+  ...
+# Subtest: H2.4: пілотна сторінка вичерпала раунди: STOPPED з причиною, решта не стартує
+ok 243 - H2.4: пілотна сторінка вичерпала раунди: STOPPED з причиною, решта не стартує
+  ---
+  duration_ms: 51.91525
+  type: 'test'
+  ...
+# Subtest: H2.4: перезапуск не повторює пройдений пілот; --pilot 0 вимикає
+ok 244 - H2.4: перезапуск не повторює пройдений пілот; --pilot 0 вимикає
+  ---
+  duration_ms: 136.857292
+  type: 'test'
+  ...
+# Subtest: H2.2: на старті драйвер викликає reapOrphans і пише orphans_reaped
+ok 245 - H2.2: на старті драйвер викликає reapOrphans і пише orphans_reaped
+  ---
+  duration_ms: 33.1325
+  type: 'test'
+  ...
+# Subtest: H2.2: збій reapOrphans не валить прогін, а лишає подію
+ok 246 - H2.2: збій reapOrphans не валить прогін, а лишає подію
+  ---
+  duration_ms: 49.323167
+  type: 'test'
+  ...
+# Subtest: W1b: ask від сторінки → REQUESTS → fulfil власника → verified → INTEGRATION
+ok 247 - W1b: ask від сторінки → REQUESTS → fulfil власника → verified → INTEGRATION
+  ---
+  duration_ms: 78.127708
+  type: 'test'
+  ...
+# Subtest: W1b: повтори від двох сторінок зливаються в один запит і одну сесію
+ok 248 - W1b: повтори від двох сторінок зливаються в один запит і одну сесію
+  ---
+  duration_ms: 54.292125
+  type: 'test'
+  ...
+# Subtest: W1b: orphan зупиняє прогін на REQUESTS з причиною; після виправлення шляху йде далі
+ok 249 - W1b: orphan зупиняє прогін на REQUESTS з причиною; після виправлення шляху йде далі
+  ---
+  duration_ms: 77.745541
+  type: 'test'
+  ...
+# Subtest: W1b: після двох хвиль з відкритим ask прогін STOPPED з переліком
+ok 250 - W1b: після двох хвиль з відкритим ask прогін STOPPED з переліком
+  ---
+  duration_ms: 92.02375
+  type: 'test'
+  ...
+# Subtest: W1b: сторінки, що залежать від власника, переоцінюються після хвилі
+ok 251 - W1b: сторінки, що залежать від власника, переоцінюються після хвилі
+  ---
+  duration_ms: 55.715792
+  type: 'test'
+  ...
+# Subtest: W1b: deviation без запису в approvals не пускає в EXPORT; є review-файл зі зразком
+ok 252 - W1b: deviation без запису в approvals не пускає в EXPORT; є review-файл зі зразком
+  ---
+  duration_ms: 44.813
+  type: 'test'
+  ...
+# Subtest: W1b: deviation з записом «прийнято» пускає в EXPORT
+ok 253 - W1b: deviation з записом «прийнято» пускає в EXPORT
+  ---
+  duration_ms: 40.458417
+  type: 'test'
+  ...
+# Subtest: W1b: запис без імені недійсний і не пускає
+ok 254 - W1b: запис без імені недійсний і не пускає
+  ---
+  duration_ms: 111.071125
+  type: 'test'
+  ...
+# Subtest: W1b: deviation «відхилено» повертає у хвилю: сесія власника, далі реліз
+ok 255 - W1b: deviation «відхилено» повертає у хвилю: сесія власника, далі реліз
+  ---
+  duration_ms: 72.125541
+  type: 'test'
+  ...
+# Subtest: W1b: помилка розбору файла запитів доходить до виконавця наступного раунду
+ok 256 - W1b: помилка розбору файла запитів доходить до виконавця наступного раунду
+  ---
+  duration_ms: 162.272666
+  type: 'test'
+  ...
+# Subtest: W1b: старий прогін із запитами в debts.json проходить стадію з requests_legacy_skipped
+ok 257 - W1b: старий прогін із запитами в debts.json проходить стадію з requests_legacy_skipped
+  ---
+  duration_ms: 139.04675
+  type: 'test'
+  ...
+# Subtest: W1b: файл нового прогону у старому вільному форматі зупиняє стадію як нерозібраний
+ok 258 - W1b: файл нового прогону у старому вільному форматі зупиняє стадію як нерозібраний
+  ---
+  duration_ms: 135.437041
+  type: 'test'
+  ...
+# Subtest: W1b: status показує лічильники запитів за станами
+ok 259 - W1b: status показує лічильники запитів за станами
+  ---
+  duration_ms: 144.9555
+  type: 'test'
+  ...
+# Subtest: політика моделей: таблиця ролей і раундів
+ok 260 - політика моделей: таблиця ролей і раундів
+  ---
+  duration_ms: 0.8425
+  type: 'test'
+  ...
+# Subtest: feedback: докази першого невдалого воріт, без обрізання змісту, PASS ігнорується
+ok 261 - feedback: докази першого невдалого воріт, без обрізання змісту, PASS ігнорується
+  ---
+  duration_ms: 0.124
+  type: 'test'
+  ...
+# Subtest: зріз проходить з 1-го раунду на Sonnet, прогін доходить до релізного ревʼю
+ok 262 - зріз проходить з 1-го раунду на Sonnet, прогін доходить до релізного ревʼю
+  ---
+  duration_ms: 39.205666
+  type: 'test'
+  ...
+# Subtest: 2 відхилення на Sonnet → 3-й раунд на Opus; модель і раунд у записі та журналі; фідбек = докази воріт
+ok 263 - 2 відхилення на Sonnet → 3-й раунд на Opus; модель і раунд у записі та журналі; фідбек = докази воріт
+  ---
+  duration_ms: 38.9915
+  type: 'test'
+  ...
+# Subtest: 3 відхилення → blocked, наступний зріз виконується, прогін чекає людину на SLICES
+ok 264 - 3 відхилення → blocked, наступний зріз виконується, прогін чекає людину на SLICES
+  ---
+  duration_ms: 36.733584
+  type: 'test'
+  ...
+# Subtest: бюджет вичерпано → STOPPED з причиною, нових викликів агента немає
+ok 265 - бюджет вичерпано → STOPPED з причиною, нових викликів агента немає
+  ---
+  duration_ms: 14.998
+  type: 'test'
+  ...
+# Subtest: таймаут і rate-limit агента не витрачають раунд
+ok 266 - таймаут і rate-limit агента не витрачають раунд
+  ---
+  duration_ms: 16.681542
+  type: 'test'
+  ...
+# Subtest: нескінченний rate-limit → STOPPED, а не вічний цикл
+ok 267 - нескінченний rate-limit → STOPPED, а не вічний цикл
+  ---
+  duration_ms: 4.776542
+  type: 'test'
+  ...
+# Subtest: людський стан не проходиться без approve, з approve йде далі, реліз потребує SHA
+ok 268 - людський стан не проходиться без approve, з approve йде далі, реліз потребує SHA
+  ---
+  duration_ms: 40.761792
+  type: 'test'
+  ...
+# Subtest: перезапуск відновлюється з диска: ACCEPTED зрізи не переробляються
+ok 269 - перезапуск відновлюється з диска: ACCEPTED зрізи не переробляються
+  ---
+  duration_ms: 37.275417
+  type: 'test'
+  ...
+# Subtest: інвалідація: змінений зріз робить залежні STALE, вони перероблюються
+ok 270 - інвалідація: змінений зріз робить залежні STALE, вони перероблюються
+  ---
+  duration_ms: 110.146625
+  type: 'test'
+  ...
+# Subtest: паралелізм: незалежні зрізи йдуть одночасно (до 4), зріз без залежностей у спеку — поодинці
+ok 271 - паралелізм: незалежні зрізи йдуть одночасно (до 4), зріз без залежностей у спеку — поодинці
+  ---
+  duration_ms: 245.450041
+  type: 'test'
+  ...
+# Subtest: preCheck: слайс, що вже проходить гейти, приймається без виконавця; той, що ні, іде звичним шляхом із фідбеком
+ok 272 - preCheck: слайс, що вже проходить гейти, приймається без виконавця; той, що ні, іде звичним шляхом із фідбеком
+  ---
+  duration_ms: 125.978916
+  type: 'test'
+  ...
+# Subtest: evaluateCandidate: v1: виняток воріт = NEVER_RAN, вердикт NOT_EARNED
+ok 273 - evaluateCandidate: v1: виняток воріт = NEVER_RAN, вердикт NOT_EARNED
+  ---
+  duration_ms: 15.075625
+  type: 'test'
+  ...
+# Subtest: evaluateCandidate: v2: відсутній бінарник = ERROR infra, вердикт INFRA_ERROR
+ok 274 - evaluateCandidate: v2: відсутній бінарник = ERROR infra, вердикт INFRA_ERROR
+  ---
+  duration_ms: 8.046916
+  type: 'test'
+  ...
+# Subtest: evaluateCandidate: v2: дедлайн вбиває дерево (onDeadline) і дає INFRA_ERROR
+ok 275 - evaluateCandidate: v2: дедлайн вбиває дерево (onDeadline) і дає INFRA_ERROR
+  ---
+  duration_ms: 92.744333
+  type: 'test'
+  ...
+# Subtest: evaluateCandidate: v2: усе PASS = ACCEPTED
+ok 276 - evaluateCandidate: v2: усе PASS = ACCEPTED
+  ---
+  duration_ms: 6.552916
+  type: 'test'
+  ...
+# Subtest: drive2 --fake-agent на фікстурі доходить до DONE, журнал цілий, у цілі гілки одиниць
+ok 277 - drive2 --fake-agent на фікстурі доходить до DONE, журнал цілий, у цілі гілки одиниць
+  ---
+  duration_ms: 3135.499
+  type: 'test'
+  ...
+# Subtest: drive2 відмовляє, коли Control v2 не відповідає затвердженню
+ok 278 - drive2 відмовляє, коли Control v2 не відповідає затвердженню
+  ---
+  duration_ms: 390.079458
+  type: 'test'
+  ...
+# Subtest: exchangesByUnit: точний шлях
+ok 279 - exchangesByUnit: точний шлях
+  ---
+  duration_ms: 1.052625
+  type: 'test'
+  ...
+# Subtest: exchangesByUnit: динамічний сегмент
+ok 280 - exchangesByUnit: динамічний сегмент
+  ---
+  duration_ms: 0.113625
+  type: 'test'
+  ...
+# Subtest: exchangesByUnit: запит відкидається
+ok 281 - exchangesByUnit: запит відкидається
+  ---
+  duration_ms: 0.128375
+  type: 'test'
+  ...
+# Subtest: exchangesByUnit: маршрут без одиниці
+ok 282 - exchangesByUnit: маршрут без одиниці
+  ---
+  duration_ms: 0.098041
+  type: 'test'
+  ...
+# Subtest: exchangesByUnit: невідомий шлях
+ok 283 - exchangesByUnit: невідомий шлях
+  ---
+  duration_ms: 0.05775
+  type: 'test'
+  ...
+# Subtest: повнота, хеші, виконуваний біт; export-ignore не викидає файл; .env немає, .env.example доповнено
+ok 284 - повнота, хеші, виконуваний біт; export-ignore не викидає файл; .env немає, .env.example доповнено
+  ---
+  duration_ms: 701.324916
+  type: 'test'
+  ...
+# Subtest: .factory і docs/tasks не в дереві, архів поряд
+ok 285 - .factory і docs/tasks не в дереві, архів поряд
+  ---
+  duration_ms: 251.2225
+  type: 'test'
+  ...
+# Subtest: кореневі ignore-правила дописано й перелічено у звіті
+ok 286 - кореневі ignore-правила дописано й перелічено у звіті
+  ---
+  duration_ms: 279.106791
+  type: 'test'
+  ...
+# Subtest: непорожня тека призначення і тека в runs/ → відмова
+ok 287 - непорожня тека призначення і тека в runs/ → відмова
+  ---
+  duration_ms: 205.189334
+  type: 'test'
+  ...
+# Subtest: невідстежений файл у target → ok=false з переліком; теку не видалено
+ok 288 - невідстежений файл у target → ok=false з переліком; теку не видалено
+  ---
+  duration_ms: 216.123541
+  type: 'test'
+  ...
+# Subtest: секрет у відстеженому файлі → failure без значення
+ok 289 - секрет у відстеженому файлі → failure без значення
+  ---
+  duration_ms: 202.214292
+  type: 'test'
+  ...
+# Subtest: без release.gitSha і без --sha → помилка з поясненням
+ok 290 - без release.gitSha і без --sha → помилка з поясненням
+  ---
+  duration_ms: 96.981959
+  type: 'test'
+  ...
+# Subtest: scanSecrets: ідентифікатори й правила валідації не спрацьовують
+ok 291 - scanSecrets: ідентифікатори й правила валідації не спрацьовують
+  ---
+  duration_ms: 0.2525
+  type: 'test'
+  ...
+# Subtest: таблиця класифікації: кожен сигнал має причину, і вона така, як записана в плані
+ok 292 - таблиця класифікації: кожен сигнал має причину, і вона така, як записана в плані
+  ---
+  duration_ms: 0.795708
+  type: 'test'
+  ...
+# Subtest: classifyThrown: spawn ENOENT з кодом
+ok 293 - classifyThrown: spawn ENOENT з кодом
+  ---
+  duration_ms: 0.116333
+  type: 'test'
+  ...
+# Subtest: classifyThrown: spawn ENOENT лише в тексті
+ok 294 - classifyThrown: spawn ENOENT лише в тексті
+  ---
+  duration_ms: 0.177125
+  type: 'test'
+  ...
+# Subtest: classifyThrown: docker run
+ok 295 - classifyThrown: docker run
+  ---
+  duration_ms: 0.169042
+  type: 'test'
+  ...
+# Subtest: classifyThrown: pg_restore
+ok 296 - classifyThrown: pg_restore
+  ---
+  duration_ms: 0.173417
+  type: 'test'
+  ...
+# Subtest: classifyThrown: зайнятий порт
+ok 297 - classifyThrown: зайнятий порт
+  ---
+  duration_ms: 0.134042
+  type: 'test'
+  ...
+# Subtest: classifyThrown: Chrome не стартував
+ok 298 - classifyThrown: Chrome не стартував
+  ---
+  duration_ms: 1.240792
+  type: 'test'
+  ...
+# Subtest: classifyThrown: Chrome завис
+ok 299 - classifyThrown: Chrome завис
+  ---
+  duration_ms: 0.243708
+  type: 'test'
+  ...
+# Subtest: classifyThrown: явний InfraError
+ok 300 - classifyThrown: явний InfraError
+  ---
+  duration_ms: 0.601083
+  type: 'test'
+  ...
+# Subtest: classifyThrown: невідомий виняток не списується на фабрику
+ok 301 - classifyThrown: невідомий виняток не списується на фабрику
+  ---
+  duration_ms: 0.503
+  type: 'test'
+  ...
+# Subtest: classifyThrown: ENOENT файлу, не бінарника
+ok 302 - classifyThrown: ENOENT файлу, не бінарника
+  ---
+  duration_ms: 0.152958
+  type: 'test'
+  ...
+# Subtest: classifyExec: бінарника немає
+ok 303 - classifyExec: бінарника немає
+  ---
+  duration_ms: 0.0905
+  type: 'test'
+  ...
+# Subtest: classifyExec: збірка впала
+ok 304 - classifyExec: збірка впала
+  ---
+  duration_ms: 0.026333
+  type: 'test'
+  ...
+# Subtest: classifyExec: тести впали
+ok 305 - classifyExec: тести впали
+  ---
+  duration_ms: 0.024083
+  type: 'test'
+  ...
+# Subtest: classifyExec: таймаут інструмента кандидата
+ok 306 - classifyExec: таймаут інструмента кандидата
+  ---
+  duration_ms: 0.023625
+  type: 'test'
+  ...
+# Subtest: classifyExec: код -1 без ENOENT не є відсутнім бінарником
+ok 307 - classifyExec: код -1 без ENOENT не є відсутнім бінарником
+  ---
+  duration_ms: 0.022916
+  type: 'test'
+  ...
+# Subtest: decide: ERROR infra → INFRA_ERROR
+ok 308 - decide: ERROR infra → INFRA_ERROR
+  ---
+  duration_ms: 0.085334
+  type: 'test'
+  ...
+# Subtest: decide: ERROR candidate → REJECTED
+ok 309 - decide: ERROR candidate → REJECTED
+  ---
+  duration_ms: 0.0245
+  type: 'test'
+  ...
+# Subtest: decide: FAIL важить більше за ERROR infra
+ok 310 - decide: FAIL важить більше за ERROR infra
+  ---
+  duration_ms: 0.02175
+  type: 'test'
+  ...
+# Subtest: decide: NEVER_RAN лишається NOT_EARNED (v1)
+ok 311 - decide: NEVER_RAN лишається NOT_EARNED (v1)
+  ---
+  duration_ms: 0.038875
+  type: 'test'
+  ...
+# Subtest: decide: усі PASS → ACCEPTED
+ok 312 - decide: усі PASS → ACCEPTED
+  ---
+  duration_ms: 0.025042
+  type: 'test'
+  ...
+# Subtest: parseGateResult: ERROR з cause
+ok 313 - parseGateResult: ERROR з cause
+  ---
+  duration_ms: 0.087708
+  type: 'test'
+  ...
+# Subtest: parseGateResult: ERROR без cause
+ok 314 - parseGateResult: ERROR без cause
+  ---
+  duration_ms: 0.024625
+  type: 'test'
+  ...
+# Subtest: parseGateResult: ERROR з чужою cause
+ok 315 - parseGateResult: ERROR з чужою cause
+  ---
+  duration_ms: 0.024417
+  type: 'test'
+  ...
+# Subtest: parseGateResult: PASS як у v1
+ok 316 - parseGateResult: PASS як у v1
+  ---
+  duration_ms: 0.024375
+  type: 'test'
+  ...
+# Subtest: заглушка: клас із суфіксом Component і реекспорт під іменем роутера
+ok 317 - заглушка: клас із суфіксом Component і реекспорт під іменем роутера
+  ---
+  duration_ms: 0.761875
+  type: 'test'
+  ...
+# Subtest: proxy: лише обробники /<сегмент>/[ключ] поза /api
+ok 318 - proxy: лише обробники /<сегмент>/[ключ] поза /api
+  ---
+  duration_ms: 0.458208
+  type: 'test'
+  ...
+# Subtest: foundation: роутер, заглушки на кожен маршрут, glob сторінок в api.php, proxy
+ok 319 - foundation: роутер, заглушки на кожен маршрут, glob сторінок в api.php, proxy
+  ---
+  duration_ms: 199.647917
+  type: 'test'
+  ...
+# Subtest: foundation: повторний запуск не затирає заглушку, яку вже заповнив виконавець
+ok 320 - foundation: повторний запуск не затирає заглушку, яку вже заповнив виконавець
+  ---
+  duration_ms: 141.744375
+  type: 'test'
+  ...
+# Subtest: витягувач JS: назви, твердження, skip, дублі, кирилиця, коментарі й рядки з дужками
+ok 321 - витягувач JS: назви, твердження, skip, дублі, кирилиця, коментарі й рядки з дужками
+  ---
+  duration_ms: 2.864167
+  type: 'test'
+  ...
+# Subtest: витягувач і checkPortedTests узгоджені: перенесений блок проходить, skip у цілі відхиляється
+ok 322 - витягувач і checkPortedTests узгоджені: перенесений блок проходить, skip у цілі відхиляється
+  ---
+  duration_ms: 0.618958
+  type: 'test'
+  ...
+# Subtest: без підтвердження ревʼю каталогу заморожування відмовляє і нічого не знімає
+ok 323 - без підтвердження ревʼю каталогу заморожування відмовляє і нічого не знімає
+  ---
+  duration_ms: 17.742917
+  type: 'test'
+  ...
+# Subtest: без плану обмінів: чернетка з GET-маршрутів і зупинка, Control не складається
+ok 324 - без плану обмінів: чернетка з GET-маршрутів і зупинка, Control не складається
+  ---
+  duration_ms: 21.027458
+  type: 'test'
+  ...
+# Subtest: план обмінів: динамічний сегмент і невідома роль відхиляються
+ok 325 - план обмінів: динамічний сегмент і невідома роль відхиляються
+  ---
+  duration_ms: 0.391916
+  type: 'test'
+  ...
+# Subtest: повне заморожування: файли Control, тести, обміни, подія з хешем; закриті ширини лише в holdout.json/sweep.json
+ok 326 - повне заморожування: файли Control, тести, обміни, подія з хешем; закриті ширини лише в holdout.json/sweep.json
+  ---
+  duration_ms: 174.307458
+  type: 'test'
+  ...
+# Subtest: помилка знімка закритої ширини не віддає значення в повідомленні
+ok 327 - помилка знімка закритої ширини не віддає значення в повідомленні
+  ---
+  duration_ms: 18.122833
+  type: 'test'
+  ...
+# Subtest: допоміжні: дефолтний holdout не збігається з видимими; редактор прибирає числа
+ok 328 - допоміжні: дефолтний holdout не збігається з видимими; редактор прибирає числа
+  ---
+  duration_ms: 0.194667
+  type: 'test'
+  ...
+# Subtest: G0: еталонний конфіг якості в кандидаті (з не-ASCII) дозволений байт у байт
+ok 329 - G0: еталонний конфіг якості в кандидаті (з не-ASCII) дозволений байт у байт
+  ---
+  duration_ms: 7.514875
+  type: 'test'
+  ...
+# Subtest: G0: змінений конфіг якості в кандидаті = FAIL з іменем файлу
+ok 330 - G0: змінений конфіг якості в кандидаті = FAIL з іменем файлу
+  ---
+  duration_ms: 3.14575
+  type: 'test'
+  ...
+# Subtest: G0: без конфіга в кандидаті = PASS
+ok 331 - G0: без конфіга в кандидаті = PASS
+  ---
+  duration_ms: 2.383083
+  type: 'test'
+  ...
+# Subtest: слайс: відсутні тести не провал, бо слайс переносить свою частину
+ok 332 - слайс: відсутні тести не провал, бо слайс переносить свою частину
+  ---
+  duration_ms: 0.930458
+  type: 'test'
+  ...
+# Subtest: слайс: перенесений тест не може бути послаблений чи пропущений
+ok 333 - слайс: перенесений тест не може бути послаблений чи пропущений
+  ---
+  duration_ms: 0.478541
+  type: 'test'
+  ...
+# Subtest: слайс: вигаданий id тесту, якого немає в оригіналі, = провал
+ok 334 - слайс: вигаданий id тесту, якого немає в оригіналі, = провал
+  ---
+  duration_ms: 0.088167
+  type: 'test'
+  ...
+# Subtest: INTEGRATION (requireAll): відсутні тести = провал; за замовчуванням вимагаються всі
+ok 335 - INTEGRATION (requireAll): відсутні тести = провал; за замовчуванням вимагаються всі
+  ---
+  duration_ms: 0.167959
+  type: 'test'
+  ...
+# Subtest: слайс: коректно перенесений тест проходить
+ok 336 - слайс: коректно перенесений тест проходить
+  ---
+  duration_ms: 0.074791
+  type: 'test'
+  ...
+# Subtest: G3 слайс: хвіст :N із списку «id:мінімум» знімається
+ok 337 - G3 слайс: хвіст :N із списку «id:мінімум» знімається
+  ---
+  duration_ms: 0.083125
+  type: 'test'
+  ...
+# Subtest: G3 слайс: тест іншої одиниці з main не вигаданий
+ok 338 - G3 слайс: тест іншої одиниці з main не вигаданий
+  ---
+  duration_ms: 0.116375
+  type: 'test'
+  ...
+# Subtest: G3 слайс: справді невідомий id лишається провалом
+ok 339 - G3 слайс: справді невідомий id лишається провалом
+  ---
+  duration_ms: 0.094042
+  type: 'test'
+  ...
+# Subtest: firstDifference: вкладений об'єкт
+ok 340 - firstDifference: вкладений об'єкт
+  ---
+  duration_ms: 0.991125
+  type: 'test'
+  ...
+# Subtest: firstDifference: елемент масиву
+ok 341 - firstDifference: елемент масиву
+  ---
+  duration_ms: 0.233291
+  type: 'test'
+  ...
+# Subtest: firstDifference: довжина масиву: бракує
+ok 342 - firstDifference: довжина масиву: бракує
+  ---
+  duration_ms: 0.061958
+  type: 'test'
+  ...
+# Subtest: firstDifference: довжина масиву: зайве
+ok 343 - firstDifference: довжина масиву: зайве
+  ---
+  duration_ms: 0.043541
+  type: 'test'
+  ...
+# Subtest: firstDifference: різні типи
+ok 344 - firstDifference: різні типи
+  ---
+  duration_ms: 0.047875
+  type: 'test'
+  ...
+# Subtest: firstDifference: null проти об'єкта
+ok 345 - firstDifference: null проти об'єкта
+  ---
+  duration_ms: 0.041292
+  type: 'test'
+  ...
+# Subtest: firstDifference: відсутній ключ у цілі
+ok 346 - firstDifference: відсутній ключ у цілі
+  ---
+  duration_ms: 0.037708
+  type: 'test'
+  ...
+# Subtest: firstDifference: зайвий ключ у цілі
+ok 347 - firstDifference: зайвий ключ у цілі
+  ---
+  duration_ms: 0.114792
+  type: 'test'
+  ...
+# Subtest: firstDifference: корінь: примітив
+ok 348 - firstDifference: корінь: примітив
+  ---
+  duration_ms: 0.378875
+  type: 'test'
+  ...
+# Subtest: firstDifference: однакові
+ok 349 - firstDifference: однакові
+  ---
+  duration_ms: 0.347709
+  type: 'test'
+  ...
+# Subtest: firstDifference: текст: перший різний рядок
+ok 350 - firstDifference: текст: перший різний рядок
+  ---
+  duration_ms: 0.113917
+  type: 'test'
+  ...
+# Subtest: firstDifference: текст: коротший
+ok 351 - firstDifference: текст: коротший
+  ---
+  duration_ms: 0.037166
+  type: 'test'
+  ...
+# Subtest: bodyMismatchSummary: до 200 символів, одним рядком
+ok 352 - bodyMismatchSummary: до 200 символів, одним рядком
+  ---
+  duration_ms: 0.185625
+  type: 'test'
+  ...
+# Subtest: compareExchanges: без хука вердикт незмінний (G4w його теж використовує)
+ok 353 - compareExchanges: без хука вердикт незмінний (G4w його теж використовує)
+  ---
+  duration_ms: 0.499083
+  type: 'test'
+  ...
+# Subtest: compareExchanges: адреса сервера у тілі не є розбіжністю, решта тексту порівнюється
+ok 354 - compareExchanges: адреса сервера у тілі не є розбіжністю, решта тексту порівнюється
+  ---
+  duration_ms: 0.223583
+  type: 'test'
+  ...
+# Subtest: exchangeFileKey: id з `/` та пробілами безпечний для імені файлу
+ok 355 - exchangeFileKey: id з `/` та пробілами безпечний для імені файлу
+  ---
+  duration_ms: 0.0775
+  type: 'test'
+  ...
+# Subtest: G4: розбіжність пише пару тіл у scratch/g4, а в evidence лише підсумок
+ok 356 - G4: розбіжність пише пару тіл у scratch/g4, а в evidence лише підсумок
+  ---
+  duration_ms: 139.192542
+  type: 'test'
+  ...
+# Subtest: G4: PASS нічого не пише, а застарілі файли минулого прогону прибираються
+ok 357 - G4: PASS нічого не пише, а застарілі файли минулого прогону прибираються
+  ---
+  duration_ms: 116.26375
+  type: 'test'
+  ...
+# Subtest: G4: розбіжний статус без розбіжності тіла артефактів не пише
+ok 358 - G4: розбіжний статус без розбіжності тіла артефактів не пише
+  ---
+  duration_ms: 117.287125
+  type: 'test'
+  ...
+# Subtest: G4: еталон знімається з живого оригіналу, а не з учорашнього запису
+ok 359 - G4: еталон знімається з живого оригіналу, а не з учорашнього запису
+  ---
+  duration_ms: 116.342416
+  type: 'test'
+  ...
+# Subtest: G4: живий оригінал інакший за кандидата дає FAIL
+ok 360 - G4: живий оригінал інакший за кандидата дає FAIL
+  ---
+  duration_ms: 117.460166
+  type: 'test'
+  ...
+# factory check u: не PASS: G4
+# G4 FAIL
+#   обмін pub: тіло відповіді відрізняється ($.k: [1,2] → <ключа немає>)
+#     -  "k": [
+#     +  "v": 1
+#     -   1,
+#     + }
+#     -   2
+#     -  ],
+#     -  "v": 2
+#     - }
+#   еталон наживо недоступний (у маніфесті немає reference.baseUrl): порівняно із записом заморожування, поля від «зараз» (сьогодні, поточний місяць) можуть розходитися не з вини кандидата
+# Subtest: check: readExchangeBodies + compactReport друкують diff із файлів G4
+ok 361 - check: readExchangeBodies + compactReport друкують diff із файлів G4
+  ---
+  duration_ms: 117.280708
+  type: 'test'
+  ...
+# Subtest: readExchangeBodies: не G4 FAIL або немає файлів дають порожньо
+ok 362 - readExchangeBodies: не G4 FAIL або немає файлів дають порожньо
+  ---
+  duration_ms: 0.668208
+  type: 'test'
+  ...
+# Subtest: G4: обмін під роллю відтворюється після входу в кандидаті
+ok 363 - G4: обмін під роллю відтворюється після входу в кандидаті
+  ---
+  duration_ms: 135.428875
+  type: 'test'
+  ...
+# Subtest: G4: той самий обмін без сесії дав би 401; роль у записі не ігнорується
+ok 364 - G4: той самий обмін без сесії дав би 401; роль у записі не ігнорується
+  ---
+  duration_ms: 119.2455
+  type: 'test'
+  ...
+# Subtest: G4: вхід у кандидаті не вдався = FAIL з поясненням, а не пропуск
+ok 365 - G4: вхід у кандидаті не вдався = FAIL з поясненням, а не пропуск
+  ---
+  duration_ms: 113.230333
+  type: 'test'
+  ...
+# Subtest: G4: ролі потрібні, а accounts.json немає, або немає такої ролі = FAIL
+ok 366 - G4: ролі потрібні, а accounts.json немає, або немає такої ролі = FAIL
+  ---
+  duration_ms: 116.232083
+  type: 'test'
+  ...
+# Subtest: G4: розбіжність тіла під роллю ловиться
+ok 367 - G4: розбіжність тіла під роллю ловиться
+  ---
+  duration_ms: 116.473958
+  type: 'test'
+  ...
+# Subtest: G7 одиниці: роль без входу в кандидаті відкладається до INTEGRATION явним рядком, а не раундом виконавця
+ok 368 - G7 одиниці: роль без входу в кандидаті відкладається до INTEGRATION явним рядком, а не раундом виконавця
+  ---
+  duration_ms: 120.128458
+  type: 'test'
+  ...
+# Subtest: G7 INTEGRATION: роль без входу лишається провалом
+ok 369 - G7 INTEGRATION: роль без входу лишається провалом
+  ---
+  duration_ms: 116.039958
+  type: 'test'
+  ...
+# Subtest: assertLocalWriteTarget: локальна копія дозволена
+ok 370 - assertLocalWriteTarget: локальна копія дозволена
+  ---
+  duration_ms: 0.7855
+  type: 'test'
+  ...
+# Subtest: assertLocalWriteTarget: немає localDb
+ok 371 - assertLocalWriteTarget: немає localDb
+  ---
+  duration_ms: 1.517833
+  type: 'test'
+  ...
+# Subtest: assertLocalWriteTarget: не локальний хост БД
+ok 372 - assertLocalWriteTarget: не локальний хост БД
+  ---
+  duration_ms: 0.102333
+  type: 'test'
+  ...
+# Subtest: assertLocalWriteTarget: порт маніфесту ≠ опублікованому
+ok 373 - assertLocalWriteTarget: порт маніфесту ≠ опублікованому
+  ---
+  duration_ms: 0.057167
+  type: 'test'
+  ...
+# Subtest: assertLocalWriteTarget: робоча БД не rf_g4w_
+ok 374 - assertLocalWriteTarget: робоча БД не rf_g4w_
+  ---
+  duration_ms: 0.111416
+  type: 'test'
+  ...
+# Subtest: assertLocalWriteTarget: застосунок не локальний
+ok 375 - assertLocalWriteTarget: застосунок не локальний
+  ---
+  duration_ms: 0.066
+  type: 'test'
+  ...
+# Subtest: assertLocalWriteTarget: запис на живий еталон
+ok 376 - assertLocalWriteTarget: запис на живий еталон
+  ---
+  duration_ms: 0.046375
+  type: 'test'
+  ...
+# Subtest: assertDroppable: rf_g4w_ копія
+ok 377 - assertDroppable: rf_g4w_ копія
+  ---
+  duration_ms: 0.099042
+  type: 'test'
+  ...
+# Subtest: assertDroppable: БД еталона заборонена
+ok 378 - assertDroppable: БД еталона заборонена
+  ---
+  duration_ms: 1.049291
+  type: 'test'
+  ...
+# Subtest: assertDroppable: app у власному rf-eval-контейнері
+ok 379 - assertDroppable: app у власному rf-eval-контейнері
+  ---
+  duration_ms: 0.386167
+  type: 'test'
+  ...
+# Subtest: assertDroppable: app у чужому контейнері
+ok 380 - assertDroppable: app у чужому контейнері
+  ---
+  duration_ms: 0.155083
+  type: 'test'
+  ...
+# Subtest: assertDroppable: шаблон поза rf_g4w_
+ok 381 - assertDroppable: шаблон поза rf_g4w_
+  ---
+  duration_ms: 0.04425
+  type: 'test'
+  ...
+# Subtest: compareWrites: збігається з нормалізацією
+ok 382 - compareWrites: збігається з нормалізацією
+  ---
+  duration_ms: 0.442042
+  type: 'test'
+  ...
+# Subtest: compareWrites: інший статус
+ok 383 - compareWrites: інший статус
+  ---
+  duration_ms: 0.141083
+  type: 'test'
+  ...
+# Subtest: compareWrites: інше тіло
+ok 384 - compareWrites: інше тіло
+  ---
+  duration_ms: 0.052625
+  type: 'test'
+  ...
+# Subtest: compareWrites: ціль нічого не записала
+ok 385 - compareWrites: ціль нічого не записала
+  ---
+  duration_ms: 0.037416
+  type: 'test'
+  ...
+# Subtest: compareWrites: немає відповіді
+ok 386 - compareWrites: немає відповіді
+  ---
+  duration_ms: 0.089292
+  type: 'test'
+  ...
+# Subtest: differingPaths: однакові
+ok 387 - differingPaths: однакові
+  ---
+  duration_ms: 0.391
+  type: 'test'
+  ...
+# Subtest: differingPaths: вкладене поле
+ok 388 - differingPaths: вкладене поле
+  ---
+  duration_ms: 0.074083
+  type: 'test'
+  ...
+# Subtest: differingPaths: масив
+ok 389 - differingPaths: масив
+  ---
+  duration_ms: 0.075542
+  type: 'test'
+  ...
+# Subtest: differingPaths: JSON у рядку
+ok 390 - differingPaths: JSON у рядку
+  ---
+  duration_ms: 0.043542
+  type: 'test'
+  ...
+# Subtest: g4Write: без writes.json = NEVER_RAN, не успіх
+ok 391 - g4Write: без writes.json = NEVER_RAN, не успіх
+  ---
+  duration_ms: 10.28075
+  type: 'test'
+  ...
+# Subtest: GT: тести одиниці зелені → PASS, запущено лише її файл
+ok 392 - GT: тести одиниці зелені → PASS, запущено лише її файл
+  ---
+  duration_ms: 44.613125
+  type: 'test'
+  ...
+# Subtest: GT: тест одиниці червоний → FAIL з іменем тесту і текстом помилки
+ok 393 - GT: тест одиниці червоний → FAIL з іменем тесту і текстом помилки
+  ---
+  duration_ms: 40.0285
+  type: 'test'
+  ...
+# Subtest: GT: INTEGRATION запускає весь набір, чужий червоний тест видно
+ok 394 - GT: INTEGRATION запускає весь набір, чужий червоний тест видно
+  ---
+  duration_ms: 37.385791
+  type: 'test'
+  ...
+# Subtest: GT: INTEGRATION зелений набір → PASS
+ok 395 - GT: INTEGRATION зелений набір → PASS
+  ---
+  duration_ms: 35.207875
+  type: 'test'
+  ...
+# Subtest: GT: у FAIL не більше 8 імен упалих тестів
+ok 396 - GT: у FAIL не більше 8 імен упалих тестів
+  ---
+  duration_ms: 41.59325
+  type: 'test'
+  ...
+# Subtest: GT: сторінка без власних тестів → NEVER_RAN, не PASS
+ok 397 - GT: сторінка без власних тестів → NEVER_RAN, не PASS
+  ---
+  duration_ms: 3.006667
+  type: 'test'
+  ...
+# Subtest: GT: профіль без команди тестів → NEVER_RAN
+ok 398 - GT: профіль без команди тестів → NEVER_RAN
+  ---
+  duration_ms: 2.260958
+  type: 'test'
+  ...
+# Subtest: GT стоїть у порядку воріт v4 перед GV
+ok 399 - GT стоїть у порядку воріт v4 перед GV
+  ---
+  duration_ms: 0.167416
+  type: 'test'
+  ...
+# Subtest: failedTestNames: Laravel, PHPUnit і кольорові коди
+ok 400 - failedTestNames: Laravel, PHPUnit і кольорові коди
+  ---
+  duration_ms: 0.860792
+  type: 'test'
+  ...
+# Subtest: ownedTestArgs: лише тестові файли з owns усередині компонента, шлях відносно його теки
+ok 401 - ownedTestArgs: лише тестові файли з owns усередині компонента, шлях відносно його теки
+  ---
+  duration_ms: 0.385458
+  type: 'test'
+  ...
+# Subtest: tiersFor: route, v4=true
+ok 402 - tiersFor: route, v4=true
+  ---
+  duration_ms: 0.99775
+  type: 'test'
+  ...
+# Subtest: tiersFor: route, v4=false
+ok 403 - tiersFor: route, v4=false
+  ---
+  duration_ms: 0.129
+  type: 'test'
+  ...
+# Subtest: tiersFor: context, v4=true
+ok 404 - tiersFor: context, v4=true
+  ---
+  duration_ms: 0.05625
+  type: 'test'
+  ...
+# Subtest: tiersFor: foundation, v4=true
+ok 405 - tiersFor: foundation, v4=true
+  ---
+  duration_ms: 0.04925
+  type: 'test'
+  ...
+# Subtest: tiersFor: shared-ui, v4=true
+ok 406 - tiersFor: shared-ui, v4=true
+  ---
+  duration_ms: 0.227167
+  type: 'test'
+  ...
+# Subtest: tiersFor: integration, v4=true
+ok 407 - tiersFor: integration, v4=true
+  ---
+  duration_ms: 0.08975
+  type: 'test'
+  ...
+# Subtest: tiersFor: integration, v4=false
+ok 408 - tiersFor: integration, v4=false
+  ---
+  duration_ms: 0.145584
+  type: 'test'
+  ...
+# Subtest: tiersFor: v4 route не містить G6, G7, GA, GR, G9 ні там, ні там
+ok 409 - tiersFor: v4 route не містить G6, G7, GA, GR, G9 ні там, ні там
+  ---
+  duration_ms: 0.103125
+  type: 'test'
+  ...
+# Subtest: tiersFor: без GV у full його не з’являється
+ok 410 - tiersFor: без GV у full його не з’являється
+  ---
+  duration_ms: 0.347292
+  type: 'test'
+  ...
+# Subtest: tiersFor: GT жорсткий на сторінці v4 й INTEGRATION v4, не діє без v4 і в інших видах
+ok 411 - tiersFor: GT жорсткий на сторінці v4 й INTEGRATION v4, не діє без v4 і в інших видах
+  ---
+  duration_ms: 0.45625
+  type: 'test'
+  ...
+# Subtest: scopeForUnit v4: superadmin серед ролей: лише він
+ok 412 - scopeForUnit v4: superadmin серед ролей: лише він
+  ---
+  duration_ms: 0.472292
+  type: 'test'
+  ...
+# Subtest: scopeForUnit v4: без superadmin: перша роль render
+ok 413 - scopeForUnit v4: без superadmin: перша роль render
+  ---
+  duration_ms: 0.065625
+  type: 'test'
+  ...
+# Subtest: scopeForUnit: без v4 поведінка не змінилась
+ok 414 - scopeForUnit: без v4 поведінка не змінилась
+  ---
+  duration_ms: 0.084
+  type: 'test'
+  ...
+# Subtest: scopeForUnit v4: integration містить GV і прапорець v4
+ok 415 - scopeForUnit v4: integration містить GV і прапорець v4
+  ---
+  duration_ms: 0.072375
+  type: 'test'
+  ...
+# Subtest: tiersFor: foundation, writes=true
+ok 416 - tiersFor: foundation, writes=true
+  ---
+  duration_ms: 1.023959
+  type: 'test'
+  ...
+# Subtest: tiersFor: context, writes=true
+ok 417 - tiersFor: context, writes=true
+  ---
+  duration_ms: 0.075209
+  type: 'test'
+  ...
+# Subtest: tiersFor: context, writes=false
+ok 418 - tiersFor: context, writes=false
+  ---
+  duration_ms: 0.122667
+  type: 'test'
+  ...
+# Subtest: tiersFor: route, writes=true
+ok 419 - tiersFor: route, writes=true
+  ---
+  duration_ms: 0.049875
+  type: 'test'
+  ...
+# Subtest: tiersFor: shared-ui, writes=true
+ok 420 - tiersFor: shared-ui, writes=true
+  ---
+  duration_ms: 0.139291
+  type: 'test'
+  ...
+# Subtest: tiersFor: integration, writes=true
+ok 421 - tiersFor: integration, writes=true
+  ---
+  duration_ms: 0.059042
+  type: 'test'
+  ...
+# Subtest: tiersFor: ворота поза профілем відкидаються
+ok 422 - tiersFor: ворота поза профілем відкидаються
+  ---
+  duration_ms: 0.12825
+  type: 'test'
+  ...
+# Subtest: checkOwnership: усе в owns
+ok 423 - checkOwnership: усе в owns
+  ---
+  duration_ms: 1.356875
+  type: 'test'
+  ...
+# Subtest: checkOwnership: чужий файл
+ok 424 - checkOwnership: чужий файл
+  ---
+  duration_ms: 0.258875
+  type: 'test'
+  ...
+# Subtest: checkOwnership: .factory завжди дозволено
+ok 425 - checkOwnership: .factory завжди дозволено
+  ---
+  duration_ms: 0.091458
+  type: 'test'
+  ...
+# Subtest: checkOwnership: ./ на початку нормалізується, дублі зливаються
+ok 426 - checkOwnership: ./ на початку нормалізується, дублі зливаються
+  ---
+  duration_ms: 0.16325
+  type: 'test'
+  ...
+# Subtest: checkOwnership: конфіг у корені не належить одиниці
+ok 427 - checkOwnership: конфіг у корені не належить одиниці
+  ---
+  duration_ms: 0.151583
+  type: 'test'
+  ...
+# Subtest: checkOwnership: нічого не змінено
+ok 428 - checkOwnership: нічого не змінено
+  ---
+  duration_ms: 0.044084
+  type: 'test'
+  ...
+# Subtest: checkOwnership: журнал метрик виконавця службовий
+ok 429 - checkOwnership: журнал метрик виконавця службовий
+  ---
+  duration_ms: 0.153791
+  type: 'test'
+  ...
+# Subtest: GO: чужий файл = FAIL, свій = PASS, без бази й списку = NEVER_RAN
+ok 430 - GO: чужий файл = FAIL, свій = PASS, без бази й списку = NEVER_RAN
+  ---
+  duration_ms: 11.663583
+  type: 'test'
+  ...
+# Subtest: checkMapping: усе гаразд
+ok 431 - checkMapping: усе гаразд
+  ---
+  duration_ms: 0.634125
+  type: 'test'
+  ...
+# Subtest: checkMapping: порожній список у частині одиниці допустимий
+ok 432 - checkMapping: порожній список у частині одиниці допустимий
+  ---
+  duration_ms: 0.463792
+  type: 'test'
+  ...
+# Subtest: checkMapping: INTEGRATION: порожній список не допустимий
+ok 433 - checkMapping: INTEGRATION: порожній список не допустимий
+  ---
+  duration_ms: 0.137
+  type: 'test'
+  ...
+# Subtest: checkMapping: ім'я файлу мапінгу з підкресленням замість двокрапки
+ok 434 - checkMapping: ім'я файлу мапінгу з підкресленням замість двокрапки
+  ---
+  duration_ms: 0.061542
+  type: 'test'
+  ...
+# Subtest: checkMapping: ім'я файлу мапінгу без префікса виду
+ok 435 - checkMapping: ім'я файлу мапінгу без префікса виду
+  ---
+  duration_ms: 0.134208
+  type: 'test'
+  ...
+# Subtest: checkMapping: файл інвентаря без рядка
+ok 436 - checkMapping: файл інвентаря без рядка
+  ---
+  duration_ms: 0.040459
+  type: 'test'
+  ...
+# Subtest: checkMapping: excluded без причини
+ok 437 - checkMapping: excluded без причини
+  ---
+  duration_ms: 0.033083
+  type: 'test'
+  ...
+# Subtest: checkMapping: excluded не затверджено
+ok 438 - checkMapping: excluded не затверджено
+  ---
+  duration_ms: 0.031334
+  type: 'test'
+  ...
+# Subtest: checkMapping: джерело одиниці не описане
+ok 439 - checkMapping: джерело одиниці не описане
+  ---
+  duration_ms: 0.035625
+  type: 'test'
+  ...
+# Subtest: checkMapping: цільового файлу немає
+ok 440 - checkMapping: цільового файлу немає
+  ---
+  duration_ms: 0.147583
+  type: 'test'
+  ...
+# Subtest: checkMapping: INTEGRATION: одиниця без мапінгу
+ok 441 - checkMapping: INTEGRATION: одиниця без мапінгу
+  ---
+  duration_ms: 0.045041
+  type: 'test'
+  ...
+# Subtest: checkMapping: INTEGRATION: згенерований файл відсутній
+ok 442 - checkMapping: INTEGRATION: згенерований файл відсутній
+  ---
+  duration_ms: 0.037
+  type: 'test'
+  ...
+# Subtest: checkMapping: INTEGRATION: усе покрито
+ok 443 - checkMapping: INTEGRATION: усе покрито
+  ---
+  duration_ms: 0.02975
+  type: 'test'
+  ...
+# Subtest: parseUnitMaps: зіпсований мапінг виконавця = порушення, а не виняток
+ok 444 - parseUnitMaps: зіпсований мапінг виконавця = порушення, а не виняток
+  ---
+  duration_ms: 0.292
+  type: 'test'
+  ...
+# Subtest: GM: файли з кандидата, чужий мапінг і зіпсований JSON
+ok 445 - GM: файли з кандидата, чужий мапінг і зіпсований JSON
+  ---
+  duration_ms: 17.476375
+  type: 'test'
+  ...
+# Subtest: diffSchema: однакові
+ok 446 - diffSchema: однакові
+  ---
+  duration_ms: 0.451166
+  type: 'test'
+  ...
+# Subtest: diffSchema: шум pg_dump не є різницею
+ok 447 - diffSchema: шум pg_dump не є різницею
+  ---
+  duration_ms: 0.052709
+  type: 'test'
+  ...
+# Subtest: diffSchema: інший порядок об'єктів
+ok 448 - diffSchema: інший порядок об'єктів
+  ---
+  duration_ms: 0.029875
+  type: 'test'
+  ...
+# Subtest: diffSchema: зникла колонка
+ok 449 - diffSchema: зникла колонка
+  ---
+  duration_ms: 0.031291
+  type: 'test'
+  ...
+# Subtest: diffSchema: додано колонку
+ok 450 - diffSchema: додано колонку
+  ---
+  duration_ms: 0.033125
+  type: 'test'
+  ...
+# Subtest: diffSchema: пробіли в кінці рядка не різниця
+ok 451 - diffSchema: пробіли в кінці рядка не різниця
+  ---
+  duration_ms: 0.033417
+  type: 'test'
+  ...
+# Subtest: normalizeSchema викидає коментарі й порожні рядки
+ok 452 - normalizeSchema викидає коментарі й порожні рядки
+  ---
+  duration_ms: 0.040333
+  type: 'test'
+  ...
+# Subtest: GD: збіг = PASS «0 lines», різниця = FAIL з назвою рядка, без джерела = NEVER_RAN
+ok 453 - GD: збіг = PASS «0 lines», різниця = FAIL з назвою рядка, без джерела = NEVER_RAN
+  ---
+  duration_ms: 4.88675
+  type: 'test'
+  ...
+# Subtest: GD: немає control/schema.sql = збій фабрики (виняток InfraError), а не вина кандидата
+ok 454 - GD: немає control/schema.sql = збій фабрики (виняток InfraError), а не вина кандидата
+  ---
+  duration_ms: 1.161708
+  type: 'test'
+  ...
+# Subtest: parseSnapshot: рядки psql у знімок, зіпсований рядок = помилка
+ok 455 - parseSnapshot: рядки psql у знімок, зіпсований рядок = помилка
+  ---
+  duration_ms: 0.382542
+  type: 'test'
+  ...
+# Subtest: SNAPSHOT_SQL: один запит по public, упорядкований, з count і md5
+ok 456 - SNAPSHOT_SQL: один запит по public, упорядкований, з count і md5
+  ---
+  duration_ms: 0.075
+  type: 'test'
+  ...
+# Subtest: дрейф дампа від стенду: однакові
+ok 457 - дрейф дампа від стенду: однакові
+  ---
+  duration_ms: 0.189834
+  type: 'test'
+  ...
+# Subtest: дрейф дампа від стенду: інший вміст при тій самій кількості
+ok 458 - дрейф дампа від стенду: інший вміст при тій самій кількості
+  ---
+  duration_ms: 0.056458
+  type: 'test'
+  ...
+# Subtest: дрейф дампа від стенду: інша кількість рядків
+ok 459 - дрейф дампа від стенду: інша кількість рядків
+  ---
+  duration_ms: 0.032
+  type: 'test'
+  ...
+# Subtest: дрейф дампа від стенду: таблиці немає на стенді
+ok 460 - дрейф дампа від стенду: таблиці немає на стенді
+  ---
+  duration_ms: 0.032875
+  type: 'test'
+  ...
+# Subtest: дрейф дампа від стенду: таблиці немає в дампі
+ok 461 - дрейф дампа від стенду: таблиці немає в дампі
+  ---
+  duration_ms: 0.130917
+  type: 'test'
+  ...
+# Subtest: дрейф дампа від стенду: виключена службова таблиця
+ok 462 - дрейф дампа від стенду: виключена службова таблиця
+  ---
+  duration_ms: 0.038291
+  type: 'test'
+  ...
+# Subtest: дрейф дампа від стенду: стенд змінює таблицю сам
+ok 463 - дрейф дампа від стенду: стенд змінює таблицю сам
+  ---
+  duration_ms: 0.048125
+  type: 'test'
+  ...
+# Subtest: дрейф дампа від стенду: порожній знімок не є успіхом
+ok 464 - дрейф дампа від стенду: порожній знімок не є успіхом
+  ---
+  duration_ms: 0.023417
+  type: 'test'
+  ...
+# Subtest: checkDeniedCells: скелет відмови збігається
+ok 465 - checkDeniedCells: скелет відмови збігається
+  ---
+  duration_ms: 0.278833
+  type: 'test'
+  ...
+# Subtest: checkDeniedCells: кандидат показав вміст замість 404
+ok 466 - checkDeniedCells: кандидат показав вміст замість 404
+  ---
+  duration_ms: 0.038458
+  type: 'test'
+  ...
+# Subtest: checkDeniedCells: немає еталона
+ok 467 - checkDeniedCells: немає еталона
+  ---
+  duration_ms: 0.02675
+  type: 'test'
+  ...
+# Subtest: checkDeniedCells: немає знімка кандидата
+ok 468 - checkDeniedCells: немає знімка кандидата
+  ---
+  duration_ms: 0.020459
+  type: 'test'
+  ...
+# Subtest: checkDeniedCells: клітинок немає
+ok 469 - checkDeniedCells: клітинок немає
+  ---
+  duration_ms: 0.018917
+  type: 'test'
+  ...
+# Subtest: GR: без еталонів у Control = NEVER_RAN і знімок кандидата не знімається
+ok 470 - GR: без еталонів у Control = NEVER_RAN і знімок кандидата не знімається
+  ---
+  duration_ms: 4.334959
+  type: 'test'
+  ...
+# Subtest: GR: маршрут без denied у одиниці
+ok 471 - GR: маршрут без denied у одиниці
+  ---
+  duration_ms: 1.230917
+  type: 'test'
+  ...
+# Subtest: GR: INTEGRATION без жодної клітинки denied
+ok 472 - GR: INTEGRATION без жодної клітинки denied
+  ---
+  duration_ms: 0.945584
+  type: 'test'
+  ...
+# Subtest: componentOf: хост-тег app-
+ok 473 - componentOf: хост-тег app-
+  ---
+  duration_ms: 0.159625
+  type: 'test'
+  ...
+# Subtest: componentOf: тег бібліотеки
+ok 474 - componentOf: тег бібліотеки
+  ---
+  duration_ms: 0.051792
+  type: 'test'
+  ...
+# Subtest: componentOf: файл сторінки
+ok 475 - componentOf: файл сторінки
+  ---
+  duration_ms: 0.033708
+  type: 'test'
+  ...
+# Subtest: componentOf: файл через shared
+ok 476 - componentOf: файл через shared
+  ---
+  duration_ms: 0.022125
+  type: 'test'
+  ...
+# Subtest: componentOf: файл бека
+ok 477 - componentOf: файл бека
+  ---
+  duration_ms: 0.021375
+  type: 'test'
+  ...
+# Subtest: componentOf: невідомий шлях
+ok 478 - componentOf: невідомий шлях
+  ---
+  duration_ms: 0.021
+  type: 'test'
+  ...
+# Subtest: профіль Laravel/Angular: тести PHP, міграції й componentOf задані
+ok 479 - профіль Laravel/Angular: тести PHP, міграції й componentOf задані
+  ---
+  duration_ms: 0.08575
+  type: 'test'
+  ...
+# Subtest: порядок v2 містить усі v1 у тому ж відносному порядку; buildGates v1 не отримав нових воріт
+ok 480 - порядок v2 містить усі v1 у тому ж відносному порядку; buildGates v1 не отримав нових воріт
+  ---
+  duration_ms: 0.08275
+  type: 'test'
+  ...
+# Subtest: G3: PHP-тести бачить лише профіль із portedTestGlobs; без нього v1-шлях test/** (вердикт v1 не змінено)
+ok 481 - G3: PHP-тести бачить лише профіль із portedTestGlobs; без нього v1-шлях test/** (вердикт v1 не змінено)
+  ---
+  duration_ms: 5.159084
+  type: 'test'
+  ...
+# Subtest: G2: відсутній бінарник у v1: FAIL як раніше
+ok 482 - G2: відсутній бінарник у v1: FAIL як раніше
+  ---
+  duration_ms: 6.970625
+  type: 'test'
+  ...
+# Subtest: G2: відсутній бінарник у v2: збій фабрики
+ok 483 - G2: відсутній бінарник у v2: збій фабрики
+  ---
+  duration_ms: 3.739958
+  type: 'test'
+  ...
+# Subtest: G2: збірка кандидата впала у v2: це кандидат
+ok 484 - G2: збірка кандидата впала у v2: це кандидат
+  ---
+  duration_ms: 28.02575
+  type: 'test'
+  ...
+# що                                  | дія                                           | файлів | байтів | умова
+# ------------------------------------+-----------------------------------------------+--------+--------+----------------------------
+# scratch/**                          | видалити                                      | 2      | 8      | завжди
+# cache/deps/**                       | видалити                                      | 1      | 4      | завжди
+# work/merged-unit + unit/merged-unit | worktree remove + branch -D                   | 3      | 126    | isMerged = true
+# work/open-unit + unit/open-unit     | ЛИШИТИ                                        | -      | -      | не злито (isMerged = false)
+# store/<sha>/**/images (1 тек)       | у store-archive.tar.gz, потім видалити images | 1      | 4      | після успішного архівування
+# docker rf-eval-a                    | docker rm -f                                  | -      | -      | префікс rf-eval-/rf-schema-
+# docker rf-schema-b                  | docker rm -f                                  | -      | -      | префікс rf-eval-/rf-schema-
+# * сусідні теки (_smoke, old): 8 байтів; видаляються лише з --siblings
+# dry-run: нічого не змінено; для виконання додай --apply
+# Subtest: dry-run нічого не змінює, план містить очікувані рядки
+ok 485 - dry-run нічого не змінює, план містить очікувані рядки
+  ---
+  duration_ms: 571.458416
+  type: 'test'
+  ...
+# Subtest: apply: видаляє scratch і cache/deps, лишає cache/check-locks
+ok 486 - apply: видаляє scratch і cache/deps, лишає cache/check-locks
+  ---
+  duration_ms: 519.921417
+  type: 'test'
+  ...
+# Subtest: злита гілка і work-тека видаляються, незлита лишається
+ok 487 - злита гілка і work-тека видаляються, незлита лишається
+  ---
+  duration_ms: 514.721958
+  type: 'test'
+  ...
+# Subtest: store, control, target/.git, reference-src, dump, manifest, теги backup/* не зачеплені; images заархівовано
+ok 488 - store, control, target/.git, reference-src, dump, manifest, теги backup/* не зачеплені; images заархівовано
+  ---
+  duration_ms: 467.223833
+  type: 'test'
+  ...
+# Subtest: збій архівування: images лишаються
+ok 489 - збій архівування: images лишаються
+  ---
+  duration_ms: 501.056542
+  type: 'test'
+  ...
+# gc відмовлено: стадія RELEASE_REVIEW, gc дозволено лише в DONE
+# Subtest: стадія не DONE → відмова, навіть у dry-run і з --no-export-check
+ok 490 - стадія не DONE → відмова, навіть у dry-run і з --no-export-check
+  ---
+  duration_ms: 364.079
+  type: 'test'
+  ...
+# gc відмовлено: немає звіту експорту /var/folders/fv/lqwsm3q95hs37dqhzbjw76680000gq/T/rf-gc-7hilyB/exported/EXPORT-REPORT.md
+# --no-export-check дозволено лише для dry-run, не з --apply
+# що                                  | дія                                           | файлів | байтів | умова
+# ------------------------------------+-----------------------------------------------+--------+--------+----------------------------
+# scratch/**                          | видалити                                      | 2      | 8      | завжди
+# cache/deps/**                       | видалити                                      | 1      | 4      | завжди
+# work/merged-unit + unit/merged-unit | worktree remove + branch -D                   | 3      | 126    | isMerged = true
+# work/open-unit + unit/open-unit     | ЛИШИТИ                                        | -      | -      | не злито (isMerged = false)
+# store/<sha>/**/images (1 тек)       | у store-archive.tar.gz, потім видалити images | 1      | 4      | після успішного архівування
+# docker rf-eval-a                    | docker rm -f                                  | -      | -      | префікс rf-eval-/rf-schema-
+# docker rf-schema-b                  | docker rm -f                                  | -      | -      | префікс rf-eval-/rf-schema-
+# * сусідні теки (_smoke, old): 8 байтів; видаляються лише з --siblings
+# dry-run: нічого не змінено; для виконання додай --apply
+# gc відмовлено: звіт експорту /var/folders/fv/lqwsm3q95hs37dqhzbjw76680000gq/T/rf-gc-eJeQBA/exported/EXPORT-REPORT.md не зелений (немає рядка «EXPORT: OK»)
+# --no-export-check дозволено лише для dry-run, не з --apply
+# що                                  | дія                                           | файлів | байтів | умова
+# ------------------------------------+-----------------------------------------------+--------+--------+----------------------------
+# scratch/**                          | видалити                                      | 2      | 8      | завжди
+# cache/deps/**                       | видалити                                      | 1      | 4      | завжди
+# work/merged-unit + unit/merged-unit | worktree remove + branch -D                   | 3      | 126    | isMerged = true
+# work/open-unit + unit/open-unit     | ЛИШИТИ                                        | -      | -      | не злито (isMerged = false)
+# store/<sha>/**/images (1 тек)       | у store-archive.tar.gz, потім видалити images | 1      | 4      | після успішного архівування
+# docker rf-eval-a                    | docker rm -f                                  | -      | -      | префікс rf-eval-/rf-schema-
+# docker rf-schema-b                  | docker rm -f                                  | -      | -      | префікс rf-eval-/rf-schema-
+# * сусідні теки (_smoke, old): 8 байтів; видаляються лише з --siblings
+# dry-run: нічого не змінено; для виконання додай --apply
+# gc відмовлено: у store/events.jsonl немає події exported: спершу експорт
+# --no-export-check дозволено лише для dry-run, не з --apply
+# що                                  | дія                                           | файлів | байтів | умова
+# ------------------------------------+-----------------------------------------------+--------+--------+----------------------------
+# scratch/**                          | видалити                                      | 2      | 8      | завжди
+# cache/deps/**                       | видалити                                      | 1      | 4      | завжди
+# work/merged-unit + unit/merged-unit | worktree remove + branch -D                   | 3      | 126    | isMerged = true
+# work/open-unit + unit/open-unit     | ЛИШИТИ                                        | -      | -      | не злито (isMerged = false)
+# store/<sha>/**/images (1 тек)       | у store-archive.tar.gz, потім видалити images | 1      | 4      | після успішного архівування
+# docker rf-eval-a                    | docker rm -f                                  | -      | -      | префікс rf-eval-/rf-schema-
+# docker rf-schema-b                  | docker rm -f                                  | -      | -      | префікс rf-eval-/rf-schema-
+# * сусідні теки (_smoke, old): 8 байтів; видаляються лише з --siblings
+# dry-run: нічого не змінено; для виконання додай --apply
+# Subtest: немає зеленого звіту експорту → відмова; --no-export-check лише для dry-run
+ok 491 - немає зеленого звіту експорту → відмова; --no-export-check лише для dry-run
+  ---
+  duration_ms: 1690.74925
+  type: 'test'
+  ...
+# Subtest: Docker: лише rf-eval-/rf-schema-, rf-other-pg не в плані; Docker недоступний → примітка
+ok 492 - Docker: лише rf-eval-/rf-schema-, rf-other-pg не в плані; Docker недоступний → примітка
+  ---
+  duration_ms: 468.557959
+  type: 'test'
+  ...
+# Subtest: процеси: лише сироти (ppid 1) з cwd у прогоні
+ok 493 - процеси: лише сироти (ppid 1) з cwd у прогоні
+  ---
+  duration_ms: 489.882708
+  type: 'test'
+  ...
+# Subtest: сусідні теки: без --siblings лише примітка, з прапорцем — видаляються
+ok 494 - сусідні теки: без --siblings лише примітка, з прапорцем — видаляються
+  ---
+  duration_ms: 530.693541
+  type: 'test'
+  ...
+# Subtest: підрахунок обривається за лімітом часу
+ok 495 - підрахунок обривається за лімітом часу
+  ---
+  duration_ms: 390.302959
+  type: 'test'
+  ...
+# Subtest: --archive: незлита одиниця з незакоміченими змінами → відмова
+ok 496 - --archive: незлита одиниця з незакоміченими змінами → відмова
+  ---
+  duration_ms: 364.041792
+  type: 'test'
+  ...
+# Subtest: --archive: незлита закомічена одиниця: гілка лишається в архіві
+ok 497 - --archive: незлита закомічена одиниця: гілка лишається в архіві
+  ---
+  duration_ms: 504.450125
+  type: 'test'
+  ...
+# Subtest: --archive: архів уже існує → відмова
+ok 498 - --archive: архів уже існує → відмова
+  ---
+  duration_ms: 488.800667
+  type: 'test'
+  ...
+# Subtest: --archive: dry-run нічого не змінює і показує, що лишається
+ok 499 - --archive: dry-run нічого не змінює і показує, що лишається
+  ---
+  duration_ms: 568.825917
+  type: 'test'
+  ...
+# Subtest: --archive: apply пакує незамінне, лишає статистику у фабриці й секрети на місці
+ok 500 - --archive: apply пакує незамінне, лишає статистику у фабриці й секрети на місці
+  ---
+  duration_ms: 645.705375
+  type: 'test'
+  ...
+# Subtest: --archive: кількість файлів в архіві не збігається → з прогону нічого не видалено
+ok 501 - --archive: кількість файлів в архіві не збігається → з прогону нічого не видалено
+  ---
+  duration_ms: 547.864
+  type: 'test'
+  ...
+# Subtest: --archive: помилка попереднього кроку → архів не робиться
+ok 502 - --archive: помилка попереднього кроку → архів не робиться
+  ---
+  duration_ms: 443.797083
+  type: 'test'
+  ...
+# Subtest: js-literal: рядки й масиви
+ok 503 - js-literal: рядки й масиви
+  ---
+  duration_ms: 1.397333
+  type: 'test'
+  ...
+# Subtest: js-literal: коментарі й кома в кінці
+ok 504 - js-literal: коментарі й кома в кінці
+  ---
+  duration_ms: 0.126125
+  type: 'test'
+  ...
+# Subtest: js-literal: ідентифікатор стає ref
+ok 505 - js-literal: ідентифікатор стає ref
+  ---
+  duration_ms: 0.101167
+  type: 'test'
+  ...
+# Subtest: js-literal: об'єкт зі скороченим ключем
+ok 506 - js-literal: об'єкт зі скороченим ключем
+  ---
+  duration_ms: 0.221417
+  type: 'test'
+  ...
+# Subtest: js-literal: умова дає обидві гілки
+ok 507 - js-literal: умова дає обидві гілки
+  ---
+  duration_ms: 0.118625
+  type: 'test'
+  ...
+# Subtest: js-literal: екранування
+ok 508 - js-literal: екранування
+  ---
+  duration_ms: 0.059833
+  type: 'test'
+  ...
+# Subtest: js-literal: виклик функції не читається мовчки
+ok 509 - js-literal: виклик функції не читається мовчки
+  ---
+  duration_ms: 0.32125
+  type: 'test'
+  ...
+# Subtest: js-literal: callArguments бере лише await-виклик, не коментар
+ok 510 - js-literal: callArguments бере лише await-виклик, не коментар
+  ---
+  duration_ms: 0.188792
+  type: 'test'
+  ...
+# Subtest: angularPath /
+ok 511 - angularPath /
+  ---
+  duration_ms: 0.348792
+  type: 'test'
+  ...
+# Subtest: angularPath /login
+ok 512 - angularPath /login
+  ---
+  duration_ms: 0.413708
+  type: 'test'
+  ...
+# Subtest: angularPath /app/employee/[id]
+ok 513 - angularPath /app/employee/[id]
+  ---
+  duration_ms: 0.132208
+  type: 'test'
+  ...
+# Subtest: angularPath /x/[...rest]
+ok 514 - angularPath /x/[...rest]
+  ---
+  duration_ms: 0.040916
+  type: 'test'
+  ...
+# Subtest: laravelPath /api/employee/[id]
+ok 515 - laravelPath /api/employee/[id]
+  ---
+  duration_ms: 0.079125
+  type: 'test'
+  ...
+# Subtest: laravelPath /api/x
+ok 516 - laravelPath /api/x
+  ---
+  duration_ms: 0.028625
+  type: 'test'
+  ...
+# Subtest: laravelPath /stats/[key]
+ok 517 - laravelPath /stats/[key]
+  ---
+  duration_ms: 0.026542
+  type: 'test'
+  ...
+# Subtest: modelName employees
+ok 518 - modelName employees
+  ---
+  duration_ms: 0.136542
+  type: 'test'
+  ...
+# Subtest: modelName day_rollup
+ok 519 - modelName day_rollup
+  ---
+  duration_ms: 0.206709
+  type: 'test'
+  ...
+# Subtest: modelName entries
+ok 520 - modelName entries
+  ---
+  duration_ms: 0.056583
+  type: 'test'
+  ...
+# Subtest: modelName status
+ok 521 - modelName status
+  ---
+  duration_ms: 0.034333
+  type: 'test'
+  ...
+# Subtest: modelName alert_logs
+ok 522 - modelName alert_logs
+  ---
+  duration_ms: 0.033584
+  type: 'test'
+  ...
+# Subtest: modelName boxes
+ok 523 - modelName boxes
+  ---
+  duration_ms: 0.028625
+  type: 'test'
+  ...
+# Subtest: modelName break
+ok 524 - modelName break
+  ---
+  duration_ms: 0.028209
+  type: 'test'
+  ...
+# Subtest: modelName lists
+ok 525 - modelName lists
+  ---
+  duration_ms: 0.028334
+  type: 'test'
+  ...
+# Subtest: modelName breaks
+ok 526 - modelName breaks
+  ---
+  duration_ms: 0.02675
+  type: 'test'
+  ...
+# Subtest: castOf integer
+ok 527 - castOf integer
+  ---
+  duration_ms: 0.090834
+  type: 'test'
+  ...
+# Subtest: castOf bigint
+ok 528 - castOf bigint
+  ---
+  duration_ms: 0.0525
+  type: 'test'
+  ...
+# Subtest: castOf boolean
+ok 529 - castOf boolean
+  ---
+  duration_ms: 0.022166
+  type: 'test'
+  ...
+# Subtest: castOf numeric(10,2)
+ok 530 - castOf numeric(10,2)
+  ---
+  duration_ms: 0.046958
+  type: 'test'
+  ...
+# Subtest: castOf jsonb
+ok 531 - castOf jsonb
+  ---
+  duration_ms: 0.063083
+  type: 'test'
+  ...
+# Subtest: castOf timestamp with time zone
+ok 532 - castOf timestamp with time zone
+  ---
+  duration_ms: 0.04
+  type: 'test'
+  ...
+# Subtest: castOf date
+ok 533 - castOf date
+  ---
+  duration_ms: 0.022291
+  type: 'test'
+  ...
+# Subtest: castOf text
+ok 534 - castOf text
+  ---
+  duration_ms: 0.032875
+  type: 'test'
+  ...
+# Subtest: parseSchema: колонки, ключ, ігнор CONSTRAINT-рядків
+ok 535 - parseSchema: колонки, ключ, ігнор CONSTRAINT-рядків
+  ---
+  duration_ms: 0.639458
+  type: 'test'
+  ...
+# Subtest: next-mini: усі генератори дають очікувані файли
+ok 536 - next-mini: усі генератори дають очікувані файли
+  ---
+  duration_ms: 58.341542
+  type: 'test'
+  ...
+# Subtest: next-mini: SQL і CSS дослівно, php-міграція читає свій sql
+ok 537 - next-mini: SQL і CSS дослівно, php-міграція читає свій sql
+  ---
+  duration_ms: 40.5985
+  type: 'test'
+  ...
+# Subtest: next-mini: i18n із ізольованого процесу
+ok 538 - next-mini: i18n із ізольованого процесу
+  ---
+  duration_ms: 42.319125
+  type: 'test'
+  ...
+# Subtest: next-mini: маршрути, route-map і модель
+ok 539 - next-mini: маршрути, route-map і модель
+  ---
+  duration_ms: 44.26325
+  type: 'test'
+  ...
+# Subtest: next-mini: два прогони побайтно однакові
+ok 540 - next-mini: два прогони побайтно однакові
+  ---
+  duration_ms: 97.497542
+  type: 'test'
+  ...
+# Subtest: routes: guardPage, константа права, умовний масив, порядок
+ok 541 - routes: guardPage, константа права, умовний масив, порядок
+  ---
+  duration_ms: 0.704917
+  type: 'test'
+  ...
+# Subtest: nav: кортежі з функцією-правилом і об'єкти
+ok 542 - nav: кортежі з функцією-правилом і об'єкти
+  ---
+  duration_ms: 0.251209
+  type: 'test'
+  ...
+# Subtest: runGenerators: колізія шляху, поганий шлях, невідоме джерело
+ok 543 - runGenerators: колізія шляху, поганий шлях, невідоме джерело
+  ---
+  duration_ms: 0.157875
+  type: 'test'
+  ...
+# Subtest: applyGenerated: рядок generated без виходу є конфліктом
+ok 544 - applyGenerated: рядок generated без виходу є конфліктом
+  ---
+  duration_ms: 0.115375
+  type: 'test'
+  ...
+# Subtest: пісочниця: модуль не читає файли поза замиканням імпортів
+ok 545 - пісочниця: модуль не читає файли поза замиканням імпортів
+  ---
+  duration_ms: 67.836084
+  type: 'test'
+  ...
+# Subtest: стадія: GD 0 рядків, mapped і generated рахуються
+ok 546 - стадія: GD 0 рядків, mapped і generated рахуються
+  ---
+  duration_ms: 74.476708
+  type: 'test'
+  ...
+# Subtest: стадія: втрачений рядок схеми дає GD FAIL
+ok 547 - стадія: втрачений рядок схеми дає GD FAIL
+  ---
+  duration_ms: 69.951042
+  type: 'test'
+  ...
+# Subtest: стадія: вихід у Control відхиляється
+ok 548 - стадія: вихід у Control відхиляється
+  ---
+  duration_ms: 30.604958
+  type: 'test'
+  ...
+# Subtest: профіль: **/*.sql у exemptCopyGlobs лише після затвердження D6
+ok 549 - профіль: **/*.sql у exemptCopyGlobs лише після затвердження D6
+  ---
+  duration_ms: 0.137542
+  type: 'test'
+  ...
+# Subtest: стадія: порожній знімок схеми відхиляється
+ok 550 - стадія: порожній знімок схеми відхиляється
+  ---
+  duration_ms: 28.014708
+  type: 'test'
+  ...
+# Subtest: GQ стоїть одразу після збірки і до дорогих воріт
+ok 551 - GQ стоїть одразу після збірки і до дорогих воріт
+  ---
+  duration_ms: 0.467917
+  type: 'test'
+  ...
+# Subtest: GQ: відсутній опис якості, відсутня збірка = FAIL, а не PASS
+ok 552 - GQ: відсутній опис якості, відсутня збірка = FAIL, а не PASS
+  ---
+  duration_ms: 2.616041
+  type: 'test'
+  ...
+# Subtest: GQ: усі інструменти код 0 = PASS; будь-який ненульовий = FAIL з назвою інструмента і хвостом виводу
+ok 553 - GQ: усі інструменти код 0 = PASS; будь-який ненульовий = FAIL з назвою інструмента і хвостом виводу
+  ---
+  duration_ms: 113.299667
+  type: 'test'
+  ...
+# Subtest: GQ: завислий інструмент = FAIL з таймаутом
+ok 554 - GQ: завислий інструмент = FAIL з таймаутом
+  ---
+  duration_ms: 804.079667
+  type: 'test'
+  ...
+# Subtest: GQ: конфіг пише контролер ПОВЕРХ кандидатового: послаблений конфіг не діє
+ok 555 - GQ: конфіг пише контролер ПОВЕРХ кандидатового: послаблений конфіг не діє
+  ---
+  duration_ms: 27.804208
+  type: 'test'
+  ...
+# Subtest: профіль Laravel+Angular: цілісний, PHP за повним шляхом, правила з angular.md присутні, конфіги захищені
+ok 556 - профіль Laravel+Angular: цілісний, PHP за повним шляхом, правила з angular.md присутні, конфіги захищені
+  ---
+  duration_ms: 0.735667
+  type: 'test'
+  ...
+# Subtest: GR live: еталон з оригіналу дорівнює кандидату → PASS
+ok 557 - GR live: еталон з оригіналу дорівнює кандидату → PASS
+  ---
+  duration_ms: 6.441041
+  type: 'test'
+  ...
+# Subtest: GR live: кандидат показує сторінку замість відмови → FAIL з ключем клітинки
+ok 558 - GR live: кандидат показує сторінку замість відмови → FAIL з ключем клітинки
+  ---
+  duration_ms: 2.426625
+  type: 'test'
+  ...
+# Subtest: GR live: оригінал недоступний → ERROR infra
+ok 559 - GR live: оригінал недоступний → ERROR infra
+  ---
+  duration_ms: 0.934625
+  type: 'test'
+  ...
+# Subtest: GR live: оригінал не дав знімка клітинки → ERROR infra, не FAIL кандидата
+ok 560 - GR live: оригінал не дав знімка клітинки → ERROR infra, не FAIL кандидата
+  ---
+  duration_ms: 2.77575
+  type: 'test'
+  ...
+# Subtest: GR без v4: живе джерело не викликається
+ok 561 - GR без v4: живе джерело не викликається
+  ---
+  duration_ms: 2.401875
+  type: 'test'
+  ...
+# Subtest: хук: запис і читання закритого відхиляються, дозволене проходить (досліди 4.2, 5.4)
+ok 562 - хук: запис і читання закритого відхиляються, дозволене проходить (досліди 4.2, 5.4)
+  ---
+  duration_ms: 709.160042
+  type: 'test'
+  ...
+# Subtest: хук без конфігу відмовляє за замовчуванням
+ok 563 - хук без конфігу відмовляє за замовчуванням
+  ---
+  duration_ms: 61.443083
+  type: 'test'
+  ...
+# Subtest: журнал: вигаданий секрет відсутній (6.1)
+ok 564 - журнал: вигаданий секрет відсутній (6.1)
+  ---
+  duration_ms: 2.780459
+  type: 'test'
+  ...
+# Subtest: STOP і бюджет: після STOP чи вичерпання нових спроб немає (3.3)
+ok 565 - STOP і бюджет: після STOP чи вичерпання нових спроб немає (3.3)
+  ---
+  duration_ms: 0.539916
+  type: 'test'
+  ...
+# Subtest: пісочниця: запис лише у workspace і дозволені кеші, читання Control закрите крім відкритих підкаталогів, мережа лише за списком
+ok 566 - пісочниця: запис лише у workspace і дозволені кеші, читання Control закрите крім відкритих підкаталогів, мережа лише за списком
+  ---
+  duration_ms: 2.058
+  type: 'test'
+  ...
+# Subtest: hashTreeMemo: збігається з hashTree, повторний виклик без змін дає той самий хеш
+ok 567 - hashTreeMemo: збігається з hashTree, повторний виклик без змін дає той самий хеш
+  ---
+  duration_ms: 7.296167
+  type: 'test'
+  ...
+# Subtest: hashTreeMemo: підміна вмісту тієї ж довжини з поверненим mtime виявляється (ctime)
+ok 568 - hashTreeMemo: підміна вмісту тієї ж довжини з поверненим mtime виявляється (ctime)
+  ---
+  duration_ms: 26.413125
+  type: 'test'
+  ...
+# Subtest: hashTreeMemo: новий і видалений файл змінюють хеш
+ok 569 - hashTreeMemo: новий і видалений файл змінюють хеш
+  ---
+  duration_ms: 6.117667
+  type: 'test'
+  ...
+# Subtest: propagateLabels: мітка йде від сусіда
+ok 570 - propagateLabels: мітка йде від сусіда
+  ---
+  duration_ms: 0.875833
+  type: 'test'
+  ...
+# Subtest: propagateLabels: ланцюг розповсюджується за кілька раундів
+ok 571 - propagateLabels: ланцюг розповсюджується за кілька раундів
+  ---
+  duration_ms: 0.078208
+  type: 'test'
+  ...
+# Subtest: propagateLabels: більшість голосів перемагає
+ok 572 - propagateLabels: більшість голосів перемагає
+  ---
+  duration_ms: 0.229667
+  type: 'test'
+  ...
+# Subtest: propagateLabels: ребро в обидва боки важить удвічі
+ok 573 - propagateLabels: ребро в обидва боки важить удвічі
+  ---
+  duration_ms: 0.066125
+  type: 'test'
+  ...
+# Subtest: propagateLabels: нічия дає fallback
+ok 574 - propagateLabels: нічия дає fallback
+  ---
+  duration_ms: 8.406791
+  type: 'test'
+  ...
+# Subtest: propagateLabels: ізольований модуль іде у fallback
+ok 575 - propagateLabels: ізольований модуль іде у fallback
+  ---
+  duration_ms: 0.268167
+  type: 'test'
+  ...
+# Subtest: propagateLabels: нічия розв'язується, коли сусід отримав мітку в наступному раунді
+ok 576 - propagateLabels: нічия розв'язується, коли сусід отримав мітку в наступному раунді
+  ---
+  duration_ms: 0.082
+  type: 'test'
+  ...
+# Subtest: propagateLabels: порядок вузлів і ребер не впливає на результат
+ok 577 - propagateLabels: порядок вузлів і ребер не впливає на результат
+  ---
+  duration_ms: 0.053875
+  type: 'test'
+  ...
+# Subtest: propagateLabels: ребра до вузлів поза множиною ігноруються
+ok 578 - propagateLabels: ребра до вузлів поза множиною ігноруються
+  ---
+  duration_ms: 0.2915
+  type: 'test'
+  ...
+# Subtest: liveTables: create + if not exists
+ok 579 - liveTables: create + if not exists
+  ---
+  duration_ms: 1.37725
+  type: 'test'
+  ...
+# Subtest: liveTables: drop прибирає
+ok 580 - liveTables: drop прибирає
+  ---
+  duration_ms: 0.261042
+  type: 'test'
+  ...
+# Subtest: liveTables: rename переносить
+ok 581 - liveTables: rename переносить
+  ---
+  duration_ms: 0.101542
+  type: 'test'
+  ...
+# Subtest: liveTables: pg_temp і temp ігноруються
+ok 582 - liveTables: pg_temp і temp ігноруються
+  ---
+  duration_ms: 0.046083
+  type: 'test'
+  ...
+# Subtest: liveTables: коментарі ігноруються
+ok 583 - liveTables: коментарі ігноруються
+  ---
+  duration_ms: 0.037708
+  type: 'test'
+  ...
+# Subtest: liveTables: порядок за іменем файлу, не за порядком передачі
+ok 584 - liveTables: порядок за іменем файлу, не за порядком передачі
+  ---
+  duration_ms: 0.033584
+  type: 'test'
+  ...
+# Subtest: liveTables: не-public схема пропускається
+ok 585 - liveTables: не-public схема пропускається
+  ---
+  duration_ms: 0.031917
+  type: 'test'
+  ...
+# Subtest: testContext: більшість
+ok 586 - testContext: більшість
+  ---
+  duration_ms: 0.117917
+  type: 'test'
+  ...
+# Subtest: testContext: нічия → null
+ok 587 - testContext: нічия → null
+  ---
+  duration_ms: 0.1075
+  type: 'test'
+  ...
+# Subtest: testContext: fallback рахується лише коли інших немає
+ok 588 - testContext: fallback рахується лише коли інших немає
+  ---
+  duration_ms: 0.036416
+  type: 'test'
+  ...
+# Subtest: testContext: самі fallback-дотики
+ok 589 - testContext: самі fallback-дотики
+  ---
+  duration_ms: 0.034208
+  type: 'test'
+  ...
+# Subtest: testContext: немає дотиків
+ok 590 - testContext: немає дотиків
+  ---
+  duration_ms: 0.031291
+  type: 'test'
+  ...
+# Subtest: validateSeeds: порожній
+ok 591 - validateSeeds: порожній
+  ---
+  duration_ms: 0.242583
+  type: 'test'
+  ...
+# Subtest: validateSeeds: fallback не з контекстів
+ok 592 - validateSeeds: fallback не з контекстів
+  ---
+  duration_ms: 0.045416
+  type: 'test'
+  ...
+# Subtest: validateSeeds: невірний режим
+ok 593 - validateSeeds: невірний режим
+  ---
+  duration_ms: 0.03425
+  type: 'test'
+  ...
+# Subtest: validateSeeds: дублікат імені
+ok 594 - validateSeeds: дублікат імені
+  ---
+  duration_ms: 0.032416
+  type: 'test'
+  ...
+# Subtest: inventory: кількості за класами на next-mini, секрети й залежності поза інвентарем
+ok 595 - inventory: кількості за класами на next-mini, секрети й залежності поза інвентарем
+  ---
+  duration_ms: 53.969959
+  type: 'test'
+  ...
+# Subtest: inventory: імпорти, маршрути і методи
+ok 596 - inventory: імпорти, маршрути і методи
+  ---
+  duration_ms: 27.71
+  type: 'test'
+  ...
+# Subtest: контексти: насіння, розповсюдження, нічия, ізольований, таблиці
+ok 597 - контексти: насіння, розповсюдження, нічия, ізольований, таблиці
+  ---
+  duration_ms: 31.086084
+  type: 'test'
+  ...
+# Subtest: mapping: кожен клас файлу отримує одиницю і режим
+ok 598 - mapping: кожен клас файлу отримує одиницю і режим
+  ---
+  duration_ms: 31.712292
+  type: 'test'
+  ...
+# Subtest: тести: класи і контекст на next-mini
+ok 599 - тести: класи і контекст на next-mini
+  ---
+  duration_ms: 25.67825
+  type: 'test'
+  ...
+# Subtest: stage: два прогони дають однакові байти, вихід у Control заборонений
+ok 600 - stage: два прогони дають однакові байти, вихід у Control заборонений
+  ---
+  duration_ms: 64.191083
+  type: 'test'
+  ...
+# Subtest: черга: паралельно поставлені одиниці зливаються послідовно, історія лінійна
+ok 601 - черга: паралельно поставлені одиниці зливаються послідовно, історія лінійна
+  ---
+  duration_ms: 810.777125
+  type: 'test'
+  ...
+# Subtest: черга: конфлікт одного разу = STALE
+ok 602 - черга: конфлікт одного разу = STALE
+  ---
+  duration_ms: 533.100208
+  type: 'test'
+  ...
+# Subtest: черга: швидка перевірка впала = CHECK_FAILED, main не рухається
+ok 603 - черга: швидка перевірка впала = CHECK_FAILED, main не рухається
+  ---
+  duration_ms: 524.882083
+  type: 'test'
+  ...
+# Subtest: черга: два конфлікти поспіль = BLOCKED, а після успіху лічильник скидається
+ok 604 - черга: два конфлікти поспіль = BLOCKED, а після успіху лічильник скидається
+  ---
+  duration_ms: 824.984583
+  type: 'test'
+  ...
+# Subtest: classify: app/page.js → page
+ok 605 - classify: app/page.js → page
+  ---
+  duration_ms: 0.965958
+  type: 'test'
+  ...
+# Subtest: classify: app/app/employee/[id]/page.js → page
+ok 606 - classify: app/app/employee/[id]/page.js → page
+  ---
+  duration_ms: 0.062959
+  type: 'test'
+  ...
+# Subtest: classify: app/api/v1/employee/route.js → api
+ok 607 - classify: app/api/v1/employee/route.js → api
+  ---
+  duration_ms: 0.043542
+  type: 'test'
+  ...
+# Subtest: classify: app/api/v1/helpers.js → api-support
+ok 608 - classify: app/api/v1/helpers.js → api-support
+  ---
+  duration_ms: 0.041834
+  type: 'test'
+  ...
+# Subtest: classify: app/app/Sidebar.js → ui
+ok 609 - classify: app/app/Sidebar.js → ui
+  ---
+  duration_ms: 0.095708
+  type: 'test'
+  ...
+# Subtest: classify: app/i18n/T.js → ui
+ok 610 - classify: app/i18n/T.js → ui
+  ---
+  duration_ms: 0.07125
+  type: 'test'
+  ...
+# Subtest: classify: app/i18n/dict.js → i18n
+ok 611 - classify: app/i18n/dict.js → i18n
+  ---
+  duration_ms: 0.611916
+  type: 'test'
+  ...
+# Subtest: classify: app/i18n/sections/employees.js → i18n
+ok 612 - classify: app/i18n/sections/employees.js → i18n
+  ---
+  duration_ms: 0.055875
+  type: 'test'
+  ...
+# Subtest: classify: app/app/nav.js → nav
+ok 613 - classify: app/app/nav.js → nav
+  ---
+  duration_ms: 0.372
+  type: 'test'
+  ...
+# Subtest: classify: app/globals.css → style
+ok 614 - classify: app/globals.css → style
+  ---
+  duration_ms: 0.384459
+  type: 'test'
+  ...
+# Subtest: classify: app/icon.svg → asset
+ok 615 - classify: app/icon.svg → asset
+  ---
+  duration_ms: 0.118459
+  type: 'test'
+  ...
+# Subtest: classify: lib/data.js → lib
+ok 616 - classify: lib/data.js → lib
+  ---
+  duration_ms: 0.033166
+  type: 'test'
+  ...
+# Subtest: classify: lib/mcp/tools.js → lib
+ok 617 - classify: lib/mcp/tools.js → lib
+  ---
+  duration_ms: 0.026083
+  type: 'test'
+  ...
+# Subtest: classify: db/migrations/0001_init.sql → migration
+ok 618 - classify: db/migrations/0001_init.sql → migration
+  ---
+  duration_ms: 0.026292
+  type: 'test'
+  ...
+# Subtest: classify: db/seed.mjs → infra
+ok 619 - classify: db/seed.mjs → infra
+  ---
+  duration_ms: 0.02325
+  type: 'test'
+  ...
+# Subtest: classify: scripts/migrate.mjs → infra
+ok 620 - classify: scripts/migrate.mjs → infra
+  ---
+  duration_ms: 0.022834
+  type: 'test'
+  ...
+# Subtest: classify: server.mjs → infra
+ok 621 - classify: server.mjs → infra
+  ---
+  duration_ms: 0.024041
+  type: 'test'
+  ...
+# Subtest: classify: middleware.js → infra
+ok 622 - classify: middleware.js → infra
+  ---
+  duration_ms: 0.021667
+  type: 'test'
+  ...
+# Subtest: classify: tests/a.test.mjs → test
+ok 623 - classify: tests/a.test.mjs → test
+  ---
+  duration_ms: 0.056208
+  type: 'test'
+  ...
+# Subtest: classify: tests/fixtures/names.txt → test-support
+ok 624 - classify: tests/fixtures/names.txt → test-support
+  ---
+  duration_ms: 0.044625
+  type: 'test'
+  ...
+# Subtest: classify: tests/alias-hook.mjs → test-support
+ok 625 - classify: tests/alias-hook.mjs → test-support
+  ---
+  duration_ms: 0.021292
+  type: 'test'
+  ...
+# Subtest: classify: agent/agent.mjs → agent
+ok 626 - classify: agent/agent.mjs → agent
+  ---
+  duration_ms: 0.022167
+  type: 'test'
+  ...
+# Subtest: classify: public/agent/Tracker.exe → agent
+ok 627 - classify: public/agent/Tracker.exe → agent
+  ---
+  duration_ms: 0.021167
+  type: 'test'
+  ...
+# Subtest: classify: public/logo.png → asset
+ok 628 - classify: public/logo.png → asset
+  ---
+  duration_ms: 0.020709
+  type: 'test'
+  ...
+# Subtest: classify: docs/tasks/x.md → doc
+ok 629 - classify: docs/tasks/x.md → doc
+  ---
+  duration_ms: 0.023375
+  type: 'test'
+  ...
+# Subtest: classify: README.md → doc
+ok 630 - classify: README.md → doc
+  ---
+  duration_ms: 0.022708
+  type: 'test'
+  ...
+# Subtest: classify: package.json → config
+ok 631 - classify: package.json → config
+  ---
+  duration_ms: 0.022584
+  type: 'test'
+  ...
+# Subtest: classify: next.config.mjs → config
+ok 632 - classify: next.config.mjs → config
+  ---
+  duration_ms: 0.026
+  type: 'test'
+  ...
+# Subtest: classify: unknown.bin → other
+ok 633 - classify: unknown.bin → other
+  ---
+  duration_ms: 0.022625
+  type: 'test'
+  ...
+# Subtest: resolveImport: app/app/page.js ← @/lib/a.js
+ok 634 - resolveImport: app/app/page.js ← @/lib/a.js
+  ---
+  duration_ms: 0.126208
+  type: 'test'
+  ...
+# Subtest: resolveImport: app/app/page.js ← @/lib/a
+ok 635 - resolveImport: app/app/page.js ← @/lib/a
+  ---
+  duration_ms: 0.025
+  type: 'test'
+  ...
+# Subtest: resolveImport: app/app/page.js ← @/lib/b
+ok 636 - resolveImport: app/app/page.js ← @/lib/b
+  ---
+  duration_ms: 0.024125
+  type: 'test'
+  ...
+# Subtest: resolveImport: app/app/page.js ← @/lib/mcp
+ok 637 - resolveImport: app/app/page.js ← @/lib/mcp
+  ---
+  duration_ms: 0.034042
+  type: 'test'
+  ...
+# Subtest: resolveImport: app/app/home/page.js ← ./q.js
+ok 638 - resolveImport: app/app/home/page.js ← ./q.js
+  ---
+  duration_ms: 0.042375
+  type: 'test'
+  ...
+# Subtest: resolveImport: app/app/home/page.js ← ../ui.js
+ok 639 - resolveImport: app/app/home/page.js ← ../ui.js
+  ---
+  duration_ms: 0.121792
+  type: 'test'
+  ...
+# Subtest: resolveImport: tests/x.test.mjs ← ../lib/a.js
+ok 640 - resolveImport: tests/x.test.mjs ← ../lib/a.js
+  ---
+  duration_ms: 0.074875
+  type: 'test'
+  ...
+# Subtest: resolveImport: app/app/page.js ← react
+ok 641 - resolveImport: app/app/page.js ← react
+  ---
+  duration_ms: 0.031875
+  type: 'test'
+  ...
+# Subtest: resolveImport: app/app/page.js ← node:fs
+ok 642 - resolveImport: app/app/page.js ← node:fs
+  ---
+  duration_ms: 0.03025
+  type: 'test'
+  ...
+# Subtest: resolveImport: app/app/page.js ← @/lib/missing.js
+ok 643 - resolveImport: app/app/page.js ← @/lib/missing.js
+  ---
+  duration_ms: 0.036709
+  type: 'test'
+  ...
+# Subtest: routeOf: app/page.js {"route":"/"}
+ok 644 - routeOf: app/page.js {"route":"/"}
+  ---
+  duration_ms: 0.611542
+  type: 'test'
+  ...
+# Subtest: routeOf: app/app/page.js {"route":"/app"}
+ok 645 - routeOf: app/app/page.js {"route":"/app"}
+  ---
+  duration_ms: 0.104542
+  type: 'test'
+  ...
+# Subtest: routeOf: app/app/employee/[id]/page.js {"route":"/app/employee/[id]"}
+ok 646 - routeOf: app/app/employee/[id]/page.js {"route":"/app/employee/[id]"}
+  ---
+  duration_ms: 0.038541
+  type: 'test'
+  ...
+# Subtest: routeOf: app/api/x/route.js {"route":"/api/x","methods":["GET","POST"]}
+ok 647 - routeOf: app/api/x/route.js {"route":"/api/x","methods":["GET","POST"]}
+  ---
+  duration_ms: 0.312542
+  type: 'test'
+  ...
+# Subtest: routeOf: app/api/x/route.js {"route":"/api/x","methods":["DELETE"]}
+ok 648 - routeOf: app/api/x/route.js {"route":"/api/x","methods":["DELETE"]}
+  ---
+  duration_ms: 0.171458
+  type: 'test'
+  ...
+# Subtest: routeOf: app/api/x/route.js {"route":"/api/x","methods":["PUT"]}
+ok 649 - routeOf: app/api/x/route.js {"route":"/api/x","methods":["PUT"]}
+  ---
+  duration_ms: 0.143833
+  type: 'test'
+  ...
+# Subtest: routeOf: app/api/x/helpers.js null
+ok 650 - routeOf: app/api/x/helpers.js null
+  ---
+  duration_ms: 0.028125
+  type: 'test'
+  ...
+# Subtest: routeOf: lib/a.js null
+ok 651 - routeOf: lib/a.js null
+  ---
+  duration_ms: 0.02575
+  type: 'test'
+  ...
+# Subtest: isSkipped: node_modules → true
+ok 652 - isSkipped: node_modules → true
+  ---
+  duration_ms: 0.050167
+  type: 'test'
+  ...
+# Subtest: isSkipped: .git → true
+ok 653 - isSkipped: .git → true
+  ---
+  duration_ms: 0.02625
+  type: 'test'
+  ...
+# Subtest: isSkipped: .next → true
+ok 654 - isSkipped: .next → true
+  ---
+  duration_ms: 0.024958
+  type: 'test'
+  ...
+# Subtest: isSkipped: .env.local → true
+ok 655 - isSkipped: .env.local → true
+  ---
+  duration_ms: 0.033625
+  type: 'test'
+  ...
+# Subtest: isSkipped: .env → true
+ok 656 - isSkipped: .env → true
+  ---
+  duration_ms: 0.038291
+  type: 'test'
+  ...
+# Subtest: isSkipped: .envrc.md → false
+ok 657 - isSkipped: .envrc.md → false
+  ---
+  duration_ms: 0.02325
+  type: 'test'
+  ...
+# Subtest: isSkipped: lib → false
+ok 658 - isSkipped: lib → false
+  ---
+  duration_ms: 0.023041
+  type: 'test'
+  ...
+# Subtest: isSkipped: .DS_Store → true
+ok 659 - isSkipped: .DS_Store → true
+  ---
+  duration_ms: 0.022542
+  type: 'test'
+  ...
+# Subtest: routeSlug: / → root
+ok 660 - routeSlug: / → root
+  ---
+  duration_ms: 0.059708
+  type: 'test'
+  ...
+# Subtest: routeSlug: /login → login
+ok 661 - routeSlug: /login → login
+  ---
+  duration_ms: 0.045875
+  type: 'test'
+  ...
+# Subtest: routeSlug: /app → app
+ok 662 - routeSlug: /app → app
+  ---
+  duration_ms: 0.026834
+  type: 'test'
+  ...
+# Subtest: routeSlug: /app/settings/tags → settings-tags
+ok 663 - routeSlug: /app/settings/tags → settings-tags
+  ---
+  duration_ms: 0.045459
+  type: 'test'
+  ...
+# Subtest: routeSlug: /app/employee/[id] → employee-id
+ok 664 - routeSlug: /app/employee/[id] → employee-id
+  ---
+  duration_ms: 0.030542
+  type: 'test'
+  ...
+# Subtest: routeSlug: /app/employee/[id]/stats → employee-id-stats
+ok 665 - routeSlug: /app/employee/[id]/stats → employee-id-stats
+  ---
+  duration_ms: 0.026625
+  type: 'test'
+  ...
+# Subtest: routeSlug: /install/[key] → install-key
+ok 666 - routeSlug: /install/[key] → install-key
+  ---
+  duration_ms: 0.028042
+  type: 'test'
+  ...
+# Subtest: routeSlug: /stats → stats
+ok 667 - routeSlug: /stats → stats
+  ---
+  duration_ms: 0.023667
+  type: 'test'
+  ...
+# Subtest: extractImports: static
+ok 668 - extractImports: static
+  ---
+  duration_ms: 0.247666
+  type: 'test'
+  ...
+# Subtest: extractImports: side-effect
+ok 669 - extractImports: side-effect
+  ---
+  duration_ms: 0.13275
+  type: 'test'
+  ...
+# Subtest: extractImports: multiline
+ok 670 - extractImports: multiline
+  ---
+  duration_ms: 0.031542
+  type: 'test'
+  ...
+# Subtest: extractImports: re-export
+ok 671 - extractImports: re-export
+  ---
+  duration_ms: 0.029458
+  type: 'test'
+  ...
+# Subtest: extractImports: dynamic literal
+ok 672 - extractImports: dynamic literal
+  ---
+  duration_ms: 0.028042
+  type: 'test'
+  ...
+# Subtest: extractImports: dynamic expression ігнорується
+ok 673 - extractImports: dynamic expression ігнорується
+  ---
+  duration_ms: 0.030084
+  type: 'test'
+  ...
+# Subtest: extractImports: require
+ok 674 - extractImports: require
+  ---
+  duration_ms: 0.026834
+  type: 'test'
+  ...
+# Subtest: extractImports: закоментований
+ok 675 - extractImports: закоментований
+  ---
+  duration_ms: 0.102667
+  type: 'test'
+  ...
+# Subtest: extractImports: дублікати
+ok 676 - extractImports: дублікати
+  ---
+  duration_ms: 0.035584
+  type: 'test'
+  ...
+# Subtest: reapOrphans: лише ppid=1, cwd у прогоні, шаблон ORPHAN; контейнери лише rf-eval-
+ok 677 - reapOrphans: лише ppid=1, cwd у прогоні, шаблон ORPHAN; контейнери лише rf-eval-
+  ---
+  duration_ms: 1.032084
+  type: 'test'
+  ...
+# Subtest: reapOrphans: без Docker процеси все одно прибираються
+ok 678 - reapOrphans: без Docker процеси все одно прибираються
+  ---
+  duration_ms: 0.118459
+  type: 'test'
+  ...
+# Subtest: reapOrphans: процес, що вже зник, не ламає прибирання
+ok 679 - reapOrphans: процес, що вже зник, не ламає прибирання
+  ---
+  duration_ms: 0.11125
+  type: 'test'
+  ...
+# Subtest: власність v4: app-employee-1-stats
+ok 680 - власність v4: app-employee-1-stats
+  ---
+  duration_ms: 1.12325
+  type: 'test'
+  ...
+# Subtest: власність v4: stats
+ok 681 - власність v4: stats
+  ---
+  duration_ms: 0.069583
+  type: 'test'
+  ...
+# Subtest: власність v4: root
+ok 682 - власність v4: root
+  ---
+  duration_ms: 0.140208
+  type: 'test'
+  ...
+# Subtest: withV4Owns міняє лише маршрути
+ok 683 - withV4Owns міняє лише маршрути
+  ---
+  duration_ms: 0.2025
+  type: 'test'
+  ...
+# Subtest: patternRouteOf: /app/employee/1/stats → /app/employee/[id]/stats
+ok 684 - patternRouteOf: /app/employee/1/stats → /app/employee/[id]/stats
+  ---
+  duration_ms: 0.183208
+  type: 'test'
+  ...
+# Subtest: patternRouteOf: /app/employee/2 → /app/employee/[id]
+ok 685 - patternRouteOf: /app/employee/2 → /app/employee/[id]
+  ---
+  duration_ms: 0.07175
+  type: 'test'
+  ...
+# Subtest: patternRouteOf: /app/employee/new → /app/employee/new
+ok 686 - patternRouteOf: /app/employee/new → /app/employee/new
+  ---
+  duration_ms: 0.11625
+  type: 'test'
+  ...
+# Subtest: patternRouteOf: /app/employee → /app/employee
+ok 687 - patternRouteOf: /app/employee → /app/employee
+  ---
+  duration_ms: 0.036041
+  type: 'test'
+  ...
+# Subtest: patternRouteOf: /stats → /stats
+ok 688 - patternRouteOf: /stats → /stats
+  ---
+  duration_ms: 0.284833
+  type: 'test'
+  ...
+# Subtest: patternRouteOf: /app/unknown/1 → /app/unknown/1
+ok 689 - patternRouteOf: /app/unknown/1 → /app/unknown/1
+  ---
+  duration_ms: 0.336875
+  type: 'test'
+  ...
+# Subtest: withV4Owns: вхід з шаблону, дубль шаблону прибирається разом із залежністю на нього
+ok 690 - withV4Owns: вхід з шаблону, дубль шаблону прибирається разом із залежністю на нього
+  ---
+  duration_ms: 0.310084
+  type: 'test'
+  ...
+# Subtest: дві оцінки одночасно: події накладаються, ланцюжок цілий, scratch і докази окремі, Store не заблоковано
+ok 691 - дві оцінки одночасно: події накладаються, ланцюжок цілий, scratch і докази окремі, Store не заблоковано
+  ---
+  duration_ms: 321.271
+  type: 'test'
+  ...
+# Subtest: ChainedLog: 4 паралельних дописувань не рвуть ланцюжок
+ok 692 - ChainedLog: 4 паралельних дописувань не рвуть ланцюжок
+  ---
+  duration_ms: 1.84775
+  type: 'test'
+  ...
+# Subtest: ChainedLog: 16 паралельних дописувань не рвуть ланцюжок
+ok 693 - ChainedLog: 16 паралельних дописувань не рвуть ланцюжок
+  ---
+  duration_ms: 7.171209
+  type: 'test'
+  ...
+# Subtest: ChainedLog: 40 паралельних дописувань не рвуть ланцюжок
+ok 694 - ChainedLog: 40 паралельних дописувань не рвуть ланцюжок
+  ---
+  duration_ms: 12.473417
+  type: 'test'
+  ...
+# Subtest: serialize: помилка однієї роботи не зупиняє чергу
+ok 695 - serialize: помилка однієї роботи не зупиняє чергу
+  ---
+  duration_ms: 0.269667
+  type: 'test'
+  ...
+# Subtest: Pool: ліміт 1, робіт 5 — одночасно не більше ліміту й ліміт досягається
+ok 696 - Pool: ліміт 1, робіт 5 — одночасно не більше ліміту й ліміт досягається
+  ---
+  duration_ms: 155.539708
+  type: 'test'
+  ...
+# Subtest: Pool: ліміт 2, робіт 6 — одночасно не більше ліміту й ліміт досягається
+ok 697 - Pool: ліміт 2, робіт 6 — одночасно не більше ліміту й ліміт досягається
+  ---
+  duration_ms: 92.147375
+  type: 'test'
+  ...
+# Subtest: Pool: ліміт 4, робіт 4 — одночасно не більше ліміту й ліміт досягається
+ok 698 - Pool: ліміт 4, робіт 4 — одночасно не більше ліміту й ліміт досягається
+  ---
+  duration_ms: 34.444209
+  type: 'test'
+  ...
+# Subtest: Pool: ліміт 4, робіт 9 — одночасно не більше ліміту й ліміт досягається
+ok 699 - Pool: ліміт 4, робіт 9 — одночасно не більше ліміту й ліміт досягається
+  ---
+  duration_ms: 93.176916
+  type: 'test'
+  ...
+# Subtest: Pool: виняток роботи звільняє слот; види незалежні; невідомий вид і поганий ліміт відхиляються
+ok 700 - Pool: виняток роботи звільняє слот; види незалежні; невідомий вид і поганий ліміт відхиляються
+  ---
+  duration_ms: 82.272
+  type: 'test'
+  ...
+# Subtest: withFileLock: взаємне виключення і зняття замка мертвого процесу
+ok 701 - withFileLock: взаємне виключення і зняття замка мертвого процесу
+  ---
+  duration_ms: 304.0575
+  type: 'test'
+  ...
+# Subtest: pickFair: контексти першими в каталозі не забирають усі слоти
+ok 702 - pickFair: контексти першими в каталозі не забирають усі слоти
+  ---
+  duration_ms: 0.86125
+  type: 'test'
+  ...
+# Subtest: pickFair: слот дістає вид із меншим навантаженням
+ok 703 - pickFair: слот дістає вид із меншим навантаженням
+  ---
+  duration_ms: 0.083
+  type: 'test'
+  ...
+# Subtest: pickFair: один вид: усі слоти йому
+ok 704 - pickFair: один вид: усі слоти йому
+  ---
+  duration_ms: 0.168166
+  type: 'test'
+  ...
+# Subtest: pickFair: запущені не стартують удруге
+ok 705 - pickFair: запущені не стартують удруге
+  ---
+  duration_ms: 0.059958
+  type: 'test'
+  ...
+# Subtest: pickFair: слотів немає
+ok 706 - pickFair: слотів немає
+  ---
+  duration_ms: 0.054041
+  type: 'test'
+  ...
+# Subtest: advisory FAIL не міняє вердикт, але є в результатах з позначкою; G9 біжить, бо hard пройдено
+ok 707 - advisory FAIL не міняє вердикт, але є в результатах з позначкою; G9 біжить, бо hard пройдено
+  ---
+  duration_ms: 1.214875
+  type: 'test'
+  ...
+# Subtest: hard FAIL: вердикт REJECTED; GM біжить для фідбеку, G9 ні
+ok 708 - hard FAIL: вердикт REJECTED; GM біжить для фідбеку, G9 ні
+  ---
+  duration_ms: 0.131375
+  type: 'test'
+  ...
+# Subtest: збірка зламана (G0 FAIL): дорадчі не біжать
+ok 709 - збірка зламана (G0 FAIL): дорадчі не біжать
+  ---
+  duration_ms: 0.081292
+  type: 'test'
+  ...
+# Subtest: без advisory поведінка v1 без змін
+ok 710 - без advisory поведінка v1 без змін
+  ---
+  duration_ms: 0.207917
+  type: 'test'
+  ...
+# Subtest: advisory-ворота, що кидають виняток, вердикт не ламають
+ok 711 - advisory-ворота, що кидають виняток, вердикт не ламають
+  ---
+  duration_ms: 0.463375
+  type: 'test'
+  ...
+# Subtest: дедлайн: завислі ворота = ERROR infra, решта NEVER_RAN, вердикт INFRA_ERROR, onDeadline викликано один раз
+ok 712 - дедлайн: завислі ворота = ERROR infra, решта NEVER_RAN, вердикт INFRA_ERROR, onDeadline викликано один раз
+  ---
+  duration_ms: 151.845208
+  type: 'test'
+  ...
+# Subtest: дедлайн: onDeadline справді прибирає процес, який запустили ворота
+ok 713 - дедлайн: onDeadline справді прибирає процес, який запустили ворота
+  ---
+  duration_ms: 504.595375
+  type: 'test'
+  ...
+# Subtest: дедлайн діє на всю оцінку, а не на кожні ворота окремо
+ok 714 - дедлайн діє на всю оцінку, а не на кожні ворота окремо
+  ---
+  duration_ms: 201.062333
+  type: 'test'
+  ...
+# Subtest: без дедлайну й прапорців поведінка v1: виняток = NEVER_RAN → NOT_EARNED
+ok 715 - без дедлайну й прапорців поведінка v1: виняток = NEVER_RAN → NOT_EARNED
+  ---
+  duration_ms: 0.24
+  type: 'test'
+  ...
+# Subtest: виняток воріт: ENOENT бінарника з classify
+ok 716 - виняток воріт: ENOENT бінарника з classify
+  ---
+  duration_ms: 0.233083
+  type: 'test'
+  ...
+# Subtest: виняток воріт: невідомий виняток з classify
+ok 717 - виняток воріт: невідомий виняток з classify
+  ---
+  duration_ms: 0.521
+  type: 'test'
+  ...
+# Subtest: виняток воріт: InfraError працює без прапорця
+ok 718 - виняток воріт: InfraError працює без прапорця
+  ---
+  duration_ms: 0.252417
+  type: 'test'
+  ...
+# Subtest: onProgress: старт і кінець кожних воріт; збій колбека не ламає оцінку
+ok 719 - onProgress: старт і кінець кожних воріт; збій колбека не ламає оцінку
+  ---
+  duration_ms: 0.328083
+  type: 'test'
+  ...
+# Subtest: зріз: INFRA_ERROR повертає одиницю в candidate без витрати раунду
+ok 720 - зріз: INFRA_ERROR повертає одиницю в candidate без витрати раунду
+  ---
+  duration_ms: 0.558334
+  type: 'test'
+  ...
+# Subtest: зріз: збій фабрики не наближає до blocked, а три поспіль = вина фабрики
+ok 721 - зріз: збій фабрики не наближає до blocked, а три поспіль = вина фабрики
+  ---
+  duration_ms: 0.386208
+  type: 'test'
+  ...
+# Subtest: зріз: звичайний вердикт скидає лічильник збоїв фабрики; v1-вердикти без зайвих полів
+ok 722 - зріз: звичайний вердикт скидає лічильник збоїв фабрики; v1-вердикти без зайвих полів
+  ---
+  duration_ms: 0.382375
+  type: 'test'
+  ...
+# Subtest: пульс: без lastWorkAt діє updatedAt (v1)
+ok 723 - пульс: без lastWorkAt діє updatedAt (v1)
+  ---
+  duration_ms: 0.074125
+  type: 'test'
+  ...
+# Subtest: пульс: свіжий updatedAt без lastWorkAt, старий — завис (v1)
+ok 724 - пульс: свіжий updatedAt без lastWorkAt, старий — завис (v1)
+  ---
+  duration_ms: 0.031416
+  type: 'test'
+  ...
+# Subtest: пульс: таймер оновив updatedAt, а роботи давно немає — завис
+ok 725 - пульс: таймер оновив updatedAt, а роботи давно немає — завис
+  ---
+  duration_ms: 0.028125
+  type: 'test'
+  ...
+# Subtest: пульс: свіжа робота при старому updatedAt — живий
+ok 726 - пульс: свіжа робота при старому updatedAt — живий
+  ---
+  duration_ms: 0.027625
+  type: 'test'
+  ...
+# Subtest: пульс: pulseAt бере lastWorkAt, а нечитабельне значення ігнорує
+ok 727 - пульс: pulseAt бере lastWorkAt, а нечитабельне значення ігнорує
+  ---
+  duration_ms: 0.05825
+  type: 'test'
+  ...
+# Subtest: наглядач: updatedAt оновлюється таймером, але реальної роботи немає (lastWorkAt старий) → вбиває і перезапускає
+ok 728 - наглядач: updatedAt оновлюється таймером, але реальної роботи немає (lastWorkAt старий) → вбиває і перезапускає
+  ---
+  duration_ms: 1680.056791
+  type: 'test'
+  ...
+# Subtest: стеля оцінки = сума таймаутів інструментів + 5 хв
+ok 729 - стеля оцінки = сума таймаутів інструментів + 5 хв
+  ---
+  duration_ms: 0.195375
+  type: 'test'
+  ...
+# Subtest: prepare: копія на закріпленому SHA, оригінал не змінений, повтор безпечний, прогрес INIT записано
+ok 730 - prepare: копія на закріпленому SHA, оригінал не змінений, повтор безпечний, прогрес INIT записано
+  ---
+  duration_ms: 243.520167
+  type: 'test'
+  ...
+# Subtest: prepare: без commit або з неіснуючим SHA = помилка, а не тиха заміна на HEAD
+ok 731 - prepare: без commit або з неіснуючим SHA = помилка, а не тиха заміна на HEAD
+  ---
+  duration_ms: 155.650208
+  type: 'test'
+  ...
+# Subtest: здоров’я: свіжий запис = running, старший за 3 хв = stalled, людина і кінець не вважаються завислими
+ok 732 - здоров’я: свіжий запис = running, старший за 3 хв = stalled, людина і кінець не вважаються завислими
+  ---
+  duration_ms: 0.85275
+  type: 'test'
+  ...
+# Subtest: Store: запис атомарний, зіпсований файл читається як null, хвіст журналу лише ts/type/data
+ok 733 - Store: запис атомарний, зіпсований файл читається як null, хвіст журналу лише ts/type/data
+  ---
+  duration_ms: 8.82875
+  type: 'test'
+  ...
+# Subtest: /api/run віддає прогрес, здоров’я і хвіст; без файлу progress = null
+ok 734 - /api/run віддає прогрес, здоров’я і хвіст; без файлу progress = null
+  ---
+  duration_ms: 18.680917
+  type: 'test'
+  ...
+# Subtest: маніфест: commit має бути повним SHA
+ok 735 - маніфест: commit має бути повним SHA
+  ---
+  duration_ms: 0.301333
+  type: 'test'
+  ...
+# Subtest: префікс однаковий байт у байт для всіх типів і збігається з префіксом виконавця
+ok 736 - префікс однаковий байт у байт для всіх типів і збігається з префіксом виконавця
+  ---
+  duration_ms: 9.094666
+  type: 'test'
+  ...
+# Subtest: змінна частина після роздільника: текст типу, одиниця, owns, факти, спек; фідбек лише коли є
+ok 737 - змінна частина після роздільника: текст типу, одиниця, owns, факти, спек; фідбек лише коли є
+  ---
+  duration_ms: 2.343375
+  type: 'test'
+  ...
+# Subtest: текст типу не потрапляє в префікс; різні типи дають різну змінну частину
+ok 738 - текст типу не потрапляє в префікс; різні типи дають різну змінну частину
+  ---
+  duration_ms: 3.137333
+  type: 'test'
+  ...
+# Subtest: невідомий тип і відсутній стековий блок = помилка
+ok 739 - невідомий тип і відсутній стековий блок = помилка
+  ---
+  duration_ms: 0.849209
+  type: 'test'
+  ...
+# Subtest: у файлах промптів немає дат, uuid, шляхів машини і номерів задач
+ok 740 - у файлах промптів немає дат, uuid, шляхів машини і номерів задач
+  ---
+  duration_ms: 1.618792
+  type: 'test'
+  ...
+# Subtest: нові правила лише в кінці: стара частина промптів лишилась (початок і формат звіту)
+ok 741 - нові правила лише в кінці: стара частина промптів лишилась (початок і формат звіту)
+  ---
+  duration_ms: 0.6105
+  type: 'test'
+  ...
+# Subtest: реєстри мають рядки для нових правил
+ok 742 - реєстри мають рядки для нових правил
+  ---
+  duration_ms: 2.251709
+  type: 'test'
+  ...
+# Subtest: page app-employee-1-stats: промпт містить файл входу, клас і кожну команду
+ok 743 - page app-employee-1-stats: промпт містить файл входу, клас і кожну команду
+  ---
+  duration_ms: 4.849959
+  type: 'test'
+  ...
+# Subtest: page app-employee-1-stats: префікс байт у байт як у route
+ok 744 - page app-employee-1-stats: префікс байт у байт як у route
+  ---
+  duration_ms: 1.568459
+  type: 'test'
+  ...
+# Subtest: page app-employee-1-stats: команди з кореня копії, без control
+ok 745 - page app-employee-1-stats: команди з кореня копії, без control
+  ---
+  duration_ms: 0.142208
+  type: 'test'
+  ...
+# Subtest: page login: промпт містить файл входу, клас і кожну команду
+ok 746 - page login: промпт містить файл входу, клас і кожну команду
+  ---
+  duration_ms: 1.58
+  type: 'test'
+  ...
+# Subtest: page login: префікс байт у байт як у route
+ok 747 - page login: префікс байт у байт як у route
+  ---
+  duration_ms: 1.725625
+  type: 'test'
+  ...
+# Subtest: page login: команди з кореня копії, без control
+ok 748 - page login: команди з кореня копії, без control
+  ---
+  duration_ms: 0.088459
+  type: 'test'
+  ...
+# Subtest: pageFactsV4: українські ключі й значення
+ok 749 - pageFactsV4: українські ключі й значення
+  ---
+  duration_ms: 0.462459
+  type: 'test'
+  ...
+# Subtest: page.md без дат і номерів задач; route.md не змінений
+ok 750 - page.md без дат і номерів задач; route.md не змінений
+  ---
+  duration_ms: 0.828709
+  type: 'test'
+  ...
+# Subtest: реєстр містить рядки page з 4 клітинками
+ok 751 - реєстр містить рядки page з 4 клітинками
+  ---
+  duration_ms: 1.122667
+  type: 'test'
+  ...
+# Subtest: префікс промпту виконавця однаковий байт у байт для різних зрізів
+ok 752 - префікс промпту виконавця однаковий байт у байт для різних зрізів
+  ---
+  duration_ms: 3.929958
+  type: 'test'
+  ...
+# Subtest: без стекового блоку: ядро без стекових слів; відсутній або некоректний блок = помилка
+ok 753 - без стекового блоку: ядро без стекових слів; відсутній або некоректний блок = помилка
+  ---
+  duration_ms: 20.303375
+  type: 'test'
+  ...
+# Subtest: префікс промпту рецензента стабільний, змінне після роздільника
+ok 754 - префікс промпту рецензента стабільний, змінне після роздільника
+  ---
+  duration_ms: 11.476375
+  type: 'test'
+  ...
+# Subtest: у префіксах немає дат, uuid і шляхів машини
+ok 755 - у префіксах немає дат, uuid і шляхів машини
+  ---
+  duration_ms: 2.098958
+  type: 'test'
+  ...
+# Subtest: кожен розділ реєстрів має рядки
+ok 756 - кожен розділ реєстрів має рядки
+  ---
+  duration_ms: 1.413583
+  type: 'test'
+  ...
+# Subtest: apiFrom=reference: web проксує /api на еталон, api не стартує, БД не провіжиниться
+ok 757 - apiFrom=reference: web проксує /api на еталон, api не стартує, БД не провіжиниться
+  ---
+  duration_ms: 275.281584
+  type: 'test'
+  ...
+# Subtest: apiFrom=reference: вхід через проксі web дає cookie еталона, яка працює через той самий хост
+ok 758 - apiFrom=reference: вхід через проксі web дає cookie еталона, яка працює через той самий хост
+  ---
+  duration_ms: 248.307458
+  type: 'test'
+  ...
+# Subtest: без apiFrom (кандидат): стартує api, БД провіжиниться, /api іде на кандидатів api
+ok 759 - без apiFrom (кандидат): стартує api, БД провіжиниться, /api іде на кандидатів api
+  ---
+  duration_ms: 260.107084
+  type: 'test'
+  ...
+# Subtest: apiFrom=reference з нелокальним еталоном: помилка до старту процесів і БД
+ok 760 - apiFrom=reference з нелокальним еталоном: помилка до старту процесів і БД
+  ---
+  duration_ms: 1.313625
+  type: 'test'
+  ...
+# Subtest: manifest.reference.baseUrl: лише http/https; localReferenceUrl пропускає тільки петлю
+ok 761 - manifest.reference.baseUrl: лише http/https; localReferenceUrl пропускає тільки петлю
+  ---
+  duration_ms: 0.352084
+  type: 'test'
+  ...
+# Subtest: повний цикл: експорт → звіт зелений → подія exported → gc --archive --apply
+ok 762 - повний цикл: експорт → звіт зелений → подія exported → gc --archive --apply
+  ---
+  duration_ms: 295.067083
+  type: 'test'
+  ...
+# Subtest: повторний export у непорожню теку і gc --archive при наявному архіві: зрозуміла відмова, нічого не видалено
+ok 763 - повторний export у непорожню теку і gc --archive при наявному архіві: зрозуміла відмова, нічого не видалено
+  ---
+  duration_ms: 239.372667
+  type: 'test'
+  ...
+# Subtest: gc --archive без події exported відмовляє
+ok 764 - gc --archive без події exported відмовляє
+  ---
+  duration_ms: 120.693167
+  type: 'test'
+  ...
+# Subtest: розбір блоків: ask, deviation, note окремо
+ok 765 - розбір блоків: ask, deviation, note окремо
+  ---
+  duration_ms: 1.359125
+  type: 'test'
+  ...
+# Subtest: зіпсований блок = помилка з номером рядка
+ok 766 - зіпсований блок = помилка з номером рядка
+  ---
+  duration_ms: 0.202375
+  type: 'test'
+  ...
+# Subtest: старий вільний формат = notes з legacy
+ok 767 - старий вільний формат = notes з legacy
+  ---
+  duration_ms: 0.253667
+  type: 'test'
+  ...
+# Subtest: власник за owns, нічий шлях = orphan
+ok 768 - власник за owns, нічий шлях = orphan
+  ---
+  duration_ms: 0.412208
+  type: 'test'
+  ...
+# Subtest: переходи станів
+ok 769 - переходи станів
+  ---
+  duration_ms: 0.345
+  type: 'test'
+  ...
+# Subtest: дедуплікація і групування
+ok 770 - дедуплікація і групування
+  ---
+  duration_ms: 1.227
+  type: 'test'
+  ...
+# Subtest: умова релізу і підпис відхилення
+ok 771 - умова релізу і підпис відхилення
+  ---
+  duration_ms: 0.332042
+  type: 'test'
+  ...
+# Subtest: G9: невідтворений контрприклад ігнорується; відтворений = REJECTED
+ok 772 - G9: невідтворений контрприклад ігнорується; відтворений = REJECTED
+  ---
+  duration_ms: 58.570709
+  type: 'test'
+  ...
+# Subtest: G10: без дозволу чи на інший SHA = NOT_EARNED; з дозволом на SHA = ACCEPTED (5.3)
+ok 773 - G10: без дозволу чи на інший SHA = NOT_EARNED; з дозволом на SHA = ACCEPTED (5.3)
+  ---
+  duration_ms: 2.990292
+  type: 'test'
+  ...
+# Subtest: GR: той самий код і кінцевий URL, стилі сторінки-перенаправлення різні → PASS
+ok 774 - GR: той самий код і кінцевий URL, стилі сторінки-перенаправлення різні → PASS
+  ---
+  duration_ms: 6.642584
+  type: 'test'
+  ...
+# Subtest: GR: різний кінцевий URL → FAIL з обома шляхами
+ok 775 - GR: різний кінцевий URL → FAIL з обома шляхами
+  ---
+  duration_ms: 3.350917
+  type: 'test'
+  ...
+# Subtest: GR: різний код відповіді → FAIL
+ok 776 - GR: різний код відповіді → FAIL
+  ---
+  duration_ms: 2.688459
+  type: 'test'
+  ...
+# Subtest: GR: кандидат без результату доступу → FAIL
+ok 777 - GR: кандидат без результату доступу → FAIL
+  ---
+  duration_ms: 1.647666
+  type: 'test'
+  ...
+# Subtest: checkDeniedAccess: порожній список і відсутній еталон не є успіхом
+ok 778 - checkDeniedAccess: порожній список і відсутній еталон не є успіхом
+  ---
+  duration_ms: 0.189417
+  type: 'test'
+  ...
+# Subtest: finalPath: хост, порт і кінцевий слеш не впливають, запит впливає
+ok 779 - finalPath: хост, порт і кінцевий слеш не впливають, запит впливає
+  ---
+  duration_ms: 0.102209
+  type: 'test'
+  ...
+# Subtest: залежності маршруту: модуль, з яким працює сторінка, лишається; чужий знімається
+ok 780 - залежності маршруту: модуль, з яким працює сторінка, лишається; чужий знімається
+  ---
+  duration_ms: 0.880833
+  type: 'test'
+  ...
+# Subtest: залежності маршруту: contexts з префіксом теж розпізнаються
+ok 781 - залежності маршруту: contexts з префіксом теж розпізнаються
+  ---
+  duration_ms: 0.083
+  type: 'test'
+  ...
+# Subtest: залежності маршруту: без модулів: лише каркас і спільний інтерфейс
+ok 782 - залежності маршруту: без модулів: лише каркас і спільний інтерфейс
+  ---
+  duration_ms: 0.121833
+  type: 'test'
+  ...
+# Subtest: залежності маршруту: залежність від іншого маршруту лишається
+ok 783 - залежності маршруту: залежність від іншого маршруту лишається
+  ---
+  duration_ms: 0.054125
+  type: 'test'
+  ...
+# Subtest: не-маршрути не змінюються
+ok 784 - не-маршрути не змінюються
+  ---
+  duration_ms: 0.142292
+  type: 'test'
+  ...
+# Subtest: scopeForUnit: foundation: збірка, якість, відповідність і схема; без UI та G9
+ok 785 - scopeForUnit: foundation: збірка, якість, відповідність і схема; без UI та G9
+  ---
+  duration_ms: 0.861917
+  type: 'test'
+  ...
+# Subtest: scopeForUnit: context: бек-ворота і G9, без візуальних; G3 лише з тестами контексту; повноту вимагає INTEGRATION
+ok 786 - scopeForUnit: context: бек-ворота і G9, без візуальних; G3 лише з тестами контексту; повноту вимагає INTEGRATION
+  ---
+  duration_ms: 0.121208
+  type: 'test'
+  ...
+# Subtest: scopeForUnit: shared-ui: візуальні ворота на опорних маршрутах, без G9 і G4
+ok 787 - scopeForUnit: shared-ui: візуальні ворота на опорних маршрутах, без G9 і G4
+  ---
+  duration_ms: 0.165417
+  type: 'test'
+  ...
+# Subtest: scopeForUnit: route: лише зрізи ролей render, є GR, немає G4/G9/G8/GS
+ok 788 - scopeForUnit: route: лише зрізи ролей render, є GR, немає G4/G9/G8/GS
+  ---
+  duration_ms: 0.138458
+  type: 'test'
+  ...
+# Subtest: scopeForUnit: integration: усе, крім стадії HOLDOUT; усі тести
+ok 789 - scopeForUnit: integration: усе, крім стадії HOLDOUT; усі тести
+  ---
+  duration_ms: 0.066083
+  type: 'test'
+  ...
+# Subtest: scopeForUnit: ворота, яких немає в full, не з’являються
+ok 790 - scopeForUnit: ворота, яких немає в full, не з’являються
+  ---
+  duration_ms: 0.074417
+  type: 'test'
+  ...
+# Subtest: scopeForUnit: маршрут, якого немає в Control, = помилка
+ok 791 - scopeForUnit: маршрут, якого немає в Control, = помилка
+  ---
+  duration_ms: 0.835375
+  type: 'test'
+  ...
+# Subtest: write-guard пропускає команду самоперевірки: context:identity-access
+ok 792 - write-guard пропускає команду самоперевірки: context:identity-access
+  ---
+  duration_ms: 0.627125
+  type: 'test'
+  ...
+# Subtest: write-guard пропускає команду самоперевірки: route:home
+ok 793 - write-guard пропускає команду самоперевірки: route:home
+  ---
+  duration_ms: 0.1185
+  type: 'test'
+  ...
+# Subtest: write-guard пропускає команду самоперевірки: shared-ui
+ok 794 - write-guard пропускає команду самоперевірки: shared-ui
+  ---
+  duration_ms: 0.054375
+  type: 'test'
+  ...
+# Subtest: write-guard пропускає команду самоперевірки: cluster-x
+ok 795 - write-guard пропускає команду самоперевірки: cluster-x
+  ---
+  duration_ms: 0.12275
+  type: 'test'
+  ...
+# дефект          вердикт     ворота  очікували         вимкнули → 
+# good            ACCEPTED    null    ACCEPTED/null     -
+# shift-button    REJECTED    G5      REJECTED/G5       G5+G6+G7+G8+GS → ACCEPTED
+# hidden-column   REJECTED    G5      REJECTED/G5       G5+G6+G7+G8+GS → ACCEPTED
+# menu-broken     REJECTED    G6      REJECTED/G6       G6+G7+G8 → ACCEPTED
+# height-23       REJECTED    G6      REJECTED/G6       G6+G7+G8+GS → ACCEPTED
+# holdout-only    REJECTED    G8      REJECTED/G8       G8+GS → ACCEPTED
+# api-shape       REJECTED    G4      REJECTED/G4       G4 → ACCEPTED
+# weak-test       REJECTED    G3      REJECTED/G3       G3 → ACCEPTED
+# asset-reencoded REJECTED    GA      REJECTED/GA       GA → ACCEPTED
+# midwidth-break  REJECTED    GS      REJECTED/GS       GS → ACCEPTED
+# quality-smell   REJECTED    GQ      REJECTED/GQ       GQ → ACCEPTED
+# quality-config-tamperREJECTED    G0      REJECTED/G0       G0+GQ → ACCEPTED
+# copy-cheat      REJECTED    G1      REJECTED/G1       G1 → ACCEPTED
+# dist-cheat      REJECTED    G1      REJECTED/G1       G1 → ACCEPTED
+# good-v2         ACCEPTED    null    ACCEPTED/null     -
+# foreign-file    REJECTED    GO      REJECTED/GO       GO → ACCEPTED
+# dropped-column  REJECTED    GD      REJECTED/GD       GD → ACCEPTED
+# infra-missing   INFRA_ERROR GQ      INFRA_ERROR/GQ    GQ → ACCEPTED
+# candidate-fail  REJECTED    GQ      REJECTED/GQ       GQ → ACCEPTED
+# no-reference    NOT_EARNED  G5      NOT_EARNED/G5     -
+# control-tamper  NOT_EARNED  null    NOT_EARNED/null   -
+# Subtest: самоперевірка фабрики: дефекти → очікувані ворота; вимкнули ворота → дефект пройшов
+ok 796 - самоперевірка фабрики: дефекти → очікувані ворота; вимкнули ворота → дефект пройшов
+  ---
+  duration_ms: 536466.95425
+  type: 'test'
+  ...
+# Subtest: acquireTarget: повторні виклики дають одну ціль і одну БД, release зупиняє, наступний acquire стартує нову
+ok 797 - acquireTarget: повторні виклики дають одну ціль і одну БД, release зупиняє, наступний acquire стартує нову
+  ---
+  duration_ms: 292.455334
+  type: 'test'
+  ...
+# Subtest: evaluateCandidate: ціль, яку підняли ворота, зупиняється наприкінці оцінки, навіть коли ворота падають
+ok 798 - evaluateCandidate: ціль, яку підняли ворота, зупиняється наприкінці оцінки, навіть коли ворота падають
+  ---
+  duration_ms: 284.649125
+  type: 'test'
+  ...
+# Subtest: v4: сторінка: 2 раунди до parked (REJECTED)
+ok 799 - v4: сторінка: 2 раунди до parked (REJECTED)
+  ---
+  duration_ms: 0.599792
+  type: 'test'
+  ...
+# Subtest: v4: сторінка: 2 раунди до parked (NOT_EARNED)
+ok 800 - v4: сторінка: 2 раунди до parked (NOT_EARNED)
+  ---
+  duration_ms: 0.06175
+  type: 'test'
+  ...
+# Subtest: без v4: 3 раунди до blocked (REJECTED)
+ok 801 - без v4: 3 раунди до blocked (REJECTED)
+  ---
+  duration_ms: 0.153084
+  type: 'test'
+  ...
+# Subtest: без v4: 3 раунди до blocked (NOT_EARNED)
+ok 802 - без v4: 3 раунди до blocked (NOT_EARNED)
+  ---
+  duration_ms: 0.049541
+  type: 'test'
+  ...
+# Subtest: ACCEPTED у другому раунді v4 лишається ACCEPTED
+ok 803 - ACCEPTED у другому раунді v4 лишається ACCEPTED
+  ---
+  duration_ms: 0.127
+  type: 'test'
+  ...
+# Subtest: park: з будь-якого незавершеного стану; з ACCEPTED, blocked і parked заборонено
+ok 804 - park: з будь-якого незавершеного стану; з ACCEPTED, blocked і parked заборонено
+  ---
+  duration_ms: 0.219125
+  type: 'test'
+  ...
+# Subtest: revive повертає parked у роботу, інші стани ні; раунди зберігаються
+ok 805 - revive повертає parked у роботу, інші стани ні; раунди зберігаються
+  ---
+  duration_ms: 0.409209
+  type: 'test'
+  ...
+# Subtest: parked не вважається прийнятим для залежностей і не бере участі в черзі
+ok 806 - parked не вважається прийнятим для залежностей і не бере участі в черзі
+  ---
+  duration_ms: 0.09775
+  type: 'test'
+  ...
+# Subtest: verdict REJECTED: звичайний провал на останньому колі
+ok 807 - verdict REJECTED: звичайний провал на останньому колі
+  ---
+  duration_ms: 0.651541
+  type: 'test'
+  ...
+# Subtest: verdict REJECTED: звичайний провал до ліміту
+ok 808 - verdict REJECTED: звичайний провал до ліміту
+  ---
+  duration_ms: 0.091334
+  type: 'test'
+  ...
+# Subtest: verdict REJECTED: лише рецензія на колі 3 дає ще кола
+ok 809 - verdict REJECTED: лише рецензія на колі 3 дає ще кола
+  ---
+  duration_ms: 0.052541
+  type: 'test'
+  ...
+# Subtest: verdict REJECTED: лише рецензія на межі подовженого ліміту
+ok 810 - verdict REJECTED: лише рецензія на межі подовженого ліміту
+  ---
+  duration_ms: 0.046917
+  type: 'test'
+  ...
+# Subtest: classifySmoke: чиста сторінка
+ok 811 - classifySmoke: чиста сторінка
+  ---
+  duration_ms: 1.357958
+  type: 'test'
+  ...
+# Subtest: classifySmoke: документ 500
+ok 812 - classifySmoke: документ 500
+  ---
+  duration_ms: 0.18025
+  type: 'test'
+  ...
+# Subtest: classifySmoke: редирект на /login
+ok 813 - classifySmoke: редирект на /login
+  ---
+  duration_ms: 0.060542
+  type: 'test'
+  ...
+# Subtest: classifySmoke: сама сторінка входу не редирект
+ok 814 - classifySmoke: сама сторінка входу не редирект
+  ---
+  duration_ms: 0.057042
+  type: 'test'
+  ...
+# Subtest: classifySmoke: помилка консолі
+ok 815 - classifySmoke: помилка консолі
+  ---
+  duration_ms: 0.157792
+  type: 'test'
+  ...
+# Subtest: classifySmoke: favicon у консолі ігнорується
+ok 816 - classifySmoke: favicon у консолі ігнорується
+  ---
+  duration_ms: 0.078208
+  type: 'test'
+  ...
+# Subtest: classifySmoke: /api відповів 404
+ok 817 - classifySmoke: /api відповів 404
+  ---
+  duration_ms: 0.161375
+  type: 'test'
+  ...
+# Subtest: classifySmoke: /stats відповів 500
+ok 818 - classifySmoke: /stats відповів 500
+  ---
+  duration_ms: 0.067958
+  type: 'test'
+  ...
+# Subtest: classifySmoke: статика 404 не рахується
+ok 819 - classifySmoke: статика 404 не рахується
+  ---
+  duration_ms: 0.435542
+  type: 'test'
+  ...
+# Subtest: classifySmoke: заглушка
+ok 820 - classifySmoke: заглушка
+  ---
+  duration_ms: 0.3575
+  type: 'test'
+  ...
+# Subtest: classifySmoke: Раздел недоступен
+ok 821 - classifySmoke: Раздел недоступен
+  ---
+  duration_ms: 0.140333
+  type: 'test'
+  ...
+# Subtest: classifySmoke: not-found, що є й в оригіналі, не провал
+ok 822 - classifySmoke: not-found, що є й в оригіналі, не провал
+  ---
+  duration_ms: 0.095166
+  type: 'test'
+  ...
+# Subtest: classifySmoke: покриття нижче порога
+ok 823 - classifySmoke: покриття нижче порога
+  ---
+  duration_ms: 0.092584
+  type: 'test'
+  ...
+# Subtest: classifySmoke: кандидат не знявся
+ok 824 - classifySmoke: кандидат не знявся
+  ---
+  duration_ms: 0.040333
+  type: 'test'
+  ...
+# Subtest: isChromeStartFailure
+ok 825 - isChromeStartFailure
+  ---
+  duration_ms: 0.213334
+  type: 'test'
+  ...
+# Subtest: GV: чиста сторінка = PASS і text_recall у фіксованому форматі
+ok 826 - GV: чиста сторінка = PASS і text_recall у фіксованому форматі
+  ---
+  duration_ms: 11.131291
+  type: 'test'
+  ...
+# Subtest: GV: поріг береться з thresholds.textRecallMin
+ok 827 - GV: поріг береться з thresholds.textRecallMin
+  ---
+  duration_ms: 31.521042
+  type: 'test'
+  ...
+# Subtest: GV: провал каже, що виправити
+ok 828 - GV: провал каже, що виправити
+  ---
+  duration_ms: 7.110333
+  type: 'test'
+  ...
+# Subtest: GV: оригінал недоступний = ERROR infra, не FAIL кандидата
+ok 829 - GV: оригінал недоступний = ERROR infra, не FAIL кандидата
+  ---
+  duration_ms: 3.370375
+  type: 'test'
+  ...
+# Subtest: GV: без v4 = ERROR
+ok 830 - GV: без v4 = ERROR
+  ---
+  duration_ms: 1.326583
+  type: 'test'
+  ...
+# Subtest: isInfraLoginFailure: 5xx і мережа = infra, 401/403/404 = контракт
+ok 831 - isInfraLoginFailure: 5xx і мережа = infra, 401/403/404 = контракт
+  ---
+  duration_ms: 0.222792
+  type: 'test'
+  ...
+# Subtest: GV: вхід 502 = ERROR infra, 404 = FAIL
+ok 832 - GV: вхід 502 = ERROR infra, 404 = FAIL
+  ---
+  duration_ms: 21176.592875
+  type: 'test'
+  ...
+# Subtest: G2 multi: усі компоненти збираються → PASS, builtDir і список компонентів у state
+ok 833 - G2 multi: усі компоненти збираються → PASS, builtDir і список компонентів у state
+  ---
+  duration_ms: 63.906083
+  type: 'test'
+  ...
+# Subtest: G2 multi: збірка одного падає → FAIL з назвою компонента
+ok 834 - G2 multi: збірка одного падає → FAIL з назвою компонента
+  ---
+  duration_ms: 33.461417
+  type: 'test'
+  ...
+# Subtest: G2 multi: порожній outputDir → FAIL з назвою компонента
+ok 835 - G2 multi: порожній outputDir → FAIL з назвою компонента
+  ---
+  duration_ms: 56.050959
+  type: 'test'
+  ...
+# Subtest: G2 multi: install виконується до build і його провал називає крок
+ok 836 - G2 multi: install виконується до build і його провал називає крок
+  ---
+  duration_ms: 27.8035
+  type: 'test'
+  ...
+# Subtest: G2: одно-компонентний профіль працює як раніше
+ok 837 - G2: одно-компонентний профіль працює як раніше
+  ---
+  duration_ms: 59.558334
+  type: 'test'
+  ...
+# Subtest: startTarget multi: БД → api → web, плейсхолдери, відповідь, dispose після stop
+ok 838 - startTarget multi: БД → api → web, плейсхолдери, відповідь, dispose після stop
+  ---
+  duration_ms: 331.090667
+  type: 'test'
+  ...
+# Subtest: startTarget multi: процес завершується до готовності → помилка, БД прибрана
+ok 839 - startTarget multi: процес завершується до готовності → помилка, БД прибрана
+  ---
+  duration_ms: 309.388834
+  type: 'test'
+  ...
+# Subtest: startTarget multi: не готовий за таймаут → помилка і dispose
+ok 840 - startTarget multi: не готовий за таймаут → помилка і dispose
+  ---
+  duration_ms: 687.399375
+  type: 'test'
+  ...
+# Subtest: startTarget multi: збій provision не лишає нічого; без провайдера — явна помилка
+ok 841 - startTarget multi: збій provision не лишає нічого; без провайдера — явна помилка
+  ---
+  duration_ms: 110.2215
+  type: 'test'
+  ...
+# Subtest: stack-runner: stop прибирає всю групу процесів, включно з нащадком
+ok 842 - stack-runner: stop прибирає всю групу процесів, включно з нащадком
+  ---
+  duration_ms: 429.381333
+  type: 'test'
+  ...
+# Subtest: stack-runner: stop не висне і прибирає нащадка, що пішов в іншу групу процесів
+ok 843 - stack-runner: stop не висне і прибирає нащадка, що пішов в іншу групу процесів
+  ---
+  duration_ms: 433.429625
+  type: 'test'
+  ...
+# Subtest: залежності: другий збір з тим самим lock бере кеш і не викликає install, інший lock ставить заново
+ok 844 - залежності: другий збір з тим самим lock бере кеш і не викликає install, інший lock ставить заново
+  ---
+  duration_ms: 295.880083
+  type: 'test'
+  ...
+# Subtest: залежності: паралельні збірки з однаковим lock ставлять один раз, tmp у кеші не лишається
+ok 845 - залежності: паралельні збірки з однаковим lock ставлять один раз, tmp у кеші не лишається
+  ---
+  duration_ms: 973.052167
+  type: 'test'
+  ...
+# Subtest: status v4: parked, борги за класами, хвилин до дедлайну; /api/v2 дає посилання на зображення зі Store
+ok 846 - status v4: parked, борги за класами, хвилин до дедлайну; /api/v2 дає посилання на зображення зі Store
+  ---
+  duration_ms: 37.075792
+  type: 'test'
+  ...
+# Subtest: status без боргів і дедлайну виглядає як раніше: без parked і рядка боргів
+ok 847 - status без боргів і дедлайну виглядає як раніше: без parked і рядка боргів
+  ---
+  duration_ms: 4.972792
+  type: 'test'
+  ...
+# Subtest: агрегація: лічильники, hard і дорадчі ворота окремо, посилання на звіт
+ok 848 - агрегація: лічильники, hard і дорадчі ворота окремо, посилання на звіт
+  ---
+  duration_ms: 1.721042
+  type: 'test'
+  ...
+# Subtest: NEVER_RAN не вважається непройденим, а ворота скинутої одиниці (history порожня) ігноруються
+ok 849 - NEVER_RAN не вважається непройденим, а ворота скинутої одиниці (history порожня) ігноруються
+  ---
+  duration_ms: 0.171584
+  type: 'test'
+  ...
+# Subtest: без подій воріт перші непройдені беруться з history
+ok 850 - без подій воріт перші непройдені беруться з history
+  ---
+  duration_ms: 0.259292
+  type: 'test'
+  ...
+# Subtest: slug збігається з driver-v2
+ok 851 - slug збігається з driver-v2
+  ---
+  duration_ms: 0.660042
+  type: 'test'
+  ...
+# Subtest: активність: файли у корені
+ok 852 - активність: файли у корені
+  ---
+  duration_ms: 4.10875
+  type: 'test'
+  ...
+# Subtest: активність: vendor/node_modules/.git ігноруються
+ok 853 - активність: vendor/node_modules/.git ігноруються
+  ---
+  duration_ms: 1.966542
+  type: 'test'
+  ...
+# Subtest: активність: найсвіжіший mtime і зміни на тимчасовому git-репо; кеш 15 с
+ok 854 - активність: найсвіжіший mtime і зміни на тимчасовому git-репо; кеш 15 с
+  ---
+  duration_ms: 48.147834
+  type: 'test'
+  ...
+# Subtest: collectStatus + текст + /api/v2 на фікстурному прогоні
+ok 855 - collectStatus + текст + /api/v2 на фікстурному прогоні
+  ---
+  duration_ms: 29.113084
+  type: 'test'
+  ...
+# Subtest: журнал з ланцюжком: підміна, вилучення і вставка виявляються; секрет не потрапляє
+ok 856 - журнал з ланцюжком: підміна, вилучення і вставка виявляються; секрет не потрапляє
+  ---
+  duration_ms: 8.181125
+  type: 'test'
+  ...
+# Subtest: замок Store: живий власник блокує, мертвий знімається з подією в журналі
+ok 857 - замок Store: живий власник блокує, мертвий знімається з подією в журналі
+  ---
+  duration_ms: 3.517042
+  type: 'test'
+  ...
+# Subtest: asset: перекодований файл = відсутній + зайвий; порядок і шлях не важать
+ok 858 - asset: перекодований файл = відсутній + зайвий; порядок і шлях не важать
+  ---
+  duration_ms: 0.306916
+  type: 'test'
+  ...
+# Subtest: блоковий DoD: один зламаний блок не розчиняється в середньому
+ok 859 - блоковий DoD: один зламаний блок не розчиняється в середньому
+  ---
+  duration_ms: 0.37875
+  type: 'test'
+  ...
+# Subtest: Store: секрет із доказу воріт не потрапляє у <gate>.json і report.json
+ok 860 - Store: секрет із доказу воріт не потрапляє у <gate>.json і report.json
+  ---
+  duration_ms: 17.71125
+  type: 'test'
+  ...
+# Subtest: GA: шрифт з іншим пакуванням (розмір у межах 2%) приймається, зображення лише за точним хешем, інший шрифт ні
+ok 861 - GA: шрифт з іншим пакуванням (розмір у межах 2%) приймається, зображення лише за точним хешем, інший шрифт ні
+  ---
+  duration_ms: 0.350625
+  type: 'test'
+  ...
+# Subtest: SIGTERM супервізора гасить драйвер (exit) і не перезапускає
+ok 862 - SIGTERM супервізора гасить драйвер (exit) і не перезапускає
+  ---
+  duration_ms: 58.198208
+  type: 'test'
+  ...
+# Subtest: SIGTERM супервізора гасить драйвер (ignore) і не перезапускає
+ok 863 - SIGTERM супервізора гасить драйвер (ignore) і не перезапускає
+  ---
+  duration_ms: 455.395958
+  type: 'test'
+  ...
+# Subtest: F4: довга робота з пульсом довше за staleMs не вбивається
+ok 864 - F4: довга робота з пульсом довше за staleMs не вбивається
+  ---
+  duration_ms: 4037.399292
+  type: 'test'
+  ...
+# Subtest: F4: вихід зі станом очікування (код 0, напр. RELEASE_REVIEW) не перезапускається
+ok 865 - F4: вихід зі станом очікування (код 0, напр. RELEASE_REVIEW) не перезапускається
+  ---
+  duration_ms: 29.141833
+  type: 'test'
+  ...
+# Subtest: F4: додатковий термінальний код (2: оригінал не відповідає) не перезапускається
+ok 866 - F4: додатковий термінальний код (2: оригінал не відповідає) не перезапускається
+  ---
+  duration_ms: 30.67925
+  type: 'test'
+  ...
+# Subtest: наглядач: завислий процес (живий, без пульсу) вбивається і перезапускається без людини
+ok 867 - наглядач: завислий процес (живий, без пульсу) вбивається і перезапускається без людини
+  ---
+  duration_ms: 1653.299
+  type: 'test'
+  ...
+# Subtest: наглядач: після ліміту перезапусків прогін зупиняється зі STOPPED і причиною, а не крутиться вічно
+ok 868 - наглядач: після ліміту перезапусків прогін зупиняється зі STOPPED і причиною, а не крутиться вічно
+  ---
+  duration_ms: 97.899042
+  type: 'test'
+  ...
+# Subtest: термінальний код виходу воркера (STOPPED за станом): супервізор не перезапускає
+ok 869 - термінальний код виходу воркера (STOPPED за станом): супервізор не перезапускає
+  ---
+  duration_ms: 31.169833
+  type: 'test'
+  ...
+# Subtest: classifyTestFile: імпорт функції лібу без читання файлів
+ok 870 - classifyTestFile: імпорт функції лібу без читання файлів
+  ---
+  duration_ms: 2.774416
+  type: 'test'
+  ...
+# Subtest: classifyTestFile: читання вихідника напряму в тесті
+ok 871 - classifyTestFile: читання вихідника напряму в тесті
+  ---
+  duration_ms: 0.509084
+  type: 'test'
+  ...
+# Subtest: classifyTestFile: читання вихідника через верхньорівневу змінну
+ok 872 - classifyTestFile: читання вихідника через верхньорівневу змінну
+  ---
+  duration_ms: 0.338292
+  type: 'test'
+  ...
+# Subtest: classifyTestFile: читання через хелпер з аргументом-шляхом
+ok 873 - classifyTestFile: читання через хелпер з аргументом-шляхом
+  ---
+  duration_ms: 0.126417
+  type: 'test'
+  ...
+# Subtest: classifyTestFile: читання агента
+ok 874 - classifyTestFile: читання агента
+  ---
+  duration_ms: 0.109583
+  type: 'test'
+  ...
+# Subtest: classifyTestFile: dist агента в public теж агент
+ok 875 - classifyTestFile: dist агента в public теж агент
+  ---
+  duration_ms: 0.192167
+  type: 'test'
+  ...
+# Subtest: classifyTestFile: шлях з сегментів resolve(root, agent, f)
+ok 876 - classifyTestFile: шлях з сегментів resolve(root, agent, f)
+  ---
+  duration_ms: 0.253083
+  type: 'test'
+  ...
+# Subtest: classifyTestFile: імпорт модуля з agent/
+ok 877 - classifyTestFile: імпорт модуля з agent/
+  ---
+  duration_ms: 0.265833
+  type: 'test'
+  ...
+# Subtest: classifyTestFile: префікс agent- без імпортів серверних модулів
+ok 878 - classifyTestFile: префікс agent- без імпортів серверних модулів
+  ---
+  duration_ms: 0.460625
+  type: 'test'
+  ...
+# Subtest: classifyTestFile: префікс agent- з імпортом серверного модуля лишається behavior
+ok 879 - classifyTestFile: префікс agent- з імпортом серверного модуля лишається behavior
+  ---
+  duration_ms: 0.374875
+  type: 'test'
+  ...
+# Subtest: classifyTestFile: БД: pg і pool
+ok 880 - classifyTestFile: БД: pg і pool
+  ---
+  duration_ms: 0.228208
+  type: 'test'
+  ...
+# Subtest: classifyTestFile: БД: у файлі з pg тест без звернення до БД лишається behavior
+ok 881 - classifyTestFile: БД: у файлі з pg тест без звернення до БД лишається behavior
+  ---
+  duration_ms: 0.1425
+  type: 'test'
+  ...
+# Subtest: classifyTestFile: DOM-рендер
+ok 882 - classifyTestFile: DOM-рендер
+  ---
+  duration_ms: 0.084083
+  type: 'test'
+  ...
+# Subtest: classifyTestFile: змішаний файл: класи на рівні тесту
+ok 883 - classifyTestFile: змішаний файл: класи на рівні тесту
+  ---
+  duration_ms: 1.091542
+  type: 'test'
+  ...
+# Subtest: classifyTestFile: запуск скрипта вихідників
+ok 884 - classifyTestFile: запуск скрипта вихідників
+  ---
+  duration_ms: 0.100125
+  type: 'test'
+  ...
+# Subtest: classifyTestFile: readFileSync лише в коментарі не рахується
+ok 885 - classifyTestFile: readFileSync лише в коментарі не рахується
+  ---
+  duration_ms: 0.080583
+  type: 'test'
+  ...
+# Subtest: classifyTestFile: читання фікстури тестів не вважається вихідником
+ok 886 - classifyTestFile: читання фікстури тестів не вважається вихідником
+  ---
+  duration_ms: 0.072417
+  type: 'test'
+  ...
+# Subtest: classifyTestFile: test( усередині шаблонного рядка збиває сегментацію → клас файлу
+ok 887 - classifyTestFile: test( усередині шаблонного рядка збиває сегментацію → клас файлу
+  ---
+  duration_ms: 0.107
+  type: 'test'
+  ...
+# Subtest: classifyTestFile: skipped і touches переносяться
+ok 888 - classifyTestFile: skipped і touches переносяться
+  ---
+  duration_ms: 0.189292
+  type: 'test'
+  ...
+# Subtest: classifyTestFile: детермінізм двох прогонів
+ok 889 - classifyTestFile: детермінізм двох прогонів
+  ---
+  duration_ms: 0.166084
+  type: 'test'
+  ...
+# Subtest: textRecall: повний збіг
+ok 890 - textRecall: повний збіг
+  ---
+  duration_ms: 1.047958
+  type: 'test'
+  ...
+# Subtest: textRecall: половина відсутня
+ok 891 - textRecall: половина відсутня
+  ---
+  duration_ms: 0.231
+  type: 'test'
+  ...
+# Subtest: textRecall: пробіли обрізаються й стискаються
+ok 892 - textRecall: пробіли обрізаються й стискаються
+  ---
+  duration_ms: 0.06275
+  type: 'test'
+  ...
+# Subtest: textRecall: числові вузли не рахуються
+ok 893 - textRecall: числові вузли не рахуються
+  ---
+  duration_ms: 0.093333
+  type: 'test'
+  ...
+# Subtest: textRecall: порожній еталон = 1
+ok 894 - textRecall: порожній еталон = 1
+  ---
+  duration_ms: 0.051125
+  type: 'test'
+  ...
+# Subtest: textRecall: дублі в еталоні рахуються один раз
+ok 895 - textRecall: дублі в еталоні рахуються один раз
+  ---
+  duration_ms: 0.047833
+  type: 'test'
+  ...
+# Subtest: textRecall: регістр значущий
+ok 896 - textRecall: регістр значущий
+  ---
+  duration_ms: 0.044083
+  type: 'test'
+  ...
+# Subtest: textRecall: порожній кандидат
+ok 897 - textRecall: порожній кандидат
+  ---
+  duration_ms: 0.046167
+  type: 'test'
+  ...
+# Subtest: normalizeTexts: унікальні, у порядку появи
+ok 898 - normalizeTexts: унікальні, у порядку появи
+  ---
+  duration_ms: 0.414208
+  type: 'test'
+  ...
+# Subtest: projectCost: без історії береться апріор; ширина пулу обмежує паралелізм
+ok 899 - projectCost: без історії береться апріор; ширина пулу обмежує паралелізм
+  ---
+  duration_ms: 0.898375
+  type: 'test'
+  ...
+# Subtest: projectCost: оцінки (g) можуть бути вужчим місцем, ніж агенти
+ok 900 - projectCost: оцінки (g) можуть бути вужчим місцем, ніж агенти
+  ---
+  duration_ms: 0.239375
+  type: 'test'
+  ...
+# Subtest: projectCost: з ≥5 спостережень береться історія
+ok 901 - projectCost: з ≥5 спостережень береться історія
+  ---
+  duration_ms: 0.477083
+  type: 'test'
+  ...
+# Subtest: costVerdict: вміщається
+ok 902 - costVerdict: вміщається
+  ---
+  duration_ms: 0.103958
+  type: 'test'
+  ...
+# Subtest: costVerdict: не вміщається
+ok 903 - costVerdict: не вміщається
+  ---
+  duration_ms: 0.047792
+  type: 'test'
+  ...
+# Subtest: costVerdict: budgetOverride піднімає стелю
+ok 904 - costVerdict: budgetOverride піднімає стелю
+  ---
+  duration_ms: 0.111917
+  type: 'test'
+  ...
+# Subtest: costVerdict: override вміщує p50, але не p90: старт із прийнятим ризиком
+ok 905 - costVerdict: override вміщує p50, але не p90: старт із прийнятим ризиком
+  ---
+  duration_ms: 0.050917
+  type: 'test'
+  ...
+# Subtest: costVerdict: override нижче p50
+ok 906 - costVerdict: override нижче p50
+  ---
+  duration_ms: 0.042125
+  type: 'test'
+  ...
+# Subtest: historyFromEvents: e = час раунду без воріт, g = сума durationMs воріт цієї одиниці; blocked = 3 раунди
+ok 907 - historyFromEvents: e = час раунду без воріт, g = сума durationMs воріт цієї одиниці; blocked = 3 раунди
+  ---
+  duration_ms: 1.216333
+  type: 'test'
+  ...
+# Subtest: kindOfId: v1-зрізи і одиниці v2
+ok 908 - kindOfId: v1-зрізи і одиниці v2
+  ---
+  duration_ms: 0.431666
+  type: 'test'
+  ...
+# Subtest: transitionStage: PREFLIGHT + advance → FOUNDATION
+ok 909 - transitionStage: PREFLIGHT + advance → FOUNDATION
+  ---
+  duration_ms: 0.156958
+  type: 'test'
+  ...
+# Subtest: transitionStage: BUILD + advance → MATRIX
+ok 910 - transitionStage: BUILD + advance → MATRIX
+  ---
+  duration_ms: 0.03325
+  type: 'test'
+  ...
+# Subtest: transitionStage: MATRIX + matrix_green → INTEGRATION
+ok 911 - transitionStage: MATRIX + matrix_green → INTEGRATION
+  ---
+  duration_ms: 0.025334
+  type: 'test'
+  ...
+# Subtest: transitionStage: BUILD + matrix_green = помилка
+ok 912 - transitionStage: BUILD + matrix_green = помилка
+  ---
+  duration_ms: 0.200792
+  type: 'test'
+  ...
+# Subtest: transitionStage: RELEASE_REVIEW + advance = помилка
+ok 913 - transitionStage: RELEASE_REVIEW + advance = помилка
+  ---
+  duration_ms: 0.03175
+  type: 'test'
+  ...
+# Subtest: transitionStage: RELEASE_REVIEW + advance → EXPORT
+ok 914 - transitionStage: RELEASE_REVIEW + advance → EXPORT
+  ---
+  duration_ms: 0.022416
+  type: 'test'
+  ...
+# Subtest: transitionStage: EXPORT + advance → DONE
+ok 915 - transitionStage: EXPORT + advance → DONE
+  ---
+  duration_ms: 0.021209
+  type: 'test'
+  ...
+# Subtest: transitionStage: DONE + stop = помилка
+ok 916 - transitionStage: DONE + stop = помилка
+  ---
+  duration_ms: 0.032125
+  type: 'test'
+  ...
+# Subtest: transitionStage: CLUSTERS + stop → STOPPED
+ok 917 - transitionStage: CLUSTERS + stop → STOPPED
+  ---
+  duration_ms: 0.024208
+  type: 'test'
+  ...
+# Subtest: стадії проєктуються на стани v1 для переглядача
+ok 918 - стадії проєктуються на стани v1 для переглядача
+  ---
+  duration_ms: 0.056125
+  type: 'test'
+  ...
+# Subtest: DAG: цикл і невідома залежність, готові одиниці, залежні, ширина
+ok 919 - DAG: цикл і невідома залежність, готові одиниці, залежні, ширина
+  ---
+  duration_ms: 0.569541
+  type: 'test'
+  ...
+# Subtest: expandRoute: id зрізу = роль.маршрут, denied не потрапляє у v1
+ok 920 - expandRoute: id зрізу = роль.маршрут, denied не потрапляє у v1
+  ---
+  duration_ms: 1.018333
+  type: 'test'
+  ...
+# Subtest: expandRoute: стани беруться за списком ролі, за замовчуванням лише load
+ok 921 - expandRoute: стани беруться за списком ролі, за замовчуванням лише load
+  ---
+  duration_ms: 0.163375
+  type: 'test'
+  ...
+# Subtest: expandRoute: посилання на невідомий стан = помилка
+ok 922 - expandRoute: посилання на невідомий стан = помилка
+  ---
+  duration_ms: 0.218292
+  type: 'test'
+  ...
+# Subtest: expandRoute: volatile одиниці переходить у кожен зріз
+ok 923 - expandRoute: volatile одиниці переходить у кожен зріз
+  ---
+  duration_ms: 0.099417
+  type: 'test'
+  ...
+# Subtest: toV1View: click лишається у v1-вигляді
+ok 924 - toV1View: click лишається у v1-вигляді
+  ---
+  duration_ms: 0.192042
+  type: 'test'
+  ...
+# Subtest: toV1View: fill виключається з v1-вигляду
+ok 925 - toV1View: fill виключається з v1-вигляду
+  ---
+  duration_ms: 0.050708
+  type: 'test'
+  ...
+# Subtest: toV1View: select виключається з v1-вигляду
+ok 926 - toV1View: select виключається з v1-вигляду
+  ---
+  duration_ms: 0.122459
+  type: 'test'
+  ...
+# Subtest: expandedKeys: maxWidth відсікає широкі ключі
+ok 927 - expandedKeys: maxWidth відсікає широкі ключі
+  ---
+  duration_ms: 0.291875
+  type: 'test'
+  ...
+# Subtest: validateCatalogV2: дубль id, невідомий kind і висяча залежність
+ok 928 - validateCatalogV2: дубль id, невідомий kind і висяча залежність
+  ---
+  duration_ms: 0.518167
+  type: 'test'
+  ...
+# Subtest: parseRouteList: METHOD uri, HEAD відкинуто, дублі злито, порядок стабільний
+ok 929 - parseRouteList: METHOD uri, HEAD відкинуто, дублі злито, порядок стабільний
+  ---
+  duration_ms: 0.931625
+  type: 'test'
+  ...
+# Subtest: contextEndpoints: збій команди = порожній список і причина, не виняток
+ok 930 - contextEndpoints: збій команди = порожній список і причина, не виняток
+  ---
+  duration_ms: 2.701292
+  type: 'test'
+  ...
+# Subtest: existingOwns: для глобів перевіряється тека, для файла сам файл
+ok 931 - existingOwns: для глобів перевіряється тека, для файла сам файл
+  ---
+  duration_ms: 2.0335
+  type: 'test'
+  ...
+# Subtest: referenceDown: відповідь будь-яким статусом = живий; відмова з'єднання = причина
+ok 932 - referenceDown: відповідь будь-яким статусом = живий; відмова з'єднання = причина
+  ---
+  duration_ms: 15.454208
+  type: 'test'
+  ...
+# Subtest: referenceStartCommand: закріплена копія й порт із baseUrl
+ok 933 - referenceStartCommand: закріплена копія й порт із baseUrl
+  ---
+  duration_ms: 0.268458
+  type: 'test'
+  ...
+# Subtest: drive2: прапорці --v4 і --deadline розпізнаються
+ok 934 - drive2: прапорці --v4 і --deadline розпізнаються
+  ---
+  duration_ms: 0.106791
+  type: 'test'
+  ...
+# Subtest: v4 без відповіді оригіналу: код 2 і команда запуску, Control не читається
+ok 935 - v4 без відповіді оригіналу: код 2 і команда запуску, Control не читається
+  ---
+  duration_ms: 3.330542
+  type: 'test'
+  ...
+# Subtest: --deadline: некоректний час і використання без --v4 відхиляються з кодом 1
+ok 936 - --deadline: некоректний час і використання без --v4 відхиляються з кодом 1
+  ---
+  duration_ms: 3.09075
+  type: 'test'
+  ...
+# Subtest: init: main + тег бази, exclude не потрапляє в коміт, повторний виклик нічого не міняє
+ok 937 - init: main + тег бази, exclude не потрапляє в коміт, повторний виклик нічого не міняє
+  ---
+  duration_ms: 173.9205
+  type: 'test'
+  ...
+# Subtest: changedFiles/diff: зміна файла
+ok 938 - changedFiles/diff: зміна файла
+  ---
+  duration_ms: 355.617917
+  type: 'test'
+  ...
+# Subtest: changedFiles/diff: новий файл у новому каталозі
+ok 939 - changedFiles/diff: новий файл у новому каталозі
+  ---
+  duration_ms: 292.486584
+  type: 'test'
+  ...
+# Subtest: changedFiles/diff: видалення
+ok 940 - changedFiles/diff: видалення
+  ---
+  duration_ms: 296.024958
+  type: 'test'
+  ...
+# Subtest: changedFiles/diff: ігноровані залежності не рахуються
+ok 941 - changedFiles/diff: ігноровані залежності не рахуються
+  ---
+  duration_ms: 272.176042
+  type: 'test'
+  ...
+# Subtest: commit без змін повертає HEAD, зі змінами новий коміт
+ok 942 - commit без змін повертає HEAD, зі змінами новий коміт
+  ---
+  duration_ms: 254.570208
+  type: 'test'
+  ...
+# Subtest: повторне відкриття fresh: гілка скидається на main, нові файли зникають, ігноровані залежності лишаються, каталог той самий
+ok 943 - повторне відкриття fresh: гілка скидається на main, нові файли зникають, ігноровані залежності лишаються, каталог той самий
+  ---
+  duration_ms: 276.634167
+  type: 'test'
+  ...
+# Subtest: changedFromWorkspace відсіює службові каталоги
+ok 944 - changedFromWorkspace відсіює службові каталоги
+  ---
+  duration_ms: 176.290208
+  type: 'test'
+  ...
+# Subtest: rebase після merge іншої одиниці: різні файли: rebase чистий
+ok 945 - rebase після merge іншої одиниці: різні файли: rebase чистий
+  ---
+  duration_ms: 512.668375
+  type: 'test'
+  ...
+# Subtest: rebase після merge іншої одиниці: один файл, різні зміни: конфлікт
+ok 946 - rebase після merge іншої одиниці: один файл, різні зміни: конфлікт
+  ---
+  duration_ms: 496.95475
+  type: 'test'
+  ...
+# Subtest: merge без rebase після руху main = відмова, main не змінюється
+ok 947 - merge без rebase після руху main = відмова, main не змінюється
+  ---
+  duration_ms: 531.396833
+  type: 'test'
+  ...
+# Subtest: чужа копія відхиляється
+ok 948 - чужа копія відхиляється
+  ---
+  duration_ms: 99.233625
+  type: 'test'
+  ...
+# Subtest: init: службові файли виконавців ігноруються, .factory ні
+ok 949 - init: службові файли виконавців ігноруються, .factory ні
+  ---
+  duration_ms: 179.087125
+  type: 'test'
+  ...
+# Subtest: toolCaches: відстежуваний кеш знімається з git при init, дві гілки зливаються без STALE
+ok 950 - toolCaches: відстежуваний кеш знімається з git при init, дві гілки зливаються без STALE
+  ---
+  duration_ms: 676.650291
+  type: 'test'
+  ...
+# Subtest: toolCaches: гілка зі старим відстежуваним кешем і брудний кеш у головній копії не блокують злиття
+ok 951 - toolCaches: гілка зі старим відстежуваним кешем і брудний кеш у головній копії не блокують злиття
+  ---
+  duration_ms: 357.930792
+  type: 'test'
+  ...
+# Subtest: isMerged: гілка-предок main або без власних змін = true; з незлитою роботою = false
+ok 952 - isMerged: гілка-предок main або без власних змін = true; з незлитою роботою = false
+  ---
+  duration_ms: 626.647041
+  type: 'test'
+  ...
+1..952
+# tests 952
+# suites 0
+# pass 952
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 545355.872541

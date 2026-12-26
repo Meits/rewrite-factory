@@ -1,0 +1,27 @@
+@if (result$ | async; as result) {
+  @if (result.kind === 'loaded') {
+    <app-shell>
+      <div class="toolbar">
+        <h1>{{ result.task.title }}</h1>
+        <a class="button" [routerLink]="['/app/tasks', result.task.id, 'edit']">Редагувати</a>
+      </div>
+      <dl class="card">
+        <dt>Опис</dt>
+        <dd class="description">{{ result.task.description || '—' }}</dd>
+        <dt>Пріоритет</dt>
+        <dd>{{ result.task.priority | priorityLabel }}</dd>
+        <dt>Статус</dt>
+        <dd>{{ result.task.status | statusLabel }}</dd>
+        <dt>Термін</dt>
+        <dd>{{ result.task.due_date | formatDate }}</dd>
+      </dl>
+      <a routerLink="/app">До списку задач</a>
+    </app-shell>
+  } @else if (result.kind === 'not-found') {
+    <app-tasks-id-not-found />
+  } @else if (result.kind === 'failed') {
+    <app-shell>
+      <p class="error" role="alert">Не вдалося завантажити задачу</p>
+    </app-shell>
+  }
+}

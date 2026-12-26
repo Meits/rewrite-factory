@@ -1,0 +1,12 @@
+@if (result$ | async; as result) {
+  @if (result.kind === 'loaded') {
+    <app-shell>
+      <h1>Нова задача</h1>
+      <app-task-form />
+    </app-shell>
+  } @else if (result.kind === 'failed') {
+    <app-shell>
+      <p class="error" role="alert">Не вдалося завантажити сторінку</p>
+    </app-shell>
+  }
+}

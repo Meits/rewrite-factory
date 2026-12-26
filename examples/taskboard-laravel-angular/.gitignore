@@ -1,0 +1,12 @@
+vendor/
+node_modules/
+dist/
+.env
+.angular/
+coverage/
+.phpstan-tmp/
+.deptrac.cache
+.phpunit.result.cache
+.phpunit.cache/
+api/storage/logs/*.log
+.DS_Store

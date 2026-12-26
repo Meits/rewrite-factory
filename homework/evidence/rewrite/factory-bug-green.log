@@ -1,0 +1,58 @@
+TAP version 13
+# Subtest: v4: сторінка проходить, інша parked після 2 раундів, прогін доходить до INTEGRATION і не зупиняється
+ok 1 - v4: сторінка проходить, інша parked після 2 раундів, прогін доходить до INTEGRATION і не зупиняється
+  ---
+  duration_ms: 145.426542
+  type: 'test'
+  ...
+# Subtest: v4: борги — parity з зображеннями, запити не стають боргами, red для parked
+ok 2 - v4: борги — parity з зображеннями, запити не стають боргами, red для parked
+  ---
+  duration_ms: 285.641
+  type: 'test'
+  ...
+# Subtest: v4: метрики — рядок на кожну оцінку, text_recall і diff_px розібрано
+ok 3 - v4: метрики — рядок на кожну оцінку, text_recall і diff_px розібрано
+  ---
+  duration_ms: 359.333833
+  type: 'test'
+  ...
+# Subtest: v4: коло виправлень рятує запарковану сторінку; її код мержиться, статус ACCEPTED
+ok 4 - v4: коло виправлень рятує запарковану сторінку; її код мержиться, статус ACCEPTED
+  ---
+  duration_ms: 198.791875
+  type: 'test'
+  ...
+# Subtest: v4: INTEGRATION — провали в борги з класом, hard-ворота релізу = red; зупинки немає
+ok 5 - v4: INTEGRATION — провали в борги з класом, hard-ворота релізу = red; зупинки немає
+  ---
+  duration_ms: 149.979625
+  type: 'test'
+  ...
+# Subtest: без v4: сторінка після 3 раундів blocked і зупиняє прогін, боргів немає
+ok 6 - без v4: сторінка після 3 раундів blocked і зупиняє прогін, боргів немає
+  ---
+  duration_ms: 140.574625
+  type: 'test'
+  ...
+# Subtest: evaluatorV2: v4 доходить до області одиниці (GV hard, G5 дорадчі, живий еталон); без v4 ні
+ok 7 - evaluatorV2: v4 доходить до області одиниці (GV hard, G5 дорадчі, живий еталон); без v4 ні
+  ---
+  duration_ms: 468.078416
+  type: 'test'
+  ...
+# Subtest: evaluatorV2: holdout у v4 отримує режим v4, інакше обовʼязкові ворота GV завжди закінчуються збоєм
+ok 8 - evaluatorV2: holdout у v4 отримує режим v4, інакше обовʼязкові ворота GV завжди закінчуються збоєм
+  ---
+  duration_ms: 0.237791
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1881.904

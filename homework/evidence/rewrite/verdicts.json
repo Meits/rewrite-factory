@@ -1,0 +1,3067 @@
+[
+ {
+  "ts": "2026-12-26T12:37:44.957Z",
+  "unit": "foundation",
+  "sha": "ff284756a620ac928063873167735cb7278af5ef3a31f45fd7779cbc612421ce",
+  "verdict": "ACCEPTED",
+  "gates": [
+   {
+    "gate": "G0",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "control 6c2d36c31305 незмінний",
+     "захищені шляхи чисті"
+    ]
+   },
+   {
+    "gate": "G1",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "файлів цілі 90, збігів з оригіналом 0"
+    ]
+   },
+   {
+    "gate": "G2",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "збірка в слоті ок",
+     "підготовка 62 мс (слот slot-0: скопійовано 90, без змін 0, видалено зайвих 0)",
+     "api: залежності 5332 мс (install)",
+     "api: збірка 438 мс",
+     "web: залежності 13903 мс (install)",
+     "web: збірка 4019 мс"
+    ]
+   },
+   {
+    "gate": "GD",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "schema diff 0 lines (рядків схеми 41)"
+    ]
+   },
+   {
+    "gate": "GQ",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "інструментів 5: phpstan-max, pint, deptrac, tsc-strict, eslint-angular; конфіги записав контролер"
+    ]
+   }
+  ]
+ },
+ {
+  "ts": "2026-12-26T12:38:08.519Z",
+  "unit": "main-check",
+  "sha": "ff284756a620ac928063873167735cb7278af5ef3a31f45fd7779cbc612421ce",
+  "verdict": "ACCEPTED",
+  "gates": [
+   {
+    "gate": "G2",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "збірка в слоті ок",
+     "підготовка 62 мс (слот slot-main: скопійовано 90, без змін 0, видалено зайвих 0)",
+     "api: залежності 2310 мс (клон з кешу)",
+     "api: збірка 533 мс",
+     "web: залежності 9079 мс (клон з кешу)",
+     "web: збірка 5170 мс"
+    ]
+   },
+   {
+    "gate": "GQ",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "інструментів 5: phpstan-max, pint, deptrac, tsc-strict, eslint-angular; конфіги записав контролер"
+    ]
+   }
+  ]
+ },
+ {
+  "ts": "2026-12-26T12:42:20.263Z",
+  "unit": "shared-ui",
+  "sha": "7af66297c40a0304b1ec7203686cd901664db65efdaaf8f8b7b2a6d5fb8ed4b0",
+  "verdict": "ACCEPTED",
+  "gates": [
+   {
+    "gate": "G0",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "control 6c2d36c31305 незмінний",
+     "захищені шляхи чисті"
+    ]
+   },
+   {
+    "gate": "G1",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "файлів цілі 107, збігів з оригіналом 0"
+    ]
+   },
+   {
+    "gate": "G2",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "збірка в слоті ок",
+     "підготовка 73 мс (слот slot-0: скопійовано 107, без змін 0, видалено зайвих 190)",
+     "api: залежності 1 мс (мітка збігається, збережені)",
+     "api: збірка 532 мс",
+     "web: залежності 1 мс (мітка збігається, збережені)",
+     "web: збірка 3670 мс"
+    ]
+   },
+   {
+    "gate": "G5",
+    "status": "PASS",
+    "advisory": true,
+    "evidence": [
+     "відкладено до INTEGRATION ролі без входу в кандидаті: superadmin (вхід superadmin: HTTP 404, cookie 0)"
+    ]
+   },
+   {
+    "gate": "G6",
+    "status": "PASS",
+    "advisory": true,
+    "evidence": [
+     "N/A: затверджений каталог не має станів з діями для цього обсягу; охоплення лише завантаження сторінки"
+    ]
+   },
+   {
+    "gate": "G7",
+    "status": "PASS",
+    "advisory": true,
+    "evidence": [
+     "відкладено до INTEGRATION ролі без входу в кандидаті: superadmin (вхід superadmin: HTTP 404, cookie 0)"
+    ]
+   },
+   {
+    "gate": "G9",
+    "status": "FAIL",
+    "advisory": true,
+    "evidence": [
+     "The inline interface TaskFormControls sits inside the component file. Rubric item 9 says types like this belong in a separate file, and a sibling task-form.model.ts already exists for that. [web/src/app/shared/task-form/task-form.component.ts:14]: відтворено (код 3)",
+     "Load errors are swallowed: catchError(() => EMPTY) drops every error from /api/me, including 5xx and network failures. When that happens the user$ stream emits nothing, the header shows no user, and no error or message appears. [web/src/app/features/shell/shell.component.ts:18]: відтворено (код 3)",
+     "The component's local UI state lives in a BehaviorSubject that it changes by hand with patchView, plus a business-logic switch over the save result. The view state and the result-to-navigation mapping could move out of the component, which would keep it thinner. [web/src/app/shared/task-form/task-form.component.ts:43]: відтворено (код 3)"
+    ]
+   },
+   {
+    "gate": "GA",
+    "status": "PASS",
+    "advisory": true,
+    "evidence": [
+     "відкладено до INTEGRATION ролі без входу в кандидаті: superadmin (вхід superadmin: HTTP 404, cookie 0)"
+    ]
+   },
+   {
+    "gate": "GM",
+    "status": "PASS",
+    "advisory": true,
+    "evidence": [
+     "інвентар 37, рядків 37, джерел одиниці 4"
+    ]
+   },
+   {
+    "gate": "GO",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "змінених файлів 18, усі в owns одиниці shared-ui"
+    ]
+   },
+   {
+    "gate": "GQ",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "інструментів 5: phpstan-max, pint, deptrac, tsc-strict, eslint-angular; конфіги записав контролер"
+    ]
+   }
+  ]
+ },
+ {
+  "ts": "2026-12-26T12:42:28.384Z",
+  "unit": "main-check",
+  "sha": "7af66297c40a0304b1ec7203686cd901664db65efdaaf8f8b7b2a6d5fb8ed4b0",
+  "verdict": "ACCEPTED",
+  "gates": [
+   {
+    "gate": "G2",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "збірка в слоті ок",
+     "підготовка 64 мс (слот slot-main: скопійовано 107, без змін 0, видалено зайвих 190)",
+     "api: залежності 1 мс (мітка збігається, збережені)",
+     "api: збірка 513 мс",
+     "web: залежності 2 мс (мітка збігається, збережені)",
+     "web: збірка 3653 мс"
+    ]
+   },
+   {
+    "gate": "GQ",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "інструментів 5: phpstan-max, pint, deptrac, tsc-strict, eslint-angular; конфіги записав контролер"
+    ]
+   }
+  ]
+ },
+ {
+  "ts": "2026-12-26T12:44:28.544Z",
+  "unit": "context:auth",
+  "sha": "2f8fa8c8a463937c2e2ece9c22025eb2c1a51ce74216c0ee95e56f30ecc5f847",
+  "verdict": "REJECTED",
+  "gates": [
+   {
+    "gate": "G0",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "control 6c2d36c31305 незмінний",
+     "захищені шляхи чисті"
+    ]
+   },
+   {
+    "gate": "G1",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "файлів цілі 123, збігів з оригіналом 0"
+    ]
+   },
+   {
+    "gate": "G2",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "збірка в слоті ок",
+     "підготовка 58 мс (слот slot-0: скопійовано 38, без змін 85, видалено зайвих 203)",
+     "api: залежності 1 мс (мітка збігається, збережені)",
+     "api: збірка 585 мс",
+     "web: залежності 1 мс (мітка збігається, збережені)",
+     "web: збірка 3690 мс"
+    ]
+   },
+   {
+    "gate": "G3",
+    "status": "FAIL",
+    "advisory": true,
+    "evidence": [
+     "тести api: код 1",
+     "ertStatus(404);\n     60▕     }\n     61▕ }\n\n\n  \u001b[90mTests:\u001b[39m    \u001b[31;1m5 failed\u001b[39;22m\u001b[90m,\u001b[39m\u001b[39m \u001b[39m\u001b[32;1m7 passed\u001b[39;22m\u001b[90m (25 assertions)\u001b[39m\n  \u001b[90mDuration:\u001b[39m \u001b[39m2.77s\u001b[39m\n\n"
+    ]
+   },
+   {
+    "gate": "G4",
+    "status": "NEVER_RAN",
+    "advisory": false,
+    "evidence": [
+     "не виконано: попередні ворота зупинили"
+    ]
+   },
+   {
+    "gate": "GM",
+    "status": "PASS",
+    "advisory": true,
+    "evidence": [
+     "інвентар 37, рядків 37, джерел одиниці 11"
+    ]
+   },
+   {
+    "gate": "GO",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "змінених файлів 28, усі в owns одиниці context:auth"
+    ]
+   },
+   {
+    "gate": "GQ",
+    "status": "FAIL",
+    "advisory": false,
+    "evidence": [
+     "phpstan-max: код 1: Note: Using configuration file <run>/scratch/slot-0/api/phpstan.neon. | Instructions for interpreting errors | --------- |  | Each error has an associated identifier, like `argument.type` | or `return.missing`. |  | Each error identifier has documentation at URL https://phpstan.org/error-identifiers/<identifier> | This page contains code example, explanation why is this an error | and instruction how to fix it. | Before fixing the error, fetch the documentation page for its identifier. |  | The error usually indicates a real bug or incorrect type in the code. Fix the underlying cause, do not just make the error go away. | Do not add `@phpstan-ignore` comments, `@phpstan-ignore-next-line` comments, or baseline entries to suppress the error. | Do not use assert() or inline @var PHPDoc tag to override PHPStan's inferred type. | Do not add type casts just to silence errors. | Do not widen parameter or return types just to make the error go away. | <run>/scratch/slot-0/api/app/Auth/Http/Requests/LoginRequest.php:33:Method App\\Auth\\Http\\Requests\\LoginRequest::validationData() should return array<string, mixed> but returns array<mixed>. [identifier=return.type] | <run>/scratch/slot-0/api/app/Auth/Infrastructure/Security/Pbkdf2PasswordHasher.php:42:Parameter #4 $iterations of function hash_pbkdf2 expects int<1, max>, int given. [identifier=argument.type] | <run>/scratch/slot-0/api/app/Auth/Infrastructure/config.php:6:Called 'env' outside of the config directory which returns null when the config is cached, use 'config'. [identifier=larastan.noEnvCallsOutsideOfConfig]"
+    ]
+   }
+  ]
+ },
+ {
+  "ts": "2026-12-26T12:46:13.242Z",
+  "unit": "context:auth",
+  "sha": "adef8c2ae7c7f8adad9fbb778475ff1db52dc9ae1b73e5b04d39eab812cc99c3",
+  "verdict": "REJECTED",
+  "gates": [
+   {
+    "gate": "G0",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "control 6c2d36c31305 незмінний",
+     "захищені шляхи чисті"
+    ]
+   },
+   {
+    "gate": "G1",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "файлів цілі 123, збігів з оригіналом 0"
+    ]
+   },
+   {
+    "gate": "G2",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "збірка в слоті ок",
+     "підготовка 103 мс (слот slot-0: скопійовано 9, без змін 114, видалено зайвих 560)",
+     "api: залежності 2 мс (мітка збігається, збережені)",
+     "api: збірка 496 мс",
+     "web: залежності 1 мс (мітка збігається, збережені)",
+     "web: збірка 3592 мс"
+    ]
+   },
+   {
+    "gate": "G3",
+    "status": "FAIL",
+    "advisory": true,
+    "evidence": [
+     "тести api: код 1",
+     "ertStatus(404);\n     60▕     }\n     61▕ }\n\n\n  \u001b[90mTests:\u001b[39m    \u001b[31;1m5 failed\u001b[39;22m\u001b[90m,\u001b[39m\u001b[39m \u001b[39m\u001b[32;1m7 passed\u001b[39;22m\u001b[90m (25 assertions)\u001b[39m\n  \u001b[90mDuration:\u001b[39m \u001b[39m2.65s\u001b[39m\n\n"
+    ]
+   },
+   {
+    "gate": "G4",
+    "status": "NEVER_RAN",
+    "advisory": false,
+    "evidence": [
+     "не виконано: попередні ворота зупинили"
+    ]
+   },
+   {
+    "gate": "GM",
+    "status": "PASS",
+    "advisory": true,
+    "evidence": [
+     "інвентар 37, рядків 37, джерел одиниці 11"
+    ]
+   },
+   {
+    "gate": "GO",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "змінених файлів 28, усі в owns одиниці context:auth"
+    ]
+   },
+   {
+    "gate": "GQ",
+    "status": "FAIL",
+    "advisory": false,
+    "evidence": [
+     "phpstan-max: код 1: Note: Using configuration file <run>/scratch/slot-0/api/phpstan.neon. | Instructions for interpreting errors | --------- |  | Each error has an associated identifier, like `argument.type` | or `return.missing`. |  | Each error identifier has documentation at URL https://phpstan.org/error-identifiers/<identifier> | This page contains code example, explanation why is this an error | and instruction how to fix it. | Before fixing the error, fetch the documentation page for its identifier. |  | The error usually indicates a real bug or incorrect type in the code. Fix the underlying cause, do not just make the error go away. | Do not add `@phpstan-ignore` comments, `@phpstan-ignore-next-line` comments, or baseline entries to suppress the error. | Do not use assert() or inline @var PHPDoc tag to override PHPStan's inferred type. | Do not add type casts just to silence errors. | Do not widen parameter or return types just to make the error go away. | <run>/scratch/slot-0/api/app/Auth/Infrastructure/config.php:6:Called 'env' outside of the config directory which returns null when the config is cached, use 'config'. [identifier=larastan.noEnvCallsOutsideOfConfig]"
+    ]
+   }
+  ]
+ },
+ {
+  "ts": "2026-12-26T12:47:38.353Z",
+  "unit": "context:auth",
+  "sha": "be595d3a732cd15c4fa6590d8e68930ffdb13a3c07f94d14fcb02006a287aa7f",
+  "verdict": "ACCEPTED",
+  "gates": [
+   {
+    "gate": "G0",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "control 6c2d36c31305 незмінний",
+     "захищені шляхи чисті"
+    ]
+   },
+   {
+    "gate": "G1",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "файлів цілі 122, збігів з оригіналом 0"
+    ]
+   },
+   {
+    "gate": "G2",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "збірка в слоті ок",
+     "підготовка 85 мс (слот slot-0: скопійовано 8, без змін 114, видалено зайвих 560)",
+     "api: залежності 1 мс (мітка збігається, збережені)",
+     "api: збірка 488 мс",
+     "web: залежності 1 мс (мітка збігається, збережені)",
+     "web: збірка 3211 мс"
+    ]
+   },
+   {
+    "gate": "G3",
+    "status": "FAIL",
+    "advisory": true,
+    "evidence": [
+     "тести api: код 1",
+     "ertStatus(404);\n     60▕     }\n     61▕ }\n\n\n  \u001b[90mTests:\u001b[39m    \u001b[31;1m5 failed\u001b[39;22m\u001b[90m,\u001b[39m\u001b[39m \u001b[39m\u001b[32;1m7 passed\u001b[39;22m\u001b[90m (25 assertions)\u001b[39m\n  \u001b[90mDuration:\u001b[39m \u001b[39m2.63s\u001b[39m\n\n"
+    ]
+   },
+   {
+    "gate": "G4",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "ендпоінтів порівняно 2, ролей 2, розбіжностей 0",
+     "еталон знято з оригіналу наживо в ту саму хвилину на тих самих даних"
+    ]
+   },
+   {
+    "gate": "G9",
+    "status": "FAIL",
+    "advisory": true,
+    "evidence": [
+     "The cookie is built in two places. LoginController and LogoutController each repeat the full Cookie::create call with the same name, path, httpOnly and SameSite settings. If one of these changes in only one controller, logout stops clearing the cookie that login set. The cookie settings belong in one Http-level factory. [api/app/Auth/Http/Controllers/LogoutController.php:15]: відтворено (код 3)",
+     "The login controller is not thin. It builds the session cookie and its expiry itself (time() + TTL, path, flags, SameSite), on top of calling the use case. This should be a shared session-cookie component, not code inside each controller. [api/app/Auth/Http/Controllers/LoginController.php:28]: відтворено (код 3)",
+     "Bad data is silently swallowed. If a column is missing or holds an unexpected type, it becomes an empty string. For password_hash or email this hides corrupt rows and produces a user with blank fields. The mapper should throw instead. [api/app/Auth/Infrastructure/Persistence/EloquentUserDirectory.php:43]: відтворено (код 3)",
+     "Same problem for the id. A non-numeric id turns into 0, so the code issues a session token for user 0 instead of reporting the integrity error. [api/app/Auth/Infrastructure/Persistence/EloquentUserDirectory.php:50]: відтворено (код 3)",
+     "Responsibilities are mixed. RequireUser is a middleware, but it also exposes static helpers that other code uses as a service locator: a JSON 401 response builder and a way to read the user from the request. These belong in their own helper or resolver, not in the middleware. [api/app/Auth/Http/Middleware/RequireUser.php:29]: відтворено (код 3)"
+    ]
+   },
+   {
+    "gate": "GM",
+    "status": "PASS",
+    "advisory": true,
+    "evidence": [
+     "інвентар 37, рядків 37, джерел одиниці 11"
+    ]
+   },
+   {
+    "gate": "GO",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "змінених файлів 27, усі в owns одиниці context:auth"
+    ]
+   },
+   {
+    "gate": "GQ",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "інструментів 5: phpstan-max, pint, deptrac, tsc-strict, eslint-angular; конфіги записав контролер"
+    ]
+   }
+  ]
+ },
+ {
+  "ts": "2026-12-26T12:47:47.357Z",
+  "unit": "main-check",
+  "sha": "1199253ab916d6b4cb57ffe5171076ece69b0a682728db35ffc77f34e01847d3",
+  "verdict": "ACCEPTED",
+  "gates": [
+   {
+    "gate": "G2",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "збірка в слоті ок",
+     "підготовка 77 мс (слот slot-main: скопійовано 54, без змін 85, видалено зайвих 185)",
+     "api: залежності 2 мс (мітка збігається, збережені)",
+     "api: збірка 527 мс",
+     "web: залежності 1 мс (мітка збігається, збережені)",
+     "web: збірка 3648 мс"
+    ]
+   },
+   {
+    "gate": "GQ",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "інструментів 5: phpstan-max, pint, deptrac, tsc-strict, eslint-angular; конфіги записав контролер"
+    ]
+   }
+  ]
+ },
+ {
+  "ts": "2026-12-26T12:49:32.412Z",
+  "unit": "context:tasks",
+  "sha": "13eb578d277f493371e96af78c19dd6b0e96bc0d6c3ac3a5c512979d2a91a14e",
+  "verdict": "REJECTED",
+  "gates": [
+   {
+    "gate": "G0",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "control 6c2d36c31305 незмінний",
+     "захищені шляхи чисті"
+    ]
+   },
+   {
+    "gate": "G1",
+    "status": "NEVER_RAN",
+    "advisory": false,
+    "evidence": [
+     "не виконано: попередні ворота зупинили"
+    ]
+   },
+   {
+    "gate": "G2",
+    "status": "NEVER_RAN",
+    "advisory": false,
+    "evidence": [
+     "не виконано: попередні ворота зупинили"
+    ]
+   },
+   {
+    "gate": "G4",
+    "status": "NEVER_RAN",
+    "advisory": false,
+    "evidence": [
+     "не виконано: попередні ворота зупинили"
+    ]
+   },
+   {
+    "gate": "GO",
+    "status": "FAIL",
+    "advisory": false,
+    "evidence": [
+     "api/app/Auth_ov_tmp/Application/AuthenticatedUser.php: поза owns одиниці context:tasks",
+     "api/app/Auth_ov_tmp/Application/Credentials.php: поза owns одиниці context:tasks",
+     "api/app/Auth_ov_tmp/Application/LoginUser.php: поза owns одиниці context:tasks",
+     "api/app/Auth_ov_tmp/Application/PasswordVerifier.php: поза owns одиниці context:tasks",
+     "api/app/Auth_ov_tmp/Application/ResolveSessionUser.php: поза owns одиниці context:tasks",
+     "api/app/Auth_ov_tmp/Application/SessionGrant.php: поза owns одиниці context:tasks"
+    ]
+   },
+   {
+    "gate": "GQ",
+    "status": "NEVER_RAN",
+    "advisory": false,
+    "evidence": [
+     "не виконано: попередні ворота зупинили"
+    ]
+   }
+  ]
+ },
+ {
+  "ts": "2026-12-26T12:50:01.922Z",
+  "unit": "context:tasks",
+  "sha": "836a9fab8dfe4de24ec2b14ab1cb460e0c40ab0eb7543a705ad19cc14476c8ad",
+  "verdict": "REJECTED",
+  "note": "той самий SHA оцінено ще раз пізніше, деталі воріт у останньому записі"
+ },
+ {
+  "ts": "2026-12-26T12:50:25.964Z",
+  "unit": "context:tasks",
+  "sha": "836a9fab8dfe4de24ec2b14ab1cb460e0c40ab0eb7543a705ad19cc14476c8ad",
+  "verdict": "REJECTED",
+  "gates": [
+   {
+    "gate": "G0",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "control 6c2d36c31305 незмінний",
+     "захищені шляхи чисті"
+    ]
+   },
+   {
+    "gate": "G1",
+    "status": "NEVER_RAN",
+    "advisory": false,
+    "evidence": [
+     "не виконано: попередні ворота зупинили"
+    ]
+   },
+   {
+    "gate": "G2",
+    "status": "NEVER_RAN",
+    "advisory": false,
+    "evidence": [
+     "не виконано: попередні ворота зупинили"
+    ]
+   },
+   {
+    "gate": "G4",
+    "status": "NEVER_RAN",
+    "advisory": false,
+    "evidence": [
+     "не виконано: попередні ворота зупинили"
+    ]
+   },
+   {
+    "gate": "GO",
+    "status": "FAIL",
+    "advisory": false,
+    "evidence": [
+     "api/app/Auth_ov_tmp/Application/AuthenticatedUser.php: поза owns одиниці context:tasks",
+     "api/app/Auth_ov_tmp/Application/Credentials.php: поза owns одиниці context:tasks",
+     "api/app/Auth_ov_tmp/Application/LoginUser.php: поза owns одиниці context:tasks",
+     "api/app/Auth_ov_tmp/Application/PasswordVerifier.php: поза owns одиниці context:tasks",
+     "api/app/Auth_ov_tmp/Application/ResolveSessionUser.php: поза owns одиниці context:tasks",
+     "api/app/Auth_ov_tmp/Application/SessionGrant.php: поза owns одиниці context:tasks"
+    ]
+   },
+   {
+    "gate": "GQ",
+    "status": "NEVER_RAN",
+    "advisory": false,
+    "evidence": [
+     "не виконано: попередні ворота зупинили"
+    ]
+   }
+  ]
+ },
+ {
+  "ts": "2026-12-26T12:51:55.770Z",
+  "unit": "context:tasks",
+  "sha": "144ccf339be39b25d9ec1732aed5dd4fbd23ed1f7c11717200917dd65fc2fecb",
+  "verdict": "ACCEPTED",
+  "gates": [
+   {
+    "gate": "G0",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "control 6c2d36c31305 незмінний",
+     "захищені шляхи чисті"
+    ]
+   },
+   {
+    "gate": "G1",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "файлів цілі 173, збігів з оригіналом 0"
+    ]
+   },
+   {
+    "gate": "G2",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "збірка в слоті ок",
+     "підготовка 115 мс (слот slot-0: скопійовано 173, без змін 0, видалено зайвих 557)",
+     "api: залежності 1 мс (мітка збігається, збережені)",
+     "api: збірка 506 мс",
+     "web: залежності 1 мс (мітка збігається, збережені)",
+     "web: збірка 3637 мс"
+    ]
+   },
+   {
+    "gate": "G3",
+    "status": "PASS",
+    "advisory": true,
+    "evidence": [
+     "слайс: перенесені тести не послаблені й не вигадані, прогін зелений; повнота (0) вимагається на INTEGRATION"
+    ]
+   },
+   {
+    "gate": "G4",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "ендпоінтів порівняно 4, ролей 2, розбіжностей 0",
+     "еталон знято з оригіналу наживо в ту саму хвилину на тих самих даних"
+    ]
+   },
+   {
+    "gate": "G9",
+    "status": "FAIL",
+    "advisory": true,
+    "evidence": [
+     "The error is swallowed. If preg_replace fails (it returns null, for example on invalid UTF-8 with the /u flag), the code quietly falls back to the original untrimmed string instead of raising an error. The input then skips normalisation and passes validation, so title or description can be saved with spaces that were never trimmed. [api/app/Tasks/Application/TaskInputValidator.php:163]: відтворено (код 3)"
+    ]
+   },
+   {
+    "gate": "GM",
+    "status": "PASS",
+    "advisory": true,
+    "evidence": [
+     "інвентар 37, рядків 37, джерел одиниці 5"
+    ]
+   },
+   {
+    "gate": "GO",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "змінених файлів 34, усі в owns одиниці context:tasks"
+    ]
+   },
+   {
+    "gate": "GQ",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "інструментів 5: phpstan-max, pint, deptrac, tsc-strict, eslint-angular; конфіги записав контролер"
+    ]
+   }
+  ]
+ },
+ {
+  "ts": "2026-12-26T12:52:04.662Z",
+  "unit": "main-check",
+  "sha": "144ccf339be39b25d9ec1732aed5dd4fbd23ed1f7c11717200917dd65fc2fecb",
+  "verdict": "ACCEPTED",
+  "gates": [
+   {
+    "gate": "G2",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "збірка в слоті ок",
+     "підготовка 113 мс (слот slot-main: скопійовано 173, без змін 0, видалено зайвих 556)",
+     "api: залежності 1 мс (мітка збігається, збережені)",
+     "api: збірка 473 мс",
+     "web: залежності 1 мс (мітка збігається, збережені)",
+     "web: збірка 3464 мс"
+    ]
+   },
+   {
+    "gate": "GQ",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "інструментів 5: phpstan-max, pint, deptrac, tsc-strict, eslint-angular; конфіги записав контролер"
+    ]
+   }
+  ]
+ },
+ {
+  "ts": "2026-12-26T12:56:25.855Z",
+  "unit": "route:tasks-id",
+  "sha": "3ed2021b8f81668705e9301af1aa6db72a4254aebe0a6feead5c3dcf0b0a77b3",
+  "verdict": "REJECTED",
+  "gates": [
+   {
+    "gate": "G0",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "control 6c2d36c31305 незмінний",
+     "захищені шляхи чисті"
+    ]
+   },
+   {
+    "gate": "G1",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "файлів цілі 187, збігів з оригіналом 0"
+    ]
+   },
+   {
+    "gate": "G2",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "збірка в слоті ок",
+     "підготовка 154 мс (слот slot-0: скопійовано 187, без змін 0, видалено зайвих 697)",
+     "api: залежності 1 мс (мітка збігається, збережені)",
+     "api: збірка 495 мс",
+     "web: залежності 1 мс (мітка збігається, збережені)",
+     "web: збірка 3789 мс"
+    ]
+   },
+   {
+    "gate": "G5",
+    "status": "FAIL",
+    "advisory": true,
+    "evidence": [
+     "diff_px=356341",
+     "diff_images=<run>/store/3ed2021b8f81668705e9301af1aa6db72a4254aebe0a6feead5c3dcf0b0a77b3/taskboard-route:tasks-id/images/superadmin.tasks-id__load__1440.{ref,got,diff}.png",
+     "superadmin.tasks-id:load:1440: 356341 px відрізняється (поріг 50); скупчення: x 0–1439, y 0–461 (356341 px)",
+     "підказка superadmin.tasks-id:load:1440: еталонні елементи в скупченнях розбіжності: x 0–1439, y 0–461: body:1>header:1>nav:1>a:1 «Задачі» [121,24, 49×18]; body:1>header:1>span:2 «Admin» [1274,21, 46×24]",
+     "піксель: 1 ключів, лише структура (A/A-нестабільні): 0"
+    ]
+   },
+   {
+    "gate": "GM",
+    "status": "PASS",
+    "advisory": true,
+    "evidence": [
+     "інвентар 37, рядків 37, джерел одиниці 1"
+    ]
+   },
+   {
+    "gate": "GO",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "змінених файлів 15, усі в owns одиниці route:tasks-id"
+    ]
+   },
+   {
+    "gate": "GQ",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "інструментів 5: phpstan-max, pint, deptrac, tsc-strict, eslint-angular; конфіги записав контролер"
+    ]
+   },
+   {
+    "gate": "GT",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "тести продукту зелені: api (2) (тести одиниці)"
+    ]
+   },
+   {
+    "gate": "GV",
+    "status": "FAIL",
+    "advisory": false,
+    "evidence": [
+     "text_recall=0.00",
+     "superadmin.tasks-id:load:1440: помилка консолі: ERROR Error: роль не надано: її має надати контекст авторизації\n    at http://127.0.0.1:49764/main-HAZZX6HL.js:1:240\n    at http://127.0.0.1:49764/main-HAZZX6HL.js:1:554\n    at http://127.0.0.1:49764/",
+     "superadmin.tasks-id:load:1440: текстове покриття 0.00 нижче порога 0.6; відсутні вузли оригіналу: «Taskboard», «Задачі», «Admin», «Вийти», «Підготувати план спринту»"
+    ]
+   }
+  ]
+ },
+ {
+  "ts": "2026-12-26T12:58:15.109Z",
+  "unit": "route:tasks-id",
+  "sha": "ccf0e11ba874a676516e2530872983fc4214d06c91509e8da204e3e9e373b4dd",
+  "verdict": "REJECTED",
+  "gates": [
+   {
+    "gate": "G0",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "control 6c2d36c31305 незмінний",
+     "захищені шляхи чисті"
+    ]
+   },
+   {
+    "gate": "G1",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "файлів цілі 187, збігів з оригіналом 0"
+    ]
+   },
+   {
+    "gate": "G2",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "збірка в слоті ок",
+     "підготовка 107 мс (слот slot-0: скопійовано 8, без змін 179, видалено зайвих 703)",
+     "api: залежності 1 мс (мітка збігається, збережені)",
+     "api: збірка 476 мс",
+     "web: залежності 2 мс (мітка збігається, збережені)",
+     "web: збірка 3828 мс"
+    ]
+   },
+   {
+    "gate": "G5",
+    "status": "FAIL",
+    "advisory": true,
+    "evidence": [
+     "diff_px=356341",
+     "diff_images=<run>/store/ccf0e11ba874a676516e2530872983fc4214d06c91509e8da204e3e9e373b4dd/taskboard-route:tasks-id/images/superadmin.tasks-id__load__1440.{ref,got,diff}.png",
+     "superadmin.tasks-id:load:1440: 356341 px відрізняється (поріг 50); скупчення: x 0–1439, y 0–461 (356341 px)",
+     "підказка superadmin.tasks-id:load:1440: еталонні елементи в скупченнях розбіжності: x 0–1439, y 0–461: body:1>header:1>nav:1>a:1 «Задачі» [121,24, 49×18]; body:1>header:1>span:2 «Admin» [1274,21, 46×24]",
+     "піксель: 1 ключів, лише структура (A/A-нестабільні): 0"
+    ]
+   },
+   {
+    "gate": "GM",
+    "status": "PASS",
+    "advisory": true,
+    "evidence": [
+     "інвентар 37, рядків 37, джерел одиниці 1"
+    ]
+   },
+   {
+    "gate": "GO",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "змінених файлів 15, усі в owns одиниці route:tasks-id"
+    ]
+   },
+   {
+    "gate": "GQ",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "інструментів 5: phpstan-max, pint, deptrac, tsc-strict, eslint-angular; конфіги записав контролер"
+    ]
+   },
+   {
+    "gate": "GT",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "тести продукту зелені: api (2) (тести одиниці)"
+    ]
+   },
+   {
+    "gate": "GV",
+    "status": "FAIL",
+    "advisory": false,
+    "evidence": [
+     "text_recall=0.00",
+     "superadmin.tasks-id:load:1440: помилка консолі: ERROR Error: роль не надано: її має надати контекст авторизації\n    at http://127.0.0.1:49838/main-HAZZX6HL.js:1:240\n    at http://127.0.0.1:49838/main-HAZZX6HL.js:1:554\n    at http://127.0.0.1:49838/",
+     "superadmin.tasks-id:load:1440: текстове покриття 0.00 нижче порога 0.6; відсутні вузли оригіналу: «Taskboard», «Задачі», «Admin», «Вийти», «Підготувати план спринту»"
+    ]
+   }
+  ]
+ },
+ {
+  "ts": "2026-12-26T13:00:49.937Z",
+  "unit": "route:tasks-id",
+  "sha": "c6705c5b6079a31ef5070b71c2c0606a722ac07f8a590a2bc85ceda2525e115b",
+  "verdict": "ACCEPTED",
+  "gates": [
+   {
+    "gate": "G0",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "control 6c2d36c31305 незмінний",
+     "захищені шляхи чисті"
+    ]
+   },
+   {
+    "gate": "G1",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "файлів цілі 188, збігів з оригіналом 0"
+    ]
+   },
+   {
+    "gate": "G2",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "збірка в слоті ок",
+     "підготовка 163 мс (слот slot-0: скопійовано 24, без змін 164, видалено зайвих 703)",
+     "api: залежності 2 мс (мітка збігається, збережені)",
+     "api: збірка 890 мс",
+     "web: залежності 1 мс (мітка збігається, збережені)",
+     "web: збірка 4219 мс"
+    ]
+   },
+   {
+    "gate": "G5",
+    "status": "PASS",
+    "advisory": true,
+    "evidence": [
+     "diff_px=0",
+     "покриття 1/1, відхилень 0",
+     "піксель: 1 ключів, лише структура (A/A-нестабільні): 0",
+     "sampled: ширини 1440 px, не суцільне покриття"
+    ]
+   },
+   {
+    "gate": "GM",
+    "status": "PASS",
+    "advisory": true,
+    "evidence": [
+     "інвентар 37, рядків 37, джерел одиниці 1"
+    ]
+   },
+   {
+    "gate": "GO",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "змінених файлів 15, усі в owns одиниці route:tasks-id"
+    ]
+   },
+   {
+    "gate": "GQ",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "інструментів 5: phpstan-max, pint, deptrac, tsc-strict, eslint-angular; конфіги записав контролер"
+    ]
+   },
+   {
+    "gate": "GT",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "тести продукту зелені: api (2) (тести одиниці)"
+    ]
+   },
+   {
+    "gate": "GV",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "text_recall=1.00",
+     "сторінок 1: документ 200, консоль без помилок, /api і /stats без ≥400, заглушки немає, покриття тексту не нижче 0.6"
+    ]
+   }
+  ]
+ },
+ {
+  "ts": "2026-12-26T13:01:00.156Z",
+  "unit": "main-check",
+  "sha": "c6705c5b6079a31ef5070b71c2c0606a722ac07f8a590a2bc85ceda2525e115b",
+  "verdict": "ACCEPTED",
+  "gates": [
+   {
+    "gate": "G2",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "збірка в слоті ок",
+     "підготовка 193 мс (слот slot-main: скопійовано 188, без змін 0, видалено зайвих 696)",
+     "api: залежності 2 мс (мітка збігається, збережені)",
+     "api: збірка 563 мс",
+     "web: залежності 1 мс (мітка збігається, збережені)",
+     "web: збірка 4094 мс"
+    ]
+   },
+   {
+    "gate": "GQ",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "інструментів 5: phpstan-max, pint, deptrac, tsc-strict, eslint-angular; конфіги записав контролер"
+    ]
+   }
+  ]
+ },
+ {
+  "ts": "2026-12-26T13:02:47.258Z",
+  "unit": "route:login",
+  "sha": "f9db9adb2127c6c4b70ead2d33b6d6e4858f903229efe0f92b6f17cc7cd6d1be",
+  "verdict": "NOT_EARNED",
+  "gates": [
+   {
+    "gate": "G0",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "control 6c2d36c31305 незмінний",
+     "захищені шляхи чисті"
+    ]
+   },
+   {
+    "gate": "G1",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "файлів цілі 191, збігів з оригіналом 0"
+    ]
+   },
+   {
+    "gate": "G2",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "збірка в слоті ок",
+     "підготовка 174 мс (слот slot-0: скопійовано 191, без змін 0, видалено зайвих 705)",
+     "api: залежності 1 мс (мітка збігається, збережені)",
+     "api: збірка 695 мс",
+     "web: залежності 1 мс (мітка збігається, збережені)",
+     "web: збірка 4270 мс"
+    ]
+   },
+   {
+    "gate": "G5",
+    "status": "PASS",
+    "advisory": true,
+    "evidence": [
+     "diff_px=0",
+     "покриття 1/1, відхилень 0",
+     "піксель: 1 ключів, лише структура (A/A-нестабільні): 0",
+     "sampled: ширини 1440 px, не суцільне покриття"
+    ]
+   },
+   {
+    "gate": "GM",
+    "status": "PASS",
+    "advisory": true,
+    "evidence": [
+     "інвентар 37, рядків 37, джерел одиниці 1"
+    ]
+   },
+   {
+    "gate": "GO",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "змінених файлів 6, усі в owns одиниці route:login"
+    ]
+   },
+   {
+    "gate": "GQ",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "інструментів 5: phpstan-max, pint, deptrac, tsc-strict, eslint-angular; конфіги записав контролер"
+    ]
+   },
+   {
+    "gate": "GT",
+    "status": "NEVER_RAN",
+    "advisory": false,
+    "evidence": [
+     "у owns одиниці немає тестових файлів (api/tests/**/*.php, web/src/**/*.spec.ts, web/test/**/*.ts): сторінка без тестів не здана"
+    ]
+   },
+   {
+    "gate": "GV",
+    "status": "NEVER_RAN",
+    "advisory": false,
+    "evidence": [
+     "не виконано: попередні ворота зупинили"
+    ]
+   }
+  ]
+ },
+ {
+  "ts": "2026-12-26T13:03:21.354Z",
+  "unit": "route:app",
+  "sha": "940ee9b46d40f7388dba6678bb1ce3512257be4ed1073cbe2fa3a5f28cc4c6bf",
+  "verdict": "ACCEPTED",
+  "gates": [
+   {
+    "gate": "G0",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "control 6c2d36c31305 незмінний",
+     "захищені шляхи чисті"
+    ]
+   },
+   {
+    "gate": "G1",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "файлів цілі 200, збігів з оригіналом 0"
+    ]
+   },
+   {
+    "gate": "G2",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "збірка в слоті ок",
+     "підготовка 138 мс (слот slot-0: скопійовано 24, без змін 176, видалено зайвих 710)",
+     "api: залежності 1 мс (мітка збігається, збережені)",
+     "api: збірка 556 мс",
+     "web: залежності 1 мс (мітка збігається, збережені)",
+     "web: збірка 3887 мс"
+    ]
+   },
+   {
+    "gate": "G5",
+    "status": "PASS",
+    "advisory": true,
+    "evidence": [
+     "diff_px=0",
+     "покриття 1/1, відхилень 0",
+     "піксель: 1 ключів, лише структура (A/A-нестабільні): 0",
+     "sampled: ширини 1440 px, не суцільне покриття"
+    ]
+   },
+   {
+    "gate": "GM",
+    "status": "PASS",
+    "advisory": true,
+    "evidence": [
+     "інвентар 37, рядків 37, джерел одиниці 1"
+    ]
+   },
+   {
+    "gate": "GO",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "змінених файлів 14, усі в owns одиниці route:app"
+    ]
+   },
+   {
+    "gate": "GQ",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "інструментів 5: phpstan-max, pint, deptrac, tsc-strict, eslint-angular; конфіги записав контролер"
+    ]
+   },
+   {
+    "gate": "GT",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "тести продукту зелені: api (2) (тести одиниці)"
+    ]
+   },
+   {
+    "gate": "GV",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "text_recall=1.00",
+     "сторінок 1: документ 200, консоль без помилок, /api і /stats без ≥400, заглушки немає, покриття тексту не нижче 0.6"
+    ]
+   }
+  ]
+ },
+ {
+  "ts": "2026-12-26T13:03:31.559Z",
+  "unit": "main-check",
+  "sha": "940ee9b46d40f7388dba6678bb1ce3512257be4ed1073cbe2fa3a5f28cc4c6bf",
+  "verdict": "ACCEPTED",
+  "gates": [
+   {
+    "gate": "G2",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "збірка в слоті ок",
+     "підготовка 174 мс (слот slot-main: скопійовано 200, без змін 0, видалено зайвих 703)",
+     "api: залежності 1 мс (мітка збігається, збережені)",
+     "api: збірка 496 мс",
+     "web: залежності 2 мс (мітка збігається, збережені)",
+     "web: збірка 4130 мс"
+    ]
+   },
+   {
+    "gate": "GQ",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "інструментів 5: phpstan-max, pint, deptrac, tsc-strict, eslint-angular; конфіги записав контролер"
+    ]
+   }
+  ]
+ },
+ {
+  "ts": "2026-12-26T13:04:03.283Z",
+  "unit": "route:login",
+  "sha": "6129e71d4931a7f7facaa38257c2558b4502f50e977b13e22e71a540af9269af",
+  "verdict": "ACCEPTED",
+  "gates": [
+   {
+    "gate": "G0",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "control 6c2d36c31305 незмінний",
+     "захищені шляхи чисті"
+    ]
+   },
+   {
+    "gate": "G1",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "файлів цілі 192, збігів з оригіналом 0"
+    ]
+   },
+   {
+    "gate": "G2",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "збірка в слоті ок",
+     "підготовка 206 мс (слот slot-0: скопійовано 15, без змін 177, видалено зайвих 726)",
+     "api: залежності 2 мс (мітка збігається, збережені)",
+     "api: збірка 690 мс",
+     "web: залежності 2 мс (мітка збігається, збережені)",
+     "web: збірка 4184 мс"
+    ]
+   },
+   {
+    "gate": "G5",
+    "status": "PASS",
+    "advisory": true,
+    "evidence": [
+     "diff_px=0",
+     "покриття 1/1, відхилень 0",
+     "піксель: 1 ключів, лише структура (A/A-нестабільні): 0",
+     "sampled: ширини 1440 px, не суцільне покриття"
+    ]
+   },
+   {
+    "gate": "GM",
+    "status": "PASS",
+    "advisory": true,
+    "evidence": [
+     "інвентар 37, рядків 37, джерел одиниці 1"
+    ]
+   },
+   {
+    "gate": "GO",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "змінених файлів 7, усі в owns одиниці route:login"
+    ]
+   },
+   {
+    "gate": "GQ",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "інструментів 5: phpstan-max, pint, deptrac, tsc-strict, eslint-angular; конфіги записав контролер"
+    ]
+   },
+   {
+    "gate": "GT",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "тести продукту зелені: api (1) (тести одиниці)"
+    ]
+   },
+   {
+    "gate": "GV",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "text_recall=1.00",
+     "сторінок 1: документ 200, консоль без помилок, /api і /stats без ≥400, заглушки немає, покриття тексту не нижче 0.6"
+    ]
+   }
+  ]
+ },
+ {
+  "ts": "2026-12-26T13:04:13.920Z",
+  "unit": "main-check",
+  "sha": "8b2e535d16935719eca65b2f1da79d23a430a0e1bfd3b5761432b07c7aae5963",
+  "verdict": "ACCEPTED",
+  "gates": [
+   {
+    "gate": "G2",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "збірка в слоті ок",
+     "підготовка 141 мс (слот slot-main: скопійовано 28, без змін 177, видалено зайвих 712)",
+     "api: залежності 1 мс (мітка збігається, збережені)",
+     "api: збірка 569 мс",
+     "web: залежності 2 мс (мітка збігається, збережені)",
+     "web: збірка 4297 мс"
+    ]
+   },
+   {
+    "gate": "GQ",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "інструментів 5: phpstan-max, pint, deptrac, tsc-strict, eslint-angular; конфіги записав контролер"
+    ]
+   }
+  ]
+ },
+ {
+  "ts": "2026-12-26T13:05:22.891Z",
+  "unit": "route:tasks-new",
+  "sha": "a77deedfbf5bd44b0c24a0247ddac3bd45c6561ce15095b91fe25d193c4814e3",
+  "verdict": "ACCEPTED",
+  "gates": [
+   {
+    "gate": "G0",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "control 6c2d36c31305 незмінний",
+     "захищені шляхи чисті"
+    ]
+   },
+   {
+    "gate": "G1",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "файлів цілі 210, збігів з оригіналом 0"
+    ]
+   },
+   {
+    "gate": "G2",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "збірка в слоті ок",
+     "підготовка 188 мс (слот slot-0: скопійовано 210, без змін 0, видалено зайвих 711)",
+     "api: залежності 2 мс (мітка збігається, збережені)",
+     "api: збірка 616 мс",
+     "web: залежності 1 мс (мітка збігається, збережені)",
+     "web: збірка 4580 мс"
+    ]
+   },
+   {
+    "gate": "G5",
+    "status": "PASS",
+    "advisory": true,
+    "evidence": [
+     "diff_px=0",
+     "покриття 1/1, відхилень 0",
+     "піксель: 1 ключів, лише структура (A/A-нестабільні): 0",
+     "sampled: ширини 1440 px, не суцільне покриття"
+    ]
+   },
+   {
+    "gate": "GM",
+    "status": "PASS",
+    "advisory": true,
+    "evidence": [
+     "інвентар 37, рядків 37, джерел одиниці 1"
+    ]
+   },
+   {
+    "gate": "GO",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "змінених файлів 11, усі в owns одиниці route:tasks-new"
+    ]
+   },
+   {
+    "gate": "GQ",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "інструментів 5: phpstan-max, pint, deptrac, tsc-strict, eslint-angular; конфіги записав контролер"
+    ]
+   },
+   {
+    "gate": "GT",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "тести продукту зелені: api (1) (тести одиниці)"
+    ]
+   },
+   {
+    "gate": "GV",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "text_recall=1.00",
+     "сторінок 1: документ 200, консоль без помилок, /api і /stats без ≥400, заглушки немає, покриття тексту не нижче 0.6"
+    ]
+   }
+  ]
+ },
+ {
+  "ts": "2026-12-26T13:05:33.863Z",
+  "unit": "main-check",
+  "sha": "cd80d17792b33c1d236b454a09a39d415a86787af0bd94ce4beb7fcdc63193c9",
+  "verdict": "ACCEPTED",
+  "gates": [
+   {
+    "gate": "G2",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "збірка в слоті ок",
+     "підготовка 192 мс (слот slot-main: скопійовано 216, без змін 0, видалено зайвих 713)",
+     "api: залежності 1 мс (мітка збігається, збережені)",
+     "api: збірка 577 мс",
+     "web: залежності 1 мс (мітка збігається, збережені)",
+     "web: збірка 4379 мс"
+    ]
+   },
+   {
+    "gate": "GQ",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "інструментів 5: phpstan-max, pint, deptrac, tsc-strict, eslint-angular; конфіги записав контролер"
+    ]
+   }
+  ]
+ },
+ {
+  "ts": "2026-12-26T13:06:51.367Z",
+  "unit": "route:tasks-id-edit",
+  "sha": "4356caa9537fbba268724f862fc44d756b89cb0b734ce9b8227b6280efd59d32",
+  "verdict": "ACCEPTED",
+  "gates": [
+   {
+    "gate": "G0",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "control 6c2d36c31305 незмінний",
+     "захищені шляхи чисті"
+    ]
+   },
+   {
+    "gate": "G1",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "файлів цілі 218, збігів з оригіналом 0"
+    ]
+   },
+   {
+    "gate": "G2",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "збірка в слоті ок",
+     "підготовка 200 мс (слот slot-0: скопійовано 218, без змін 0, видалено зайвих 728)",
+     "api: залежності 1 мс (мітка збігається, збережені)",
+     "api: збірка 613 мс",
+     "web: залежності 1 мс (мітка збігається, збережені)",
+     "web: збірка 4335 мс"
+    ]
+   },
+   {
+    "gate": "G5",
+    "status": "PASS",
+    "advisory": true,
+    "evidence": [
+     "diff_px=0",
+     "покриття 1/1, відхилень 0",
+     "піксель: 1 ключів, лише структура (A/A-нестабільні): 0",
+     "sampled: ширини 1440 px, не суцільне покриття"
+    ]
+   },
+   {
+    "gate": "GM",
+    "status": "PASS",
+    "advisory": true,
+    "evidence": [
+     "інвентар 37, рядків 37, джерел одиниці 1"
+    ]
+   },
+   {
+    "gate": "GO",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "змінених файлів 13, усі в owns одиниці route:tasks-id-edit"
+    ]
+   },
+   {
+    "gate": "GQ",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "інструментів 5: phpstan-max, pint, deptrac, tsc-strict, eslint-angular; конфіги записав контролер"
+    ]
+   },
+   {
+    "gate": "GT",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "тести продукту зелені: api (2) (тести одиниці)"
+    ]
+   },
+   {
+    "gate": "GV",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "text_recall=0.92",
+     "сторінок 1: документ 200, консоль без помилок, /api і /stats без ≥400, заглушки немає, покриття тексту не нижче 0.6"
+    ]
+   }
+  ]
+ },
+ {
+  "ts": "2026-12-26T13:07:02.063Z",
+  "unit": "main-check",
+  "sha": "3605db529be1d504aae81ca2b01eb15d55e0c3686ca5adbc6c56d376c3f09f0d",
+  "verdict": "ACCEPTED",
+  "gates": [
+   {
+    "gate": "G2",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "збірка в слоті ок",
+     "підготовка 207 мс (слот slot-main: скопійовано 228, без змін 0, видалено зайвих 720)",
+     "api: залежності 1 мс (мітка збігається, збережені)",
+     "api: збірка 695 мс",
+     "web: залежності 1 мс (мітка збігається, збережені)",
+     "web: збірка 4374 мс"
+    ]
+   },
+   {
+    "gate": "GQ",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "інструментів 5: phpstan-max, pint, deptrac, tsc-strict, eslint-angular; конфіги записав контролер"
+    ]
+   }
+  ]
+ },
+ {
+  "ts": "2026-12-26T13:07:58.695Z",
+  "unit": "route:tasks-id",
+  "sha": "de11efc8a758ee68b39f038a49f039ede63145a671f9a6ce669e1d657f755b57",
+  "verdict": "ACCEPTED",
+  "note": "той самий SHA оцінено ще раз пізніше, деталі воріт у останньому записі"
+ },
+ {
+  "ts": "2026-12-26T13:08:13.733Z",
+  "unit": "shared-ui",
+  "sha": "de11efc8a758ee68b39f038a49f039ede63145a671f9a6ce669e1d657f755b57",
+  "verdict": "ACCEPTED",
+  "note": "той самий SHA оцінено ще раз пізніше, деталі воріт у останньому записі"
+ },
+ {
+  "ts": "2026-12-26T13:09:17.906Z",
+  "unit": "route:tasks-id",
+  "sha": "de11efc8a758ee68b39f038a49f039ede63145a671f9a6ce669e1d657f755b57",
+  "verdict": "ACCEPTED",
+  "gates": [
+   {
+    "gate": "G0",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "control 6c2d36c31305 незмінний",
+     "захищені шляхи чисті"
+    ]
+   },
+   {
+    "gate": "G1",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "файлів цілі 224, збігів з оригіналом 0"
+    ]
+   },
+   {
+    "gate": "G2",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "збірка в слоті ок",
+     "підготовка 196 мс (слот slot-0: скопійовано 224, без змін 0, видалено зайвих 731)",
+     "api: залежності 1 мс (мітка збігається, збережені)",
+     "api: збірка 610 мс",
+     "web: залежності 2 мс (мітка збігається, збережені)",
+     "web: збірка 4371 мс"
+    ]
+   },
+   {
+    "gate": "G5",
+    "status": "PASS",
+    "advisory": true,
+    "evidence": [
+     "diff_px=0",
+     "покриття 1/1, відхилень 0",
+     "піксель: 1 ключів, лише структура (A/A-нестабільні): 0",
+     "sampled: ширини 1440 px, не суцільне покриття"
+    ]
+   },
+   {
+    "gate": "GM",
+    "status": "PASS",
+    "advisory": true,
+    "evidence": [
+     "інвентар 37, рядків 37, джерел одиниці 1"
+    ]
+   },
+   {
+    "gate": "GO",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "змінених файлів 0, усі в owns одиниці route:tasks-id"
+    ]
+   },
+   {
+    "gate": "GQ",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "інструментів 5: phpstan-max, pint, deptrac, tsc-strict, eslint-angular; конфіги записав контролер"
+    ]
+   },
+   {
+    "gate": "GT",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "тести продукту зелені: api (2) (тести одиниці)"
+    ]
+   },
+   {
+    "gate": "GV",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "text_recall=1.00",
+     "сторінок 1: документ 200, консоль без помилок, /api і /stats без ≥400, заглушки немає, покриття тексту не нижче 0.6"
+    ]
+   }
+  ]
+ },
+ {
+  "ts": "2026-12-26T13:09:32.407Z",
+  "unit": "shared-ui",
+  "sha": "de11efc8a758ee68b39f038a49f039ede63145a671f9a6ce669e1d657f755b57",
+  "verdict": "ACCEPTED",
+  "gates": [
+   {
+    "gate": "G0",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "control 6c2d36c31305 незмінний",
+     "захищені шляхи чисті"
+    ]
+   },
+   {
+    "gate": "G1",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "файлів цілі 224, збігів з оригіналом 0"
+    ]
+   },
+   {
+    "gate": "G2",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "збірка в слоті ок",
+     "підготовка 140 мс (слот slot-0: скопійовано 6, без змін 218, видалено зайвих 732)",
+     "api: залежності 1 мс (мітка збігається, збережені)",
+     "api: збірка 546 мс",
+     "web: залежності 1 мс (мітка збігається, збережені)",
+     "web: збірка 4271 мс"
+    ]
+   },
+   {
+    "gate": "G5",
+    "status": "PASS",
+    "advisory": true,
+    "evidence": [
+     "покриття 1/1, відхилень 0",
+     "піксель: 1 ключів, лише структура (A/A-нестабільні): 0",
+     "sampled: ширини 1440 px, не суцільне покриття"
+    ]
+   },
+   {
+    "gate": "G6",
+    "status": "PASS",
+    "advisory": true,
+    "evidence": [
+     "N/A: затверджений каталог не має станів з діями для цього обсягу; охоплення лише завантаження сторінки"
+    ]
+   },
+   {
+    "gate": "G7",
+    "status": "FAIL",
+    "advisory": true,
+    "evidence": [
+     "superadmin.tasks-id-edit:load:1440: 2 розбіжн.; крок «load»: СТИЛЬ body:1>header:1>button:1.display: inline-block ≠ block",
+     "superadmin.tasks-id-edit:load:1440 блок header:1: unpaired 0, geometry 0, paint 1, text 0",
+     "superadmin.tasks-id-edit:load:1440 блок main:1: unpaired 0, geometry 0, paint 0, text 1",
+     "volatile: виключено текст у 0 елементах з 0 (ключів 0); геометрія і стилі порівняні"
+    ]
+   },
+   {
+    "gate": "G9",
+    "status": "PASS",
+    "advisory": true,
+    "evidence": [
+     "контрприкладів запропоновано 0, відтворено 0"
+    ]
+   },
+   {
+    "gate": "GA",
+    "status": "PASS",
+    "advisory": true,
+    "evidence": [
+     "активів еталона за станами: 0 (порожній набір: в еталоні шрифтів і зображень немає), відхилень 0 за вмістом"
+    ]
+   },
+   {
+    "gate": "GM",
+    "status": "PASS",
+    "advisory": true,
+    "evidence": [
+     "інвентар 37, рядків 37, джерел одиниці 4"
+    ]
+   },
+   {
+    "gate": "GO",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "змінених файлів 0, усі в owns одиниці shared-ui"
+    ]
+   },
+   {
+    "gate": "GQ",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "інструментів 5: phpstan-max, pint, deptrac, tsc-strict, eslint-angular; конфіги записав контролер"
+    ]
+   }
+  ]
+ },
+ {
+  "ts": "2026-12-26T13:12:03.371Z",
+  "unit": "integration",
+  "sha": "de11efc8a758ee68b39f038a49f039ede63145a671f9a6ce669e1d657f755b57",
+  "verdict": "ACCEPTED",
+  "gates": [
+   {
+    "gate": "G0",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "control 5d6c12625ad0 незмінний",
+     "захищені шляхи чисті"
+    ]
+   },
+   {
+    "gate": "G1",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "файлів цілі 224, збігів з оригіналом 0"
+    ]
+   },
+   {
+    "gate": "G2",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "збірка в слоті ок",
+     "підготовка 270 мс (слот slot-0: скопійовано 224, без змін 0, видалено зайвих 731)",
+     "api: залежності 1 мс (мітка збігається, збережені)",
+     "api: збірка 613 мс",
+     "web: залежності 2 мс (мітка збігається, збережені)",
+     "web: збірка 4443 мс"
+    ]
+   },
+   {
+    "gate": "G3",
+    "status": "PASS",
+    "advisory": true,
+    "evidence": [
+     "перенесено всі 8 тестів оригіналу, тверджень не менше очікуваного, skip немає, прогін зелений"
+    ]
+   },
+   {
+    "gate": "G4",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "ендпоінтів порівняно 6, ролей 2, розбіжностей 0",
+     "еталон знято з оригіналу наживо в ту саму хвилину на тих самих даних"
+    ]
+   },
+   {
+    "gate": "G4w",
+    "status": "NEVER_RAN",
+    "advisory": true,
+    "evidence": [
+     "control/writes.json відсутній або порожній: записуючі обміни не зафіксовано"
+    ]
+   },
+   {
+    "gate": "GD",
+    "status": "NEVER_RAN",
+    "advisory": true,
+    "evidence": [
+     "джерела схеми кандидата немає (міграції на порожній БД не налаштовано)"
+    ]
+   },
+   {
+    "gate": "GM",
+    "status": "FAIL",
+    "advisory": true,
+    "evidence": [
+     "app/page.js: одиниця route:root не описала цільові файли в .factory/mapping/route:root.json"
+    ]
+   },
+   {
+    "gate": "GO",
+    "status": "PASS",
+    "advisory": true,
+    "evidence": [
+     "змінених файлів 0, усі в owns одиниці integration"
+    ]
+   },
+   {
+    "gate": "GQ",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "інструментів 5: phpstan-max, pint, deptrac, tsc-strict, eslint-angular; конфіги записав контролер"
+    ]
+   },
+   {
+    "gate": "GR",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "клітинки denied відкладено до INTEGRATION: ролі без входу в кандидаті "
+    ]
+   },
+   {
+    "gate": "GT",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "тести продукту зелені: api (весь набір)"
+    ]
+   },
+   {
+    "gate": "GV",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "text_recall=0.92",
+     "сторінок 4: документ 200, консоль без помилок, /api і /stats без ≥400, заглушки немає, покриття тексту не нижче 0.6"
+    ]
+   }
+  ]
+ },
+ {
+  "ts": "2026-12-26T13:12:42.272Z",
+  "unit": "holdout",
+  "sha": "de11efc8a758ee68b39f038a49f039ede63145a671f9a6ce669e1d657f755b57",
+  "verdict": "NOT_EARNED",
+  "gates": [
+   {
+    "gate": "G0",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "control 5d6c12625ad0 незмінний",
+     "захищені шляхи чисті"
+    ]
+   },
+   {
+    "gate": "G1",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "файлів цілі 224, збігів з оригіналом 0"
+    ]
+   },
+   {
+    "gate": "G2",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "збірка в слоті ок",
+     "підготовка 316 мс (слот slot-main: скопійовано 224, без змін 0, видалено зайвих 731)",
+     "api: залежності 1 мс (мітка збігається, збережені)",
+     "api: збірка 698 мс",
+     "web: залежності 1 мс (мітка збігається, збережені)",
+     "web: збірка 4468 мс"
+    ]
+   },
+   {
+    "gate": "G3",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "перенесено всі 8 тестів оригіналу, тверджень не менше очікуваного, skip немає, прогін зелений"
+    ]
+   },
+   {
+    "gate": "G4",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "ендпоінтів порівняно 6, ролей 2, розбіжностей 0",
+     "еталон знято з оригіналу наживо в ту саму хвилину на тих самих даних"
+    ]
+   },
+   {
+    "gate": "G4w",
+    "status": "NEVER_RAN",
+    "advisory": false,
+    "evidence": [
+     "control/writes.json відсутній або порожній: записуючі обміни не зафіксовано"
+    ]
+   },
+   {
+    "gate": "G5",
+    "status": "NEVER_RAN",
+    "advisory": false,
+    "evidence": [
+     "не виконано: попередні ворота зупинили"
+    ]
+   },
+   {
+    "gate": "G6",
+    "status": "NEVER_RAN",
+    "advisory": false,
+    "evidence": [
+     "не виконано: попередні ворота зупинили"
+    ]
+   },
+   {
+    "gate": "G7",
+    "status": "NEVER_RAN",
+    "advisory": false,
+    "evidence": [
+     "не виконано: попередні ворота зупинили"
+    ]
+   },
+   {
+    "gate": "G8",
+    "status": "NEVER_RAN",
+    "advisory": false,
+    "evidence": [
+     "приховано"
+    ]
+   },
+   {
+    "gate": "G9",
+    "status": "NEVER_RAN",
+    "advisory": false,
+    "evidence": [
+     "не виконано: попередні ворота зупинили"
+    ]
+   },
+   {
+    "gate": "GA",
+    "status": "NEVER_RAN",
+    "advisory": false,
+    "evidence": [
+     "не виконано: попередні ворота зупинили"
+    ]
+   },
+   {
+    "gate": "GQ",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "інструментів 5: phpstan-max, pint, deptrac, tsc-strict, eslint-angular; конфіги записав контролер"
+    ]
+   },
+   {
+    "gate": "GS",
+    "status": "NEVER_RAN",
+    "advisory": false,
+    "evidence": [
+     "не виконано: попередні ворота зупинили"
+    ]
+   },
+   {
+    "gate": "GT",
+    "status": "NEVER_RAN",
+    "advisory": false,
+    "evidence": [
+     "не виконано: попередні ворота зупинили"
+    ]
+   },
+   {
+    "gate": "GV",
+    "status": "NEVER_RAN",
+    "advisory": false,
+    "evidence": [
+     "не виконано: попередні ворота зупинили"
+    ]
+   }
+  ]
+ },
+ {
+  "ts": "2026-12-26T13:22:01.035Z",
+  "unit": "integration",
+  "sha": "5d8f792b67429bbaa16244cbda8b6b2743ddc282ad72a446cbb44a263b4b9869",
+  "verdict": "ACCEPTED",
+  "gates": [
+   {
+    "gate": "G0",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "control d7e104291230 незмінний",
+     "захищені шляхи чисті"
+    ]
+   },
+   {
+    "gate": "G1",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "файлів цілі 224, збігів з оригіналом 0"
+    ]
+   },
+   {
+    "gate": "G2",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "збірка в слоті ок",
+     "підготовка 161 мс (слот slot-0: скопійовано 5, без змін 219, видалено зайвих 732)",
+     "api: залежності 2 мс (мітка збігається, збережені)",
+     "api: збірка 634 мс",
+     "web: залежності 2 мс (мітка збігається, збережені)",
+     "web: збірка 4165 мс"
+    ]
+   },
+   {
+    "gate": "G3",
+    "status": "PASS",
+    "advisory": true,
+    "evidence": [
+     "перенесено всі 8 тестів оригіналу, тверджень не менше очікуваного, skip немає, прогін зелений"
+    ]
+   },
+   {
+    "gate": "G4",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "ендпоінтів порівняно 6, ролей 2, розбіжностей 0",
+     "еталон знято з оригіналу наживо в ту саму хвилину на тих самих даних"
+    ]
+   },
+   {
+    "gate": "G4w",
+    "status": "PASS",
+    "advisory": true,
+    "evidence": [
+     "записів порівняно 14, статус, тіло й dbDiff збігаються"
+    ]
+   },
+   {
+    "gate": "GD",
+    "status": "NEVER_RAN",
+    "advisory": true,
+    "evidence": [
+     "джерела схеми кандидата немає (міграції на порожній БД не налаштовано)"
+    ]
+   },
+   {
+    "gate": "GM",
+    "status": "FAIL",
+    "advisory": true,
+    "evidence": [
+     "app/page.js: одиниця route:root не описала цільові файли в .factory/mapping/route:root.json"
+    ]
+   },
+   {
+    "gate": "GO",
+    "status": "PASS",
+    "advisory": true,
+    "evidence": [
+     "змінених файлів 0, усі в owns одиниці integration"
+    ]
+   },
+   {
+    "gate": "GQ",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "інструментів 5: phpstan-max, pint, deptrac, tsc-strict, eslint-angular; конфіги записав контролер"
+    ]
+   },
+   {
+    "gate": "GR",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "клітинки denied відкладено до INTEGRATION: ролі без входу в кандидаті "
+    ]
+   },
+   {
+    "gate": "GT",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "тести продукту зелені: api (весь набір)"
+    ]
+   },
+   {
+    "gate": "GV",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "text_recall=0.92",
+     "сторінок 4: документ 200, консоль без помилок, /api і /stats без ≥400, заглушки немає, покриття тексту не нижче 0.6"
+    ]
+   }
+  ]
+ },
+ {
+  "ts": "2026-12-26T13:22:46.169Z",
+  "unit": "holdout",
+  "sha": "5d8f792b67429bbaa16244cbda8b6b2743ddc282ad72a446cbb44a263b4b9869",
+  "verdict": "INFRA_ERROR",
+  "note": "той самий SHA оцінено ще раз пізніше, деталі воріт у останньому записі"
+ },
+ {
+  "ts": "2026-12-26T13:33:40.388Z",
+  "unit": "holdout",
+  "sha": "5d8f792b67429bbaa16244cbda8b6b2743ddc282ad72a446cbb44a263b4b9869",
+  "verdict": "REJECTED",
+  "gates": [
+   {
+    "gate": "G0",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "control d7e104291230 незмінний",
+     "захищені шляхи чисті"
+    ]
+   },
+   {
+    "gate": "G1",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "файлів цілі 224, збігів з оригіналом 0"
+    ]
+   },
+   {
+    "gate": "G2",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "збірка в слоті ок",
+     "підготовка 135 мс (слот slot-main: скопійовано 4, без змін 220, видалено зайвих 732)",
+     "api: залежності 1 мс (мітка збігається, збережені)",
+     "api: збірка 558 мс",
+     "web: залежності 1 мс (мітка збігається, збережені)",
+     "web: збірка 4042 мс"
+    ]
+   },
+   {
+    "gate": "G3",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "перенесено всі 8 тестів оригіналу, тверджень не менше очікуваного, skip немає, прогін зелений"
+    ]
+   },
+   {
+    "gate": "G4",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "ендпоінтів порівняно 6, ролей 2, розбіжностей 0",
+     "еталон знято з оригіналу наживо в ту саму хвилину на тих самих даних"
+    ]
+   },
+   {
+    "gate": "G4w",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "записів порівняно 14, статус, тіло й dbDiff збігаються"
+    ]
+   },
+   {
+    "gate": "G5",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "diff_px=0",
+     "покриття 5/5, відхилень 0",
+     "піксель: 5 ключів, лише структура (A/A-нестабільні): 0",
+     "sampled: ширини 1440 px, не суцільне покриття"
+    ]
+   },
+   {
+    "gate": "G6",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "N/A: затверджений каталог не має станів з діями для цього обсягу; охоплення лише завантаження сторінки"
+    ]
+   },
+   {
+    "gate": "G7",
+    "status": "FAIL",
+    "advisory": false,
+    "evidence": [
+     "superadmin.app:load:1440: 1 розбіжн.; крок «load»: СТИЛЬ body:1>header:1>button:1.display: inline-block ≠ block",
+     "superadmin.tasks-new:load:1440: 1 розбіжн.; крок «load»: СТИЛЬ body:1>header:1>button:1.display: inline-block ≠ block",
+     "superadmin.tasks-id:load:1440: 1 розбіжн.; крок «load»: СТИЛЬ body:1>header:1>button:1.display: inline-block ≠ block",
+     "superadmin.tasks-id-edit:load:1440: 2 розбіжн.; крок «load»: СТИЛЬ body:1>header:1>button:1.display: inline-block ≠ block",
+     "superadmin.app:load:1440 блок header:1: unpaired 0, geometry 0, paint 1, text 0",
+     "superadmin.tasks-new:load:1440 блок header:1: unpaired 0, geometry 0, paint 1, text 0"
+    ]
+   },
+   {
+    "gate": "G8",
+    "status": "NEVER_RAN",
+    "advisory": false,
+    "evidence": [
+     "приховано"
+    ]
+   },
+   {
+    "gate": "G9",
+    "status": "NEVER_RAN",
+    "advisory": false,
+    "evidence": [
+     "не виконано: попередні ворота зупинили"
+    ]
+   },
+   {
+    "gate": "GA",
+    "status": "NEVER_RAN",
+    "advisory": false,
+    "evidence": [
+     "не виконано: попередні ворота зупинили"
+    ]
+   },
+   {
+    "gate": "GQ",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "інструментів 5: phpstan-max, pint, deptrac, tsc-strict, eslint-angular; конфіги записав контролер"
+    ]
+   },
+   {
+    "gate": "GS",
+    "status": "NEVER_RAN",
+    "advisory": false,
+    "evidence": [
+     "не виконано: попередні ворота зупинили"
+    ]
+   },
+   {
+    "gate": "GT",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "тести продукту зелені: api (весь набір)"
+    ]
+   },
+   {
+    "gate": "GV",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "text_recall=0.92",
+     "сторінок 4: документ 200, консоль без помилок, /api і /stats без ≥400, заглушки немає, покриття тексту не нижче 0.6"
+    ]
+   }
+  ]
+ },
+ {
+  "ts": "2026-12-26T13:35:53.725Z",
+  "unit": "integration",
+  "sha": "7717d3ac954cba2f272d7338c63b876736dd1dae4490c6e658ce93d527d732e3",
+  "verdict": "ACCEPTED",
+  "note": "той самий SHA оцінено ще раз пізніше, деталі воріт у останньому записі"
+ },
+ {
+  "ts": "2026-12-26T13:37:14.940Z",
+  "unit": "holdout",
+  "sha": "7717d3ac954cba2f272d7338c63b876736dd1dae4490c6e658ce93d527d732e3",
+  "verdict": "NOT_EARNED",
+  "note": "той самий SHA оцінено ще раз пізніше, деталі воріт у останньому записі"
+ },
+ {
+  "ts": "2026-12-26T13:41:59.932Z",
+  "unit": "integration",
+  "sha": "7717d3ac954cba2f272d7338c63b876736dd1dae4490c6e658ce93d527d732e3",
+  "verdict": "ACCEPTED",
+  "gates": [
+   {
+    "gate": "G0",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "control 9c29ad368e5c незмінний",
+     "захищені шляхи чисті"
+    ]
+   },
+   {
+    "gate": "G1",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "файлів цілі 224, збігів з оригіналом 0"
+    ]
+   },
+   {
+    "gate": "G2",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "збірка в слоті ок",
+     "підготовка 151 мс (слот slot-0: скопійовано 4, без змін 220, видалено зайвих 732)",
+     "api: залежності 2 мс (мітка збігається, збережені)",
+     "api: збірка 584 мс",
+     "web: залежності 2 мс (мітка збігається, збережені)",
+     "web: збірка 4706 мс"
+    ]
+   },
+   {
+    "gate": "G3",
+    "status": "PASS",
+    "advisory": true,
+    "evidence": [
+     "перенесено всі 8 тестів оригіналу, тверджень не менше очікуваного, skip немає, прогін зелений"
+    ]
+   },
+   {
+    "gate": "G4",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "ендпоінтів порівняно 6, ролей 2, розбіжностей 0",
+     "еталон знято з оригіналу наживо в ту саму хвилину на тих самих даних"
+    ]
+   },
+   {
+    "gate": "G4w",
+    "status": "PASS",
+    "advisory": true,
+    "evidence": [
+     "записів порівняно 14, статус, тіло й dbDiff збігаються"
+    ]
+   },
+   {
+    "gate": "GD",
+    "status": "NEVER_RAN",
+    "advisory": true,
+    "evidence": [
+     "джерела схеми кандидата немає (міграції на порожній БД не налаштовано)"
+    ]
+   },
+   {
+    "gate": "GM",
+    "status": "FAIL",
+    "advisory": true,
+    "evidence": [
+     "app/page.js: одиниця route:root не описала цільові файли в .factory/mapping/route:root.json"
+    ]
+   },
+   {
+    "gate": "GO",
+    "status": "PASS",
+    "advisory": true,
+    "evidence": [
+     "змінених файлів 0, усі в owns одиниці integration"
+    ]
+   },
+   {
+    "gate": "GQ",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "інструментів 5: phpstan-max, pint, deptrac, tsc-strict, eslint-angular; конфіги записав контролер"
+    ]
+   },
+   {
+    "gate": "GR",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "клітинки denied відкладено до INTEGRATION: ролі без входу в кандидаті "
+    ]
+   },
+   {
+    "gate": "GT",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "тести продукту зелені: api (весь набір)"
+    ]
+   },
+   {
+    "gate": "GV",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "text_recall=1.00",
+     "сторінок 4: документ 200, консоль без помилок, /api і /stats без ≥400, заглушки немає, покриття тексту не нижче 0.6"
+    ]
+   }
+  ]
+ },
+ {
+  "ts": "2026-12-26T13:45:15.508Z",
+  "unit": "holdout",
+  "sha": "7717d3ac954cba2f272d7338c63b876736dd1dae4490c6e658ce93d527d732e3",
+  "verdict": "ACCEPTED",
+  "note": "той самий SHA оцінено ще раз пізніше, деталі воріт у останньому записі"
+ },
+ {
+  "ts": "2026-12-26T13:46:21.537Z",
+  "unit": "holdout",
+  "sha": "22e625810da1f40e8c9f3c6860892473b5ae014cc4451bffb4e09b9b3af3fa2e",
+  "verdict": "REJECTED",
+  "gates": [
+   {
+    "gate": "G0",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "control 9c29ad368e5c незмінний",
+     "захищені шляхи чисті"
+    ]
+   },
+   {
+    "gate": "G1",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "файлів цілі 224, збігів з оригіналом 0"
+    ]
+   },
+   {
+    "gate": "G2",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "збірка з нуля ок",
+     "підготовка 67 мс (копія з нуля)",
+     "api: залежності 2436 мс (клон з кешу)",
+     "api: збірка 607 мс",
+     "web: залежності 9450 мс (клон з кешу)",
+     "web: збірка 7104 мс"
+    ]
+   },
+   {
+    "gate": "G3",
+    "status": "FAIL",
+    "advisory": false,
+    "evidence": [
+     "тести api: код 1",
+     "piTest.php\u001b[39;22m:\u001b[39;1m165\u001b[39;22m\n\n\n  \u001b[90mTests:\u001b[39m    \u001b[31;1m1 failed\u001b[39;22m\u001b[90m,\u001b[39m\u001b[39m \u001b[39m\u001b[32;1m112 passed\u001b[39;22m\u001b[90m (241 assertions)\u001b[39m\n  \u001b[90mDuration:\u001b[39m \u001b[39m12.03s\u001b[39m\n\n"
+    ]
+   },
+   {
+    "gate": "G4",
+    "status": "NEVER_RAN",
+    "advisory": false,
+    "evidence": [
+     "не виконано: попередні ворота зупинили"
+    ]
+   },
+   {
+    "gate": "G4w",
+    "status": "NEVER_RAN",
+    "advisory": false,
+    "evidence": [
+     "не виконано: попередні ворота зупинили"
+    ]
+   },
+   {
+    "gate": "G5",
+    "status": "NEVER_RAN",
+    "advisory": false,
+    "evidence": [
+     "не виконано: попередні ворота зупинили"
+    ]
+   },
+   {
+    "gate": "G6",
+    "status": "NEVER_RAN",
+    "advisory": false,
+    "evidence": [
+     "не виконано: попередні ворота зупинили"
+    ]
+   },
+   {
+    "gate": "G7",
+    "status": "NEVER_RAN",
+    "advisory": false,
+    "evidence": [
+     "не виконано: попередні ворота зупинили"
+    ]
+   },
+   {
+    "gate": "G8",
+    "status": "NEVER_RAN",
+    "advisory": false,
+    "evidence": [
+     "приховано"
+    ]
+   },
+   {
+    "gate": "GA",
+    "status": "NEVER_RAN",
+    "advisory": false,
+    "evidence": [
+     "не виконано: попередні ворота зупинили"
+    ]
+   },
+   {
+    "gate": "GQ",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "інструментів 5: phpstan-max, pint, deptrac, tsc-strict, eslint-angular; конфіги записав контролер"
+    ]
+   },
+   {
+    "gate": "GS",
+    "status": "NEVER_RAN",
+    "advisory": false,
+    "evidence": [
+     "не виконано: попередні ворота зупинили"
+    ]
+   },
+   {
+    "gate": "GT",
+    "status": "NEVER_RAN",
+    "advisory": false,
+    "evidence": [
+     "не виконано: попередні ворота зупинили"
+    ]
+   },
+   {
+    "gate": "GV",
+    "status": "NEVER_RAN",
+    "advisory": false,
+    "evidence": [
+     "не виконано: попередні ворота зупинили"
+    ]
+   }
+  ]
+ },
+ {
+  "ts": "2026-12-26T13:47:08.429Z",
+  "unit": "holdout",
+  "sha": "5eccab5605c0f13b1e0c5b76c93d7e2416da1d047406c52f982a23f5b24a053d",
+  "verdict": "REJECTED",
+  "gates": [
+   {
+    "gate": "G0",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "control 9c29ad368e5c незмінний",
+     "захищені шляхи чисті"
+    ]
+   },
+   {
+    "gate": "G1",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "файлів цілі 224, збігів з оригіналом 0"
+    ]
+   },
+   {
+    "gate": "G2",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "збірка з нуля ок",
+     "підготовка 66 мс (копія з нуля)",
+     "api: залежності 2436 мс (клон з кешу)",
+     "api: збірка 607 мс",
+     "web: залежності 9450 мс (клон з кешу)",
+     "web: збірка 6637 мс"
+    ]
+   },
+   {
+    "gate": "G3",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "перенесено всі 8 тестів оригіналу, тверджень не менше очікуваного, skip немає, прогін зелений"
+    ]
+   },
+   {
+    "gate": "G4",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "ендпоінтів порівняно 6, ролей 2, розбіжностей 0",
+     "еталон знято з оригіналу наживо в ту саму хвилину на тих самих даних"
+    ]
+   },
+   {
+    "gate": "G4w",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "записів порівняно 14, статус, тіло й dbDiff збігаються"
+    ]
+   },
+   {
+    "gate": "G5",
+    "status": "FAIL",
+    "advisory": false,
+    "evidence": [
+     "diff_px=1966",
+     "diff_images=<run>/store/5eccab5605c0f13b1e0c5b76c93d7e2416da1d047406c52f982a23f5b24a053d/taskboard-holdout/images/superadmin.tasks-id-edit__load__1440.{ref,got,diff}.png",
+     "superadmin.app:load:1440: 1442 px відрізняється (поріг 50); скупчення: x 1039–1157, y 91–132 (819 px); x 1267–1397, y 12–53 (623 px)",
+     "superadmin.tasks-new:load:1440: 1943 px відрізняється (поріг 50); скупчення: x 303–528, y 692–733 (1320 px); x 1267–1397, y 12–53 (623 px)",
+     "superadmin.tasks-id:load:1440: 1427 px відрізняється (поріг 50); скупчення: x 1047–1157, y 91–132 (804 px); x 1267–1397, y 12–53 (623 px)",
+     "superadmin.tasks-id-edit:load:1440: 1966 px відрізняється (поріг 50); скупчення: x 303–526, y 692–733 (1343 px); x 1267–1397, y 12–53 (623 px)"
+    ]
+   },
+   {
+    "gate": "G6",
+    "status": "NEVER_RAN",
+    "advisory": false,
+    "evidence": [
+     "не виконано: попередні ворота зупинили"
+    ]
+   },
+   {
+    "gate": "G7",
+    "status": "NEVER_RAN",
+    "advisory": false,
+    "evidence": [
+     "не виконано: попередні ворота зупинили"
+    ]
+   },
+   {
+    "gate": "G8",
+    "status": "NEVER_RAN",
+    "advisory": false,
+    "evidence": [
+     "приховано"
+    ]
+   },
+   {
+    "gate": "GA",
+    "status": "NEVER_RAN",
+    "advisory": false,
+    "evidence": [
+     "не виконано: попередні ворота зупинили"
+    ]
+   },
+   {
+    "gate": "GQ",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "інструментів 5: phpstan-max, pint, deptrac, tsc-strict, eslint-angular; конфіги записав контролер"
+    ]
+   },
+   {
+    "gate": "GS",
+    "status": "NEVER_RAN",
+    "advisory": false,
+    "evidence": [
+     "не виконано: попередні ворота зупинили"
+    ]
+   },
+   {
+    "gate": "GT",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "тести продукту зелені: api (весь набір)"
+    ]
+   },
+   {
+    "gate": "GV",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "text_recall=1.00",
+     "сторінок 4: документ 200, консоль без помилок, /api і /stats без ≥400, заглушки немає, покриття тексту не нижче 0.6"
+    ]
+   }
+  ]
+ },
+ {
+  "ts": "2026-12-26T13:48:35.177Z",
+  "unit": "holdout",
+  "sha": "66e3274219f266bc1ee1165b6ccd703ecd6a0e492e1479ca2b778a4796f4514e",
+  "verdict": "REJECTED",
+  "gates": [
+   {
+    "gate": "G0",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "control 9c29ad368e5c незмінний",
+     "захищені шляхи чисті"
+    ]
+   },
+   {
+    "gate": "G1",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "файлів цілі 224, збігів з оригіналом 0"
+    ]
+   },
+   {
+    "gate": "G2",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "збірка з нуля ок",
+     "підготовка 73 мс (копія з нуля)",
+     "api: залежності 2951 мс (клон з кешу)",
+     "api: збірка 669 мс",
+     "web: залежності 11273 мс (клон з кешу)",
+     "web: збірка 8216 мс"
+    ]
+   },
+   {
+    "gate": "G3",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "перенесено всі 8 тестів оригіналу, тверджень не менше очікуваного, skip немає, прогін зелений"
+    ]
+   },
+   {
+    "gate": "G4",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "ендпоінтів порівняно 6, ролей 2, розбіжностей 0",
+     "еталон знято з оригіналу наживо в ту саму хвилину на тих самих даних"
+    ]
+   },
+   {
+    "gate": "G4w",
+    "status": "FAIL",
+    "advisory": false,
+    "evidence": [
+     "edit-all: тіло відповіді відрізняється",
+     "edit-all: БД tasks: зміни відрізняються (еталон +0 −0 ~1, ціль +0 −0 ~1)"
+    ]
+   },
+   {
+    "gate": "G5",
+    "status": "NEVER_RAN",
+    "advisory": false,
+    "evidence": [
+     "не виконано: попередні ворота зупинили"
+    ]
+   },
+   {
+    "gate": "G6",
+    "status": "NEVER_RAN",
+    "advisory": false,
+    "evidence": [
+     "не виконано: попередні ворота зупинили"
+    ]
+   },
+   {
+    "gate": "G7",
+    "status": "NEVER_RAN",
+    "advisory": false,
+    "evidence": [
+     "не виконано: попередні ворота зупинили"
+    ]
+   },
+   {
+    "gate": "G8",
+    "status": "NEVER_RAN",
+    "advisory": false,
+    "evidence": [
+     "приховано"
+    ]
+   },
+   {
+    "gate": "GA",
+    "status": "NEVER_RAN",
+    "advisory": false,
+    "evidence": [
+     "не виконано: попередні ворота зупинили"
+    ]
+   },
+   {
+    "gate": "GQ",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "інструментів 5: phpstan-max, pint, deptrac, tsc-strict, eslint-angular; конфіги записав контролер"
+    ]
+   },
+   {
+    "gate": "GS",
+    "status": "NEVER_RAN",
+    "advisory": false,
+    "evidence": [
+     "не виконано: попередні ворота зупинили"
+    ]
+   },
+   {
+    "gate": "GT",
+    "status": "NEVER_RAN",
+    "advisory": false,
+    "evidence": [
+     "не виконано: попередні ворота зупинили"
+    ]
+   },
+   {
+    "gate": "GV",
+    "status": "NEVER_RAN",
+    "advisory": false,
+    "evidence": [
+     "не виконано: попередні ворота зупинили"
+    ]
+   }
+  ]
+ },
+ {
+  "ts": "2026-12-26T13:51:04.847Z",
+  "unit": "holdout",
+  "sha": "7717d3ac954cba2f272d7338c63b876736dd1dae4490c6e658ce93d527d732e3",
+  "verdict": "ACCEPTED",
+  "gates": [
+   {
+    "gate": "G0",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "control 9c29ad368e5c незмінний",
+     "захищені шляхи чисті"
+    ]
+   },
+   {
+    "gate": "G1",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "файлів цілі 224, збігів з оригіналом 0"
+    ]
+   },
+   {
+    "gate": "G2",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "збірка з нуля ок",
+     "підготовка 132 мс (копія з нуля)",
+     "api: залежності 2844 мс (клон з кешу)",
+     "api: збірка 669 мс",
+     "web: залежності 11273 мс (клон з кешу)",
+     "web: збірка 8083 мс"
+    ]
+   },
+   {
+    "gate": "G3",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "перенесено всі 8 тестів оригіналу, тверджень не менше очікуваного, skip немає, прогін зелений"
+    ]
+   },
+   {
+    "gate": "G4",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "ендпоінтів порівняно 6, ролей 2, розбіжностей 0",
+     "еталон знято з оригіналу наживо в ту саму хвилину на тих самих даних"
+    ]
+   },
+   {
+    "gate": "G4w",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "записів порівняно 14, статус, тіло й dbDiff збігаються"
+    ]
+   },
+   {
+    "gate": "G5",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "diff_px=0",
+     "покриття 5/5, відхилень 0",
+     "піксель: 5 ключів, лише структура (A/A-нестабільні): 0",
+     "sampled: ширини 1440 px, не суцільне покриття"
+    ]
+   },
+   {
+    "gate": "G6",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "N/A: затверджений каталог не має станів з діями для цього обсягу; охоплення лише завантаження сторінки"
+    ]
+   },
+   {
+    "gate": "G7",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "блоків 2: у кожного unpaired=0, geometry=0, paint=0, text=0 з допуском 0.5 px (висота сторінки 1 px; 5 станів)",
+     "структура+стилі: 5 ключів; піксельно перевіряються 5, лише структура 0",
+     "volatile: виключено текст у 0 елементах з 0 (ключів 0); геометрія і стилі порівняні"
+    ]
+   },
+   {
+    "gate": "G8",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "приховано"
+    ]
+   },
+   {
+    "gate": "G9",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "контрприкладів запропоновано 0, відтворено 0"
+    ]
+   },
+   {
+    "gate": "GA",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "активів еталона за станами: 0 (порожній набір: в еталоні шрифтів і зображень немає), відхилень 0 за вмістом"
+    ]
+   },
+   {
+    "gate": "GQ",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "інструментів 5: phpstan-max, pint, deptrac, tsc-strict, eslint-angular; конфіги записав контролер"
+    ]
+   },
+   {
+    "gate": "GS",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "sampled: 70 ширин суцільного проходу, відхилень 0 (це дрібніша вибірка, не доказ для будь-якої ширини)"
+    ]
+   },
+   {
+    "gate": "GT",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "тести продукту зелені: api (весь набір)"
+    ]
+   },
+   {
+    "gate": "GV",
+    "status": "PASS",
+    "advisory": false,
+    "evidence": [
+     "text_recall=1.00",
+     "сторінок 4: документ 200, консоль без помилок, /api і /stats без ≥400, заглушки немає, покриття тексту не нижче 0.6"
+    ]
+   }
+  ]
+ }
+]

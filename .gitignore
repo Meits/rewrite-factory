@@ -1,3 +1,5 @@
 node_modules/
 homework/work/
 .DS_Store
+.idea/
+calibration.json

@@ -1,0 +1,22 @@
+unit	round	model	agent_sec	eval_sec	verdict	first_fail	text_recall	diff_px
+foundation	1	claude-sonnet-5-5	0	31	ACCEPTED			
+shared-ui	1	claude-sonnet-5-5	207	28	ACCEPTED			
+context:auth	1	claude-sonnet-5-5	352	12	REJECTED	GQ		
+context:auth	2	claude-sonnet-5-5	93	11	REJECTED	GQ		
+context:auth	3	claude-opus-5-5	48	37	ACCEPTED			
+context:tasks	1	claude-sonnet-5-5	410	0	REJECTED	GO		
+context:tasks	2	claude-sonnet-5-5	29	0	REJECTED	GO		
+context:tasks	3	claude-opus-5-5	24	0	REJECTED	GO		
+context:tasks	2	claude-opus-5-5	25	30	ACCEPTED			
+route:tasks-id	1	claude-sonnet-5-5	229	20	REJECTED	GV	0	356341
+route:tasks-id	2	claude-opus-5-5	91	18	REJECTED	GV	0	356341
+route:tasks-id	2	claude-opus-5-5	57	21	ACCEPTED		1	0
+route:login	1	claude-sonnet-5-5	73	17	NOT_EARNED	GT		0
+route:app	1	claude-sonnet-5-5	102	21	ACCEPTED		1	0
+route:login	2	claude-opus-5-5	59	17	ACCEPTED		1	0
+route:tasks-new	1	claude-sonnet-5-5	78	18	ACCEPTED		1	0
+route:tasks-id-edit	1	claude-sonnet-5-5	121	21	ACCEPTED		0.92	0
+integration	1	none	0	53	ACCEPTED		0.92	
+integration	1	none	0	60	ACCEPTED		0.92	
+integration	1	none	0	59	ACCEPTED		1	
+integration	1	none	0	61	ACCEPTED		1	

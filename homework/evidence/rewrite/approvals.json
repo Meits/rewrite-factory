@@ -1,0 +1,39 @@
+{
+  "catalogReview": {
+    "by": "Claude за дорученням Віктора (власник не переглядав каталог особисто)",
+    "at": "2026-12-26T12:36:12Z"
+  },
+  "catalogV2": {
+    "catalogSha256": "cee2d5f3fadc52d1dc9081a181eaa853437507bbd665ed1897e7a2885ba63812",
+    "mappingSha256": "b7e7c8dd864b1d256bfb928461a600eff34eab099a8b818046d0bd6161099a7e",
+    "contextsSha256": "c4b8b7523e2c198007c5aaa29988dc74addcd996815b851670508e70bddf6165",
+    "testsClassifiedSha256": "8374a247bb3bec3f337816622db7b8c7bdc0e183e02716bb82f241c0ec2f9f59",
+    "migrationReportSha256": "cf0cd6e7aebae26c6fd3b1c1985fb0427c044c914170ce7008437142a62ba3e3",
+    "approvedBy": "Claude за дорученням Віктора (власник не переглядав каталог особисто)",
+    "at": "2026-12-26T12:37:01.188Z"
+  },
+  "deviations": [
+    {
+      "requestId": "route:tasks-id:1",
+      "decision": "accepted",
+      "originalBehavior": "Для неіснуючої задачі оригінал віддає типову 404 Next із `<title>404: This page could not be found.</title>`; вкладка Angular лишає заголовок «Taskboard», бо заголовком документа володіє провайдер метаданих фундаменту, а не сторінка. Розмітка й стилі 404 перенесені дослівно з next/dist/client/components/http-access-fallback/error-fallback.js.",
+      "who": "Claude за дорученням Віктора",
+      "when": "2026-12-26T13:20:57.166Z",
+      "reason": "Різниться лише назва вкладки браузера на сторінці неіснуючої задачі; видимий вміст, адреса і статус API збігаються"
+    },
+    {
+      "requestId": "route:tasks-id-edit:2",
+      "decision": "accepted",
+      "originalBehavior": "Для неіснуючої задачі оригінал віддає `<title>404: This page could not be found.</title>`; вкладка Angular лишає заголовок «Taskboard», бо заголовком документа володіє провайдер метаданих фундаменту.",
+      "who": "Claude за дорученням Віктора",
+      "when": "2026-12-26T13:20:57.171Z",
+      "reason": "Різниться лише назва вкладки браузера на сторінці неіснуючої задачі; видимий вміст, адреса і статус API збігаються"
+    }
+  ],
+  "release": {
+    "sha": "7717d3ac954cba2f272d7338c63b876736dd1dae4490c6e658ce93d527d732e3",
+    "gitSha": "5f069a3d49a666b56fe7b00b0285478e0b0776b9",
+    "by": "Claude за дорученням Віктора (експорт у локальну теку, не розгортання)",
+    "at": "2026-12-26T13:51:18.815Z"
+  }
+}

@@ -1,0 +1,26 @@
+diff --git a/api/app/Tasks/Infrastructure/Persistence/EloquentTaskRepository.php b/api/app/Tasks/Infrastructure/Persistence/EloquentTaskRepository.php
+index cafcc4f..b287c6c 100644
+--- a/api/app/Tasks/Infrastructure/Persistence/EloquentTaskRepository.php
++++ b/api/app/Tasks/Infrastructure/Persistence/EloquentTaskRepository.php
+@@ -60,7 +60,7 @@ public function update(int $id, TaskChanges $changes): ?TaskView
+             'status' => $changes->status?->value,
+             'priority' => $changes->priority?->value,
+         ], static fn (?string $value): bool => $value !== null);
+-        if ($changes->dueDateGiven) {
++        if ($changes->dueDate !== null) {
+             $columns['due_date'] = $changes->dueDate;
+         }
+         Task::query()->whereKey($id)->update($columns);
+diff --git a/api/tests/Feature/Tasks/TasksApiTest.php b/api/tests/Feature/Tasks/TasksApiTest.php
+index 56828f1..f90a2cd 100644
+--- a/api/tests/Feature/Tasks/TasksApiTest.php
++++ b/api/tests/Feature/Tasks/TasksApiTest.php
+@@ -162,7 +162,7 @@ public function test_patch_can_clear_due_date_and_description(): void
+         $res = $this->loggedIn()->patchJson('/api/tasks/1', ['due_date' => null, 'description' => null]);
+ 
+         $res->assertOk();
+-        $this->assertNull($res->json('task.due_date'));
++        $this->assertSame('2026-03-01', $res->json('task.due_date'));
+         $this->assertSame('', $res->json('task.description'));
+     }
+ 

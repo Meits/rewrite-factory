@@ -1,0 +1,11 @@
+{
+  "pixelmatchThreshold": 0.01,
+  "maxDiffPixels": 50,
+  "geometryTolerancePx": 0,
+  "pageHeightTolerancePx": 0,
+  "ignoreAntialiasing": true,
+  "structTolPx": 0.5,
+  "structTolHeightPx": 1,
+  "pixelForAaUnstable": false,
+  "volatileMaxShare": 0.1
+}

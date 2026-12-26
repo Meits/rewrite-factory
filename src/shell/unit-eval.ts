@@ -23,7 +23,7 @@ export function evaluatorV2(cv: ControlV2, opts: EvaluatorV2Opts = {}): Evaluato
   return {
     adaptCatalog: adaptCatalogV2,
     unitSetup(id: string, control: Control, full: readonly string[]): UnitEvalSetup {
-      if (id === HOLDOUT_ID) { const s = scopeFor(HOLDOUT_ID, control, full); return { scope: { ...s, expected: s.expected.filter((g) => !UNIT_GATES.has(g)) } }; }
+      if (id === HOLDOUT_ID) { const s = scopeFor(HOLDOUT_ID, control, full); return { scope: { ...s, expected: s.expected.filter((g) => !UNIT_GATES.has(g)), ...(v4 === true ? { v4: true } : {}) } }; }
       if (id === MAIN_CHECK_ID) return { scope: { control, expected: full.filter((g) => FAST.includes(g)), requireAllTests: false } };
       if (id === MATRIX_ID) {
         // GR на всю матрицю: усі клітинки denied усіх маршрутів; решта входу воріт одиниці тут не потрібна.

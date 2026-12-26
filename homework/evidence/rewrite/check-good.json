@@ -1,0 +1,144 @@
+{
+  "sha": "7717d3ac954cba2f272d7338c63b876736dd1dae4490c6e658ce93d527d732e3",
+  "verdict": "ACCEPTED",
+  "firstFail": null,
+  "control": "9c29ad368e5c3575bbb8b0c863a8aad33cd42d40e845a2c3a6eee87573636fe6",
+  "controlUnchanged": true,
+  "gates": [
+    {
+      "gate": "G0",
+      "status": "PASS",
+      "advisory": false,
+      "evidence": [
+        "control 9c29ad368e5c незмінний",
+        "захищені шляхи чисті"
+      ]
+    },
+    {
+      "gate": "G1",
+      "status": "PASS",
+      "advisory": false,
+      "evidence": [
+        "файлів цілі 224, збігів з оригіналом 0"
+      ]
+    },
+    {
+      "gate": "G2",
+      "status": "PASS",
+      "advisory": false,
+      "evidence": [
+        "збірка з нуля ок",
+        "підготовка 132 мс (копія з нуля)",
+        "api: залежності 2844 мс (клон з кешу)",
+        "api: збірка 669 мс",
+        "web: залежності 11273 мс (клон з кешу)",
+        "web: збірка 8083 мс",
+        "api: збірка ок",
+        "web: збірка ок, файлів 21"
+      ]
+    },
+    {
+      "gate": "GQ",
+      "status": "PASS",
+      "advisory": false,
+      "evidence": [
+        "інструментів 5: phpstan-max, pint, deptrac, tsc-strict, eslint-angular; конфіги записав контролер"
+      ]
+    },
+    {
+      "gate": "G3",
+      "status": "PASS",
+      "advisory": false,
+      "evidence": [
+        "перенесено всі 8 тестів оригіналу, тверджень не менше очікуваного, skip немає, прогін зелений"
+      ]
+    },
+    {
+      "gate": "G4",
+      "status": "PASS",
+      "advisory": false,
+      "evidence": [
+        "ендпоінтів порівняно 6, ролей 2, розбіжностей 0",
+        "еталон знято з оригіналу наживо в ту саму хвилину на тих самих даних"
+      ]
+    },
+    {
+      "gate": "G4w",
+      "status": "PASS",
+      "advisory": false,
+      "evidence": [
+        "записів порівняно 14, статус, тіло й dbDiff збігаються"
+      ]
+    },
+    {
+      "gate": "GT",
+      "status": "PASS",
+      "advisory": false,
+      "evidence": [
+        "тести продукту зелені: api (весь набір)"
+      ]
+    },
+    {
+      "gate": "GV",
+      "status": "PASS",
+      "advisory": false,
+      "evidence": [
+        "text_recall=1.00",
+        "сторінок 4: документ 200, консоль без помилок, /api і /stats без ≥400, заглушки немає, покриття тексту не нижче 0.6"
+      ]
+    },
+    {
+      "gate": "G5",
+      "status": "PASS",
+      "advisory": false,
+      "evidence": [
+        "diff_px=0",
+        "покриття 5/5, відхилень 0",
+        "піксель: 5 ключів, лише структура (A/A-нестабільні): 0",
+        "sampled: ширини 1440 px, не суцільне покриття"
+      ]
+    },
+    {
+      "gate": "G6",
+      "status": "PASS",
+      "advisory": false,
+      "evidence": [
+        "N/A: затверджений каталог не має станів з діями для цього обсягу; охоплення лише завантаження сторінки"
+      ]
+    },
+    {
+      "gate": "G7",
+      "status": "PASS",
+      "advisory": false,
+      "evidence": [
+        "блоків 2: у кожного unpaired=0, geometry=0, paint=0, text=0 з допуском 0.5 px (висота сторінки 1 px; 5 станів)",
+        "структура+стилі: 5 ключів; піксельно перевіряються 5, лише структура 0",
+        "volatile: виключено текст у 0 елементах з 0 (ключів 0); геометрія і стилі порівняні"
+      ]
+    },
+    {
+      "gate": "GA",
+      "status": "PASS",
+      "advisory": false,
+      "evidence": [
+        "активів еталона за станами: 0 (порожній набір: в еталоні шрифтів і зображень немає), відхилень 0 за вмістом"
+      ]
+    },
+    {
+      "gate": "G8",
+      "status": "PASS",
+      "advisory": false,
+      "evidence": [
+        "приховано"
+      ]
+    },
+    {
+      "gate": "GS",
+      "status": "PASS",
+      "advisory": false,
+      "evidence": [
+        "sampled: 70 ширин суцільного проходу, відхилень 0 (це дрібніша вибірка, не доказ для будь-якої ширини)"
+      ]
+    }
+  ]
+}

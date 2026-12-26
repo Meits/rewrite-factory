@@ -1,0 +1,61 @@
+OK   сесія POST /api/tasks {} -> 422/422
+OK   сесія POST /api/tasks {"title":"   "} -> 422/422
+OK   сесія POST /api/tasks {"title":"A","status":"bad","priority":"x"} -> 422/422
+OK   сесія POST /api/tasks {"title":"A","due_date":"2026-02-30"} -> 422/422
+OK   сесія POST /api/tasks {"title":"  Пробіли  ","description":"  d  ","priority":"low","due_dat -> 201/201
+OK   сесія POST /api/tasks {"title":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx -> 422/422
+OK   сесія POST /api/tasks {"title":123} -> 422/422
+OK   сесія POST /api/tasks {"title":"мін","due_date":""} -> 201/201
+OK   сесія POST /api/tasks {"title":"null","due_date":null,"description":null} -> 201/201
+OK   сесія POST /api/tasks "{broken" -> 422/422
+OK   сесія POST /api/tasks [] -> 422/422
+OK   сесія PATCH /api/tasks/1 {} -> 200/200
+OK   сесія PATCH /api/tasks/1 {"status":"open"} -> 200/200
+OK   сесія PATCH /api/tasks/1 {"title":""} -> 422/422
+OK   сесія PATCH /api/tasks/1 {"due_date":null} -> 200/200
+OK   сесія PATCH /api/tasks/1 {"description":"нове\nдва"} -> 200/200
+OK   сесія PATCH /api/tasks/1 {"id":77,"created_at":"2020-01-01"} -> 200/200
+OK   сесія PATCH /api/tasks/999999 {"title":"z"} -> 404/404
+OK   сесія PATCH /api/tasks/abc {"title":"z"} -> 404/404
+OK   сесія PATCH /api/tasks/2 {"priority":"HIGH"} -> 422/422
+OK   сесія PATCH /api/tasks/1 "{broken" -> 200/200
+OK   сесія GET /api/tasks/1  -> 200/200
+OK   сесія GET /api/tasks  -> 200/200
+OK   сесія GET /api/tasks/01  -> 404/404
+OK   сесія GET /api/tasks/99999999999999  -> 404/404
+OK   сесія POST /api/auth/login {} -> 422/422
+OK   сесія POST /api/auth/login {"email":"admin@example.test"} -> 422/422
+OK   сесія POST /api/auth/login {"email":"ADMIN@example.test","password":"secret"} -> 401/401
+OK   сесія POST /api/auth/login "{broken" -> 422/422
+OK   сесія POST /api/auth/logout  -> 200/200
+OK   анонім POST /api/tasks {} -> 401/401
+OK   анонім POST /api/tasks {"title":"   "} -> 401/401
+OK   анонім POST /api/tasks {"title":"A","status":"bad","priority":"x"} -> 401/401
+OK   анонім POST /api/tasks {"title":"A","due_date":"2026-02-30"} -> 401/401
+OK   анонім POST /api/tasks {"title":"  Пробіли  ","description":"  d  ","priority":"low","due_dat -> 401/401
+OK   анонім POST /api/tasks {"title":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx -> 401/401
+OK   анонім POST /api/tasks {"title":123} -> 401/401
+OK   анонім POST /api/tasks {"title":"мін","due_date":""} -> 401/401
+OK   анонім POST /api/tasks {"title":"null","due_date":null,"description":null} -> 401/401
+OK   анонім POST /api/tasks "{broken" -> 401/401
+OK   анонім POST /api/tasks [] -> 401/401
+OK   анонім PATCH /api/tasks/1 {} -> 401/401
+OK   анонім PATCH /api/tasks/1 {"status":"open"} -> 401/401
+OK   анонім PATCH /api/tasks/1 {"title":""} -> 401/401
+OK   анонім PATCH /api/tasks/1 {"due_date":null} -> 401/401
+OK   анонім PATCH /api/tasks/1 {"description":"нове\nдва"} -> 401/401
+OK   анонім PATCH /api/tasks/1 {"id":77,"created_at":"2020-01-01"} -> 401/401
+OK   анонім PATCH /api/tasks/999999 {"title":"z"} -> 401/401
+OK   анонім PATCH /api/tasks/abc {"title":"z"} -> 401/401
+OK   анонім PATCH /api/tasks/2 {"priority":"HIGH"} -> 401/401
+OK   анонім PATCH /api/tasks/1 "{broken" -> 401/401
+OK   анонім GET /api/tasks/1  -> 401/401
+OK   анонім GET /api/tasks  -> 401/401
+OK   анонім GET /api/tasks/01  -> 401/401
+OK   анонім GET /api/tasks/99999999999999  -> 401/401
+OK   анонім POST /api/auth/login {} -> 422/422
+OK   анонім POST /api/auth/login {"email":"admin@example.test"} -> 422/422
+OK   анонім POST /api/auth/login {"email":"ADMIN@example.test","password":"secret"} -> 401/401
+OK   анонім POST /api/auth/login "{broken" -> 422/422
+OK   анонім POST /api/auth/logout  -> 200/200
+разом 60, розбіжностей 0

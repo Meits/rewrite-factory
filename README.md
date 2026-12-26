@@ -1,5 +1,7 @@
 # rewrite-factory
 
+Приклад роботи: таск-менеджер на Next.js, переписаний на Laravel і Angular. Починайте з [homework/README.md](homework/README.md).
+
 Фабрика переписування проєкту на інший стек. Оракул = працюючий оригінал (знімок до роботи), вердикт виносить код.
 Дизайн: [docs/design.md](docs/design.md). Донор ядра: [docs/donor.md](docs/donor.md).
 

@@ -1,0 +1,55 @@
+@if (view$ | async; as view) {
+  <form class="card" method="post" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <label for="title">Назва</label>
+    <input id="title" name="title" type="text" formControlName="title" />
+    @if (view.errors.title; as message) {
+      <p class="error" role="alert">{{ message }}</p>
+    }
+
+    <label for="description">Опис</label>
+    <textarea
+      id="description"
+      name="description"
+      rows="5"
+      formControlName="description"
+      [defaultValue]="task()?.description ?? ''"
+    ></textarea>
+    @if (view.errors.description; as message) {
+      <p class="error" role="alert">{{ message }}</p>
+    }
+
+    <label for="priority">Пріоритет</label>
+    <select id="priority" name="priority" formControlName="priority">
+      @for (option of priorityOptions; track option.value) {
+        <option [value]="option.value">{{ option.label }}</option>
+      }
+    </select>
+    @if (view.errors.priority; as message) {
+      <p class="error" role="alert">{{ message }}</p>
+    }
+
+    <label for="status">Статус</label>
+    <select id="status" name="status" formControlName="status">
+      @for (option of statusOptions; track option.value) {
+        <option [value]="option.value">{{ option.label }}</option>
+      }
+    </select>
+    @if (view.errors.status; as message) {
+      <p class="error" role="alert">{{ message }}</p>
+    }
+
+    <label for="due_date">Термін</label>
+    <input id="due_date" name="due_date" type="date" formControlName="due_date" />
+    @if (view.errors.due_date; as message) {
+      <p class="error" role="alert">{{ message }}</p>
+    }
+
+    @if (view.failure; as message) {
+      <p class="error" role="alert">{{ message }}</p>
+    }
+    <div class="actions">
+      <button type="submit" class="button" [disabled]="view.pending">{{ view.submitLabel }}</button>
+      <a class="button secondary" [routerLink]="view.cancelLink">Скасувати</a>
+    </div>
+  </form>
+}

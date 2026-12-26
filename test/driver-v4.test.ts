@@ -119,3 +119,13 @@ test('evaluatorV2: v4 доходить до області одиниці (GV ha
   const off = evaluatorV2(cv, {}).unitSetup('route:app-home', control, [...GATE_ORDER_V4]);
   assert.ok(!off.scope.expected.includes('GV')); assert.equal(off.scope.liveReference, undefined);
 });
+
+test('evaluatorV2: holdout у v4 отримує режим v4, інакше обовʼязкові ворота GV завжди закінчуються збоєм', async () => {
+  const { evaluatorV2, HOLDOUT_ID } = await import('../src/shell/unit-eval.ts');
+  const { GATE_ORDER_V4 } = await import('../src/gates/gates.ts');
+  const cv = { dir: '/c', catalog: { version: 2, units: [] }, inventory: [], mapping: [] } as never;
+  const control = { dir: '/nonexistent-control', manifest: { visibleViewports: [1440] }, catalog: { version: 1, slices: [] } } as never;
+  const on = evaluatorV2(cv, { v4: true }).unitSetup(HOLDOUT_ID, control, [...GATE_ORDER_V4]);
+  assert.ok(on.scope.expected.includes('GV')); assert.equal(on.scope.v4, true);
+  assert.equal(evaluatorV2(cv, {}).unitSetup(HOLDOUT_ID, control, [...GATE_ORDER_V4]).scope.v4, undefined);
+});

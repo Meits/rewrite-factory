@@ -1,0 +1,18 @@
+{"tables":["users","tasks"],
+ "normalizer":{"ignorePaths":["created_at$"],"sortArrays":[],"ignoreColumns":["created_at$"]},
+ "endpoints":[
+ {"id":"create-full","method":"POST","path":"/api/tasks","role":"superadmin","body":{"title":"  Нова задача  ","description":"опис","priority":"low","status":"done","due_date":"2026-03-01"}},
+ {"id":"create-minimal","method":"POST","path":"/api/tasks","role":"superadmin","body":{"title":"Лише назва"}},
+ {"id":"create-empty-date","method":"POST","path":"/api/tasks","role":"superadmin","body":{"title":"Без дати","due_date":""}},
+ {"id":"create-no-title","method":"POST","path":"/api/tasks","role":"superadmin","body":{"title":"   "}},
+ {"id":"create-bad-date","method":"POST","path":"/api/tasks","role":"superadmin","body":{"title":"A","due_date":"2026-02-30"}},
+ {"id":"create-bad-enums","method":"POST","path":"/api/tasks","role":"superadmin","body":{"title":"A","status":"x","priority":"y"}},
+ {"id":"create-anon","method":"POST","path":"/api/tasks","role":"anon","body":{"title":"A"}},
+ {"id":"edit-status","method":"PATCH","path":"/api/tasks/4","role":"superadmin","body":{"status":"done"}},
+ {"id":"edit-all","method":"PATCH","path":"/api/tasks/1","role":"superadmin","body":{"title":"Змінено","description":"нове","status":"open","priority":"normal","due_date":null}},
+ {"id":"edit-empty-title","method":"PATCH","path":"/api/tasks/1","role":"superadmin","body":{"title":""}},
+ {"id":"edit-foreign-fields","method":"PATCH","path":"/api/tasks/1","role":"superadmin","body":{"id":77,"created_at":"2020-01-01"}},
+ {"id":"edit-missing","method":"PATCH","path":"/api/tasks/999999","role":"superadmin","body":{"title":"z"}},
+ {"id":"edit-anon","method":"PATCH","path":"/api/tasks/1","role":"anon","body":{"title":"z"}},
+ {"id":"login-wrong","method":"POST","path":"/api/auth/login","role":"anon","body":{"email":"admin@example.test","password":"wrong"}}
+ ]}

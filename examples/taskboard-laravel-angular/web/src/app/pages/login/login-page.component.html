@@ -1,0 +1,15 @@
+<main class="login">
+  <h1>Taskboard</h1>
+  @if (view$ | async; as view) {
+    <form class="card" method="post" ngNativeValidate [formGroup]="form" (ngSubmit)="submit()">
+      <label for="email">Електронна пошта</label>
+      <input id="email" name="email" type="email" autocomplete="username" formControlName="email" />
+      <label for="password">Пароль</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" formControlName="password" />
+      @if (view.error; as message) {
+        <p class="error" role="alert">{{ message }}</p>
+      }
+      <button type="submit" class="button" [disabled]="view.pending">Увійти</button>
+    </form>
+  }
+</main>

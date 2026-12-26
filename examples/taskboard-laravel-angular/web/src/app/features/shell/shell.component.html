@@ -1,0 +1,11 @@
+@if (user$ | async; as user) {
+  <header class="header">
+    <span class="brand">Taskboard</span>
+    <nav>
+      <a routerLink="/app">Задачі</a>
+    </nav>
+    <span class="user">{{ user.name }}</span>
+    <app-logout-button />
+  </header>
+  <main class="content"><ng-content /></main>
+}

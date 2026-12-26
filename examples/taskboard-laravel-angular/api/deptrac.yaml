@@ -1,0 +1,28 @@
+deptrac:
+  paths:
+    - ./app
+  layers:
+    - name: Domain
+      collectors:
+        - { type: classLike, value: '^App\\[^\\]+\\Domain\\.*' }
+    - name: Application
+      collectors:
+        - { type: classLike, value: '^App\\[^\\]+\\Application\\.*' }
+    - name: Infrastructure
+      collectors:
+        - { type: classLike, value: '^App\\[^\\]+\\Infrastructure\\.*' }
+    - name: Http
+      collectors:
+        - { type: classLike, value: '^App\\[^\\]+\\Http\\.*' }
+    - name: Pages
+      collectors:
+        - { type: classLike, value: '^App\\Pages\\.*' }
+    - name: Framework
+      collectors:
+        - { type: classLike, value: '^Illuminate\\.*' }
+  ruleset:
+    Domain: []
+    Application: [Domain]
+    Infrastructure: [Domain, Application, Framework]
+    Http: [Application, Domain, Framework]
+    Pages: [Application, Domain, Framework]

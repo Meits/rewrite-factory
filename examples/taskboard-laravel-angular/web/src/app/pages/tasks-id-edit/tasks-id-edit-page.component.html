@@ -1,0 +1,14 @@
+@if (result$ | async; as result) {
+  @if (result.kind === 'loaded') {
+    <app-shell>
+      <h1>Редагування задачі</h1>
+      <app-task-form [task]="result.task" />
+    </app-shell>
+  } @else if (result.kind === 'not-found') {
+    <app-tasks-id-not-found />
+  } @else if (result.kind === 'failed') {
+    <app-shell>
+      <p class="error" role="alert">Не вдалося завантажити задачу</p>
+    </app-shell>
+  }
+}

@@ -1,0 +1,13 @@
+diff --git a/web/src/styles/globals.css b/web/src/styles/globals.css
+index 031f2e3..c085001 100644
+--- a/web/src/styles/globals.css
++++ b/web/src/styles/globals.css
+@@ -11,7 +11,7 @@ a { color: #1d4ed8; }
+ .toolbar { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 16px; }
+ .toolbar h1 { min-width: 0; }
+ 
+-.button { display: inline-block; padding: 8px 16px; font: inherit; color: #fff; background: #1d4ed8; border: 1px solid #1d4ed8; border-radius: 4px; text-decoration: none; cursor: pointer; }
++.button { display: inline-block; padding: 8px 20px; font: inherit; color: #fff; background: #1d4ed8; border: 1px solid #1d4ed8; border-radius: 4px; text-decoration: none; cursor: pointer; }
+ .button.secondary { color: #1f2933; background: #fff; border-color: #b8bec7; }
+ .button:disabled { opacity: 0.6; cursor: default; }
+ 

@@ -1,0 +1,31 @@
+// Той самий шлях користувача в обох застосунках; після кожного кроку порівнюються адреса, видимий текст і знімок.
+import { createRequire } from 'node:module';
+import { mkdirSync, writeFileSync } from 'node:fs';
+const { chromium } = createRequire(new URL('../../package.json', import.meta.url))('playwright-core');
+const out = process.argv[2] ?? 'shots'; mkdirSync(out, { recursive: true });
+const b = await chromium.launch({ executablePath: process.env.CHROME_PATH ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: true });
+const run = async (name, base) => {
+  const ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, locale: 'uk-UA' }); const p = await ctx.newPage(); p.setDefaultTimeout(8000); const steps = []; const errs = [];
+  p.on('pageerror', (e) => errs.push(e.message));
+  const snap = async (s) => { await p.waitForTimeout(900); const png = await p.screenshot(); writeFileSync(`${out}/${String(steps.length + 1).padStart(2, '0')}-${name}.png`, png);
+    steps.push({ s, url: p.url().replace(base, ''), text: (await p.evaluate(() => document.body.innerText)).replace(/\s+/g, ' ').trim(), png }); };
+  const go = (u) => p.goto(base + u, { waitUntil: 'networkidle' });
+  await go('/app'); await snap('/app без входу');
+  await go('/'); await snap('/ без входу');
+  await p.fill('#email', 'admin@example.test'); await p.fill('#password', 'wrong'); await p.click('button[type=submit]'); await snap('хибний пароль');
+  await p.fill('#password', 'secret'); await p.click('button[type=submit]'); await p.waitForURL('**/app', { timeout: 8000 }); await snap('вхід, список');
+  await p.click('text=Нова задача'); await snap('форма створення');
+  await p.click('button[type=submit]'); await snap('порожня назва');
+  await p.fill('[name=title]', 'Перевірка вручну'); await p.fill('[name=description]', 'Рядок один\nрядок два'); await p.selectOption('[name=priority]', 'high'); await p.fill('[name=due_date]', '2026-03-05'); await p.click('button[type=submit]'); await snap('після створення');
+  await go('/app'); await snap('список з новою'); await p.click('text=Перевірка вручну'); await snap('перегляд');
+  await p.click('text=Редагувати'); await snap('форма редагування'); await p.fill('[name=title]', 'Змінена задача'); await p.selectOption('[name=status]', 'done'); await p.click('button[type=submit]'); await snap('після збереження');
+  await p.reload({ waitUntil: 'networkidle' }); await snap('після оновлення сторінки');
+  await go('/app/tasks/999999'); await snap('неіснуюча задача');
+  await go('/app'); await p.click('text=Вийти'); await snap('вихід'); await go('/app'); await snap('/app після виходу');
+  await ctx.close(); return { steps, errs };
+};
+const [A, B] = [await run('old', process.env.OLD_URL ?? 'http://localhost:5420'), await run('new', process.env.NEW_URL ?? 'http://localhost:4300')]; await b.close();
+let bad = 0;
+A.steps.forEach((a, i) => { const n = B.steps[i]; const ok = a.url === n.url && a.text === n.text; if (!ok) bad++; console.log(`${ok ? 'OK  ' : 'DIFF'} ${a.s}: ${n.url}; знімок ${a.png.equals(n.png) ? 'однаковий' : 'відрізняється'}` + (ok ? '' : `\n  оригінал: ${a.url} ${a.text.slice(0, 300)}\n  нове:     ${n.url} ${n.text.slice(0, 300)}`)); });
+console.log(`кроків ${A.steps.length}, розбіжностей адреси або тексту ${bad}; помилки в консолі: оригінал ${A.errs.length}, нове ${B.errs.length}`); console.log(B.errs.slice(0, 5));
+process.exit(bad === 0 && B.errs.length === 0 ? 0 : 1);

@@ -1,0 +1,146 @@
+{
+  "sha": "5eccab5605c0f13b1e0c5b76c93d7e2416da1d047406c52f982a23f5b24a053d",
+  "verdict": "REJECTED",
+  "firstFail": "G5",
+  "control": "9c29ad368e5c3575bbb8b0c863a8aad33cd42d40e845a2c3a6eee87573636fe6",
+  "controlUnchanged": true,
+  "gates": [
+    {
+      "gate": "G0",
+      "status": "PASS",
+      "advisory": false,
+      "evidence": [
+        "control 9c29ad368e5c незмінний",
+        "захищені шляхи чисті"
+      ]
+    },
+    {
+      "gate": "G1",
+      "status": "PASS",
+      "advisory": false,
+      "evidence": [
+        "файлів цілі 224, збігів з оригіналом 0"
+      ]
+    },
+    {
+      "gate": "G2",
+      "status": "PASS",
+      "advisory": false,
+      "evidence": [
+        "збірка з нуля ок",
+        "підготовка 66 мс (копія з нуля)",
+        "api: залежності 2436 мс (клон з кешу)",
+        "api: збірка 607 мс",
+        "web: залежності 9450 мс (клон з кешу)",
+        "web: збірка 6637 мс",
+        "api: збірка ок",
+        "web: збірка ок, файлів 21"
+      ]
+    },
+    {
+      "gate": "GQ",
+      "status": "PASS",
+      "advisory": false,
+      "evidence": [
+        "інструментів 5: phpstan-max, pint, deptrac, tsc-strict, eslint-angular; конфіги записав контролер"
+      ]
+    },
+    {
+      "gate": "G3",
+      "status": "PASS",
+      "advisory": false,
+      "evidence": [
+        "перенесено всі 8 тестів оригіналу, тверджень не менше очікуваного, skip немає, прогін зелений"
+      ]
+    },
+    {
+      "gate": "G4",
+      "status": "PASS",
+      "advisory": false,
+      "evidence": [
+        "ендпоінтів порівняно 6, ролей 2, розбіжностей 0",
+        "еталон знято з оригіналу наживо в ту саму хвилину на тих самих даних"
+      ]
+    },
+    {
+      "gate": "G4w",
+      "status": "PASS",
+      "advisory": false,
+      "evidence": [
+        "записів порівняно 14, статус, тіло й dbDiff збігаються"
+      ]
+    },
+    {
+      "gate": "GT",
+      "status": "PASS",
+      "advisory": false,
+      "evidence": [
+        "тести продукту зелені: api (весь набір)"
+      ]
+    },
+    {
+      "gate": "GV",
+      "status": "PASS",
+      "advisory": false,
+      "evidence": [
+        "text_recall=1.00",
+        "сторінок 4: документ 200, консоль без помилок, /api і /stats без ≥400, заглушки немає, покриття тексту не нижче 0.6"
+      ]
+    },
+    {
+      "gate": "G5",
+      "status": "FAIL",
+      "advisory": false,
+      "evidence": [
+        "diff_px=1966",
+        "diff_images=<run>/store/5eccab5605c0f13b1e0c5b76c93d7e2416da1d047406c52f982a23f5b24a053d/taskboard-holdout/images/superadmin.tasks-id-edit__load__1440.{ref,got,diff}.png",
+        "superadmin.app:load:1440: 1442 px відрізняється (поріг 50); скупчення: x 1039–1157, y 91–132 (819 px); x 1267–1397, y 12–53 (623 px)",
+        "superadmin.tasks-new:load:1440: 1943 px відрізняється (поріг 50); скупчення: x 303–528, y 692–733 (1320 px); x 1267–1397, y 12–53 (623 px)",
+        "superadmin.tasks-id:load:1440: 1427 px відрізняється (поріг 50); скупчення: x 1047–1157, y 91–132 (804 px); x 1267–1397, y 12–53 (623 px)",
+        "superadmin.tasks-id-edit:load:1440: 1966 px відрізняється (поріг 50); скупчення: x 303–526, y 692–733 (1343 px); x 1267–1397, y 12–53 (623 px)",
+        "підказка superadmin.app:load:1440: еталонні елементи в скупченнях розбіжності: x 1039–1157, y 91–132: body:1>main:1>div:1>a:1 «Нова задача» [1047,91, 129×42]; body:1>main:1>div:1 «» [264,91, 912×52] | x 1267–1397, y 12–53: body:1>header:1>span:2 «Admin» [1274,21, 46×24]; body:1>header:1>button:1 «Вийти» [1336,12, 80×42]",
+        "підказка superadmin.tasks-new:load:1440: еталонні елементи в скупченнях розбіжності: x 303–528, y 692–733: body:1>main:1>form:1>div:1>button:1 «Створити» [285,692, 107×42]; body:1>main:1>form:1>div:1>a:1 «Скасувати» [400,692, 113×42] | x 1267–1397, y 12–53: body:1>header:1>span:2 «Admin» [1274,21, 46×24]; body:1>header:1>button:1 «Вийти» [1336,12, 80×42]"
+      ]
+    },
+    {
+      "gate": "G6",
+      "status": "NEVER_RAN",
+      "advisory": false,
+      "evidence": [
+        "не виконано: попередні ворота зупинили"
+      ]
+    },
+    {
+      "gate": "G7",
+      "status": "NEVER_RAN",
+      "advisory": false,
+      "evidence": [
+        "не виконано: попередні ворота зупинили"
+      ]
+    },
+    {
+      "gate": "GA",
+      "status": "NEVER_RAN",
+      "advisory": false,
+      "evidence": [
+        "не виконано: попередні ворота зупинили"
+      ]
+    },
+    {
+      "gate": "G8",
+      "status": "NEVER_RAN",
+      "advisory": false,
+      "evidence": [
+        "приховано"
+      ]
+    },
+    {
+      "gate": "GS",
+      "status": "NEVER_RAN",
+      "advisory": false,
+      "evidence": [
+        "не виконано: попередні ворота зупинили"
+      ]
+    }
+  ]
+}

@@ -1,15 +1,21 @@
-# Сценарій відео, до 3 хв
+# Відео на 2–3 хвилини
 
-Записувати в окремій копії репозиторію, підготовленій за розділом «Як повторити з нуля» (`README.md`). Прогін воріт триває десятки секунд: очікування вирізати. `selfcheck` у відео не входить.
+Спершу запусти Docker. У теці репозиторію виконай:
 
-| № | Час | Що показати | Команда | Що сказати |
-| --- | --- | --- | --- | --- |
-| 1 | 0:00–0:20 | Картка задачі | `cat homework/task-card.md` | Вимога, критерії й ліміти записані до запуску агента. |
-| 2 | 0:20–0:35 | Заморозка еталона | `node homework/scenario.ts freeze` | Еталон знято з оригіналу один раз; виконавець його не бачить. |
-| 3 | 0:35–1:05 | Відома помилка блокує | `node homework/scenario.ts plant fixtures/target-good homework/work/cand-menu menu-broken` і `node homework/scenario.ts evaluate homework/work/cand-menu run1-before` | REJECTED на G6: меню не відкривається. |
-| 4 | 1:05–1:40 | Агент | `node homework/scenario.ts agent homework/work/cand-menu 1` і `cat homework/evidence/agent-1.diff` | Один рядок, лише дозволений файл. |
-| 5 | 1:40–2:05 | Приймання за тими самими правилами | `node homework/scenario.ts evaluate homework/work/ws-1/target run2-after` | ACCEPTED, інший SHA. |
-| 6 | 2:05–2:30 | Свіжий дефект у коді агента | `node homework/scenario.ts plant homework/work/ws-1/target homework/work/cand-agent-shift shift-button` і `node homework/scenario.ts evaluate homework/work/cand-agent-shift run3-planted` | REJECTED на G5: кнопка зсунута на 10 px. |
-| 7 | 2:30–2:55 | Переглядач: три кандидати, еталон / кандидат / різниця | `node src/shell/cli.ts viewer homework/work/store 4173` | SHA, вердикт, ворота й докази в одному місці. Реліз — за людиною. |
+```sh
+npm ci
+PHP=/opt/homebrew/opt/php/bin/php bash homework/compare/run.sh keep
+```
 
-Перед кадром 3 потрібен каталог `homework/work` (`mkdir -p homework/work`; після `freeze` він уже є).
+Коли з'явиться «Enter, щоб зупинити», нічого не натискай. Відкрий поруч два вікна: `localhost:5420` (оригінал) і `localhost:4300` (нова версія). Вхід: `admin@example.test`, пароль `secret`.
+
+| Час | Що на екрані | Що можна сказати |
+| --- | --- | --- |
+| 0:00 | два вікна поруч, список задач | Зліва таск-менеджер на Next.js. Справа він же, тільки моя фабрика переписала його на Laravel і Angular. |
+| 0:20 | справа створи задачу, відкрий, зміни | Усе працює так само: створення, перегляд, редагування. |
+| 0:50 | термінал з рядками OK | Цей скрипт пройшов обидва застосунки. П'ятнадцять знімків однакові, шістдесят запитів теж. |
+| 1:15 | `evidence/rewrite/planted-tests-bent.diff`, потім `check-planted-tests-bent.json` | Тут код зламано, а тест підігнано, щоб він проходив. Тести зелені, але фабрика версію відхилила, бо в базі не те, що в оригіналі. |
+| 1:55 | `evidence/rewrite/check-good.json` | А це правильна версія. Правила ті самі, її прийнято. |
+| 2:15 | `proof-pack.md`, ручні втручання | Роботу агентів фабрика не прийняла вісім разів. Повністю сама вона не впоралась: було 14 ручних втручань, усі записані. |
+
+Говори своїми словами, дослівно читати не треба. Після запису натисни Enter у терміналі.
